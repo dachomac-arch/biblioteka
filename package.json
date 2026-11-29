@@ -1,0 +1,22 @@
+{
+  "name": "biblioteka",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Biblioteka domowa Macieja Dachowskiego",
+  "scripts": {
+    "build:android": "cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "8.6.3",
+    "@capacitor/core": "8.6.3",
+    "@capacitor/filesystem": "8.1.6",
+    "@capacitor/share": "8.0.3",
+    "@capacitor-mlkit/barcode-scanning": "8.2.2",
+    "@capacitor-community/speech-recognition": "7.0.1",
+    "@capacitor-community/text-to-speech": "8.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.6.3",
+    "@capacitor/assets": "^3.0.5"
+  }
+}

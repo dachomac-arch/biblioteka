@@ -1,0 +1,44 @@
+// Dopisuje do AndroidManifest uprawnienia i wpisy potrzebne skanerowi kodów, mikrofonowi i mowie.
+const fs = require("fs");
+const p = "android/app/src/main/AndroidManifest.xml";
+let m = fs.readFileSync(p, "utf8");
+
+const perms = [
+  "android.permission.INTERNET",
+  "android.permission.CAMERA",
+  "android.permission.RECORD_AUDIO",
+];
+for (const perm of perms) {
+  if (!m.includes(`android:name="${perm}"`)) {
+    m = m.replace("</manifest>", `    <uses-permission android:name="${perm}" />\n</manifest>`);
+  }
+}
+
+if (!m.includes("<queries>")) {
+  m = m.replace(
+    "</manifest>",
+    `    <queries>
+        <intent><action android:name="android.speech.RecognitionService" /></intent>
+        <intent><action android:name="android.intent.action.TTS_SERVICE" /></intent>
+    </queries>
+</manifest>`
+  );
+}
+
+if (!m.includes("com.google.mlkit.vision.DEPENDENCIES")) {
+  m = m.replace(
+    /<application([^>]*)>/,
+    `<application$1>\n        <meta-data android:name="com.google.mlkit.vision.DEPENDENCIES" android:value="barcode_ui" />`
+  );
+}
+
+fs.writeFileSync(p, m);
+console.log("AndroidManifest uzupełniony");
+
+// Wersja aplikacji z numeru budowania, żeby każda nowa wersja instalowała się jako aktualizacja.
+const g = "android/app/build.gradle";
+let b = fs.readFileSync(g, "utf8");
+const run = parseInt(process.env.GITHUB_RUN_NUMBER || "1", 10);
+b = b.replace(/versionCode \d+/, `versionCode ${run}`).replace(/versionName "[^"]*"/, `versionName "1.${run}"`);
+fs.writeFileSync(g, b);
+console.log("Wersja", run);
