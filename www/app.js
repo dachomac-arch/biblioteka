@@ -74,6 +74,7 @@ const TX={
  o3h:["Boblio i cytaty do doktoratu","Boblio and dissertation quotes","Боблио и цитаты"],o3p:["Zaznacz fragment ołówkiem i zrób zdjęcie strony. Boblio przepisze ją, zapisze cytat z przypisem i znajdzie go, gdy zapytasz.","Mark a passage and photograph the page. Boblio saves the quote with a footnote.","Отметьте фрагмент и сфотографируйте страницу."],
  mapNoCountry:["Bez przypisanego kraju","Without a country","Без страны"],mapNoCountryP:["Boblio przypisze kraje po tytułach i tematach.","Boblio will assign countries from titles and subjects.","Боблио определит страны."],mapFillB:["Przypisz","Assign","Назначить"],
  mapFilled:["Przypisano kraje książkom:","Countries assigned to books:","Страны назначены книгам:"],mapEmptyH:["Mapa jest jeszcze pusta","The map is still empty","Карта пока пуста"],mapEmptyP:["Kraje pojawią się, gdy książki będą miały je w opisie.","Countries appear once books have them.","Страны появятся из описаний."],
+ addNext:["Dodaj następną:","Add the next one:","Добавить следующую:"],nx_scan:["Skan kodu","Scan code","Штрихкод"],nx_photo:["Zdjęcia","Photos","Фото"],nx_manual:["Ręcznie","Type in","Вручную"],done:["Gotowe","Done","Готово"],
  next:["Dalej","Next","Далее"],start:["Zaczynamy","Let's start","Начнём"],skip:["Pomiń","Skip","Пропустить"]
 };
 let LG=localStorage.getItem("lib_lang")||"pl";
@@ -452,11 +453,17 @@ function drawAdd(){const el=$("#addIn");
  if(addPanel==="busy")el.innerHTML=`<div class="panel" style="text-align:center;padding:30px 0"><i class="spin" style="width:36px;height:36px;margin:0 auto 14px;display:block;border-width:3px"></i><p class="lead">${esc(t("reading"))}</p></div>`;
  wireAdd();
 }
-function drawResult(){if(addPanel!=="result")return;const b=books.get(addRes);if(!b)return;const st=bstat[b.id];
+function resultInfo(b){const st=bstat[b.id];return `${coverHtml(b)}<div><b>${esc(bTitle(b))}</b><small>${esc(who(b))}</small><small>${esc(edTxt(b))}</small>${st?.msg?`<span class="result-st">${st.busy?'<i class="spin"></i>':ico("check")}${esc(st.msg)}</span>`:""}</div>`}
+function drawResult(){if(addPanel!=="result")return;const b=books.get(addRes);if(!b)return;
+ // przy odświeżeniu zmieniamy tylko kartę książki, przyciski zostają (żeby dotyk nie przepadał)
+ const box=$("#resBox");if(box&&box.dataset.id===b.id){box.innerHTML=resultInfo(b);return}
  $("#addIn").innerHTML=`<div class="panel"><h3>${esc(t("resFound"))}</h3><p class="lead">${esc(b.wish?t("modeWish"):t("modeLib"))}</p>
-  <div class="result">${coverHtml(b)}<div><b>${esc(bTitle(b))}</b><small>${esc(who(b))}</small><small>${esc(edTxt(b))}</small>${st?.msg?`<small style="display:flex;gap:6px;align-items:center;color:var(--ink)">${st.busy?'<i class="spin"></i>':""}${esc(st.msg)}</small>`:""}</div></div>
-  <div class="btnrow2"><button class="btn ghost" id="rOpen">${esc(t("open"))}</button><button class="btn primary" id="rNext">${ico("scan")}${esc(t("scanNext"))}</button></div></div>`;
- $("#rOpen").onclick=()=>{closeSheet("addSheet");openBook(b.id)};$("#rNext").onclick=()=>scan()}
+  <div class="result" id="resBox" data-id="${esc(b.id)}">${resultInfo(b)}</div>
+  <p class="lead small">${esc(t("addNext"))}</p>
+  <div class="next3"><button data-nx="scan"><span class="ti c1">${ico("scan")}</span>${esc(t("nx_scan"))}</button><button data-nx="photos"><span class="ti c2">${ico("camera")}</span>${esc(t("nx_photo"))}</button><button data-nx="manual"><span class="ti c3">${ico("pen")}</span>${esc(t("nx_manual"))}</button></div>
+  <div class="btnrow2" style="margin-top:12px"><button class="btn ghost" id="rOpen">${esc(t("open"))}</button><button class="btn" id="rDone">${ico("check")}${esc(t("done"))}</button></div></div>`;
+ $("#rOpen").onclick=()=>{closeSheet("addSheet");openBook(b.id)};$("#rDone").onclick=()=>closeSheet("addSheet");
+ $$("#addIn [data-nx]").forEach(x=>x.onclick=()=>{hap();const g=x.dataset.nx;if(g==="scan"){scan();return}addRes=null;addPanel=g;drawAdd();if(g==="manual")setTimeout(()=>$("#mTitle")?.focus(),250)})}
 function wireAdd(){
  $$("#addIn [data-am]").forEach(b=>b.onclick=()=>{addMode=b.dataset.am;$$("#addIn [data-am]").forEach(x=>x.classList.toggle("on",x===b));moveInd($("#addSeg"));hap()});
  const seg=$("#addSeg");if(seg)requestAnimationFrame(()=>moveInd(seg));
@@ -479,7 +486,9 @@ async function addIsbn(raw){
  const b={id:uid(),isbn:s,title:"",status:"todo",wish:addMode==="wish",language:/^97[89]83/.test(s)?"pl":"",created:new Date().toISOString()};
  await dbPut(b);hap("ok");addRes=b.id;addPanel="result";drawAdd();
  if(navigator.onLine)describe(b.id);else setStatus(b.id,t("offlineQ"))}
-async function scan(){
+let scanning=false;
+async function scan(){if(scanning)return;scanning=true;try{await scanOnce()}finally{scanning=false}}
+async function scanOnce(){
  const S=P.BarcodeScanner;if(!S){const v=await askText(t("f_isbn"),"","",true);if(v&&v[0])addIsbn(v[0]);return}
  try{const a=await S.isGoogleBarcodeScannerModuleAvailable();
   if(!a.available){toast(t("module"));await new Promise(async res=>{const h=await S.addListener("googleBarcodeScannerModuleInstallProgress",ev=>{if(ev.state===4||ev.progress===100){h.remove();res()}});await S.installGoogleBarcodeScannerModule();setTimeout(res,60000)})}
