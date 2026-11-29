@@ -449,12 +449,16 @@ async function fromEisbn(isbn){
  const r={title:v("TitleText").replace(/\s*\((barwione|zdobione|ilustrowane)[^)]*\)\s*$/i,""),subtitle:v("Subtitle"),authors:[],editors:[],translators:[],publisher:v("PublisherName").replace(/^Wydawnictwo\s+/i,"").replace(/\s+Sp\.? z o\.?o\.?$/i,""),place:v("CityOfPublication"),edition:v("EditionNumber"),language:L3[v("LanguageCode")]||""};
  for(const c of g("Contributor")){const role=v("ContributorRole",c);let n=v("PersonName",c);if(!n){const inv=v("PersonNameInverted",c);n=inv.includes(",")?inv.split(",").slice(1).join(",").trim()+" "+inv.split(",")[0].trim():inv}if(!n)continue;
   if(role==="A01")r.authors.push(n);else if(role==="B01")r.editors.push(n);else if(role==="B06")r.translators.push(n)}
- const dt=v("PublishingDate")||v("Date");if(dt)r.year=dt.slice(0,4);
+ for(const pd of g("PublishingDate")){const role=v("PublishingDateRole",pd),dt=v("Date",pd);if(role==="01"&&/^\d{4}/.test(dt)){r.year=dt.slice(0,4);break}}
+ const firm=/wydawnictw|grupa wydawnicza|sp\. ?z o|spółka|s\.a\.|oficyna/i;r.authors=r.authors.filter(n=>!firm.test(n));
+ const trim=x=>String(x||"").replace(/\s*[\/:;,]\s*$/,"").trim();r.subtitle=trim(r.subtitle);r.place=trim(r.place);r.title=trim(r.title);
+ const imp=v("ImprintName");if(imp&&!firm.test(imp)&&imp.length<40)r.publisher=imp;
  for(const e of g("Extent")){if(["00","11"].includes(v("ExtentType",e))){r.pages_total=v("ExtentValue",e);break}}
  r.source="https://e-isbn.pl";return r}
 async function fromOL(isbn){
  const j=await http(`https://openlibrary.org/api/books?bibkeys=ISBN:${isbn}&format=json&jscmd=data`);const b=j&&j["ISBN:"+isbn];if(!b)return null;
- return {title:b.title||"",subtitle:b.subtitle||"",authors:(b.authors||[]).map(a=>a.name),publisher:(b.publishers||[])[0]?.name||"",place:(b.publish_places||[])[0]?.name||"",year:(String(b.publish_date||"").match(/\d{4}/)||[""])[0],pages_total:b.number_of_pages?String(b.number_of_pages):"",coverUrl:b.cover?.large||b.cover?.medium||"",source:b.url||""}}
+ if(/[ĹÄĂ][^\s]/.test(b.title||""))return null;
+ return {title:(b.title||"").replace(/\s*\[(książka|ksiazka|book)\]\s*$/i,"").replace(/\s+-\s+[^-]+$/,m=>(b.authors||[]).some(a=>m.includes(a.name))?"":m),subtitle:b.subtitle||"",authors:(b.authors||[]).map(a=>a.name),publisher:(b.publishers||[])[0]?.name||"",place:(b.publish_places||[])[0]?.name||"",year:(String(b.publish_date||"").match(/\d{4}/)||[""])[0],pages_total:b.number_of_pages?String(b.number_of_pages):"",coverUrl:b.cover?.large||b.cover?.medium||"",source:b.url||""}}
 async function fromGB(isbn){
  const j=await http(`https://www.googleapis.com/books/v1/volumes?q=isbn:${isbn}`);const it=j&&j.items&&j.items[0];if(!it)return null;const v=it.volumeInfo||{};
  return {title:v.title||"",subtitle:v.subtitle||"",authors:v.authors||[],publisher:v.publisher||"",year:(String(v.publishedDate||"").match(/\d{4}/)||[""])[0],pages_total:v.pageCount?String(v.pageCount):"",language:v.language||"",coverUrl:(v.imageLinks?.thumbnail||"").replace("http://","https://").replace("&edge=curl",""),source:v.infoLink||""}}
