@@ -335,3 +335,19 @@ textarea.inp{min-height:80px}
 .next3 button .ti svg{width:20px;height:20px}
 .result-st{display:flex;gap:6px;align-items:center;color:var(--ink);font-size:13px;margin-top:4px}
 .lead.small{margin:16px 0 0;font-size:13px}
+
+/* ---- filtry ---- */
+#filBar{margin-bottom:12px}
+.filbar{display:flex;align-items:center;gap:10px;background:var(--ink);color:#fff;border-radius:16px;padding:10px 10px 10px 14px;box-shadow:0 6px 16px #23503a40;animation:fadeUp .35s var(--ease)}
+.filbar .ico{color:#fff;width:34px;height:34px;border-radius:50%;background:#ffffff1f}
+.filbar>div{flex:1;min-width:0}
+.filbar small{display:block;font-size:11px;opacity:.75;text-transform:uppercase;letter-spacing:.06em}
+.filbar b{display:block;font:18px var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.filbar .cnt{background:#ffffff26;border-radius:12px;padding:3px 10px;font-weight:700;font-size:13px}
+button.tag.link{border:0;cursor:pointer;color:var(--ink);background:var(--ink-soft);font-weight:600;transition:transform .15s}
+button.tag.link:active{transform:scale(.95)}
+.flink{border:0;background:none;padding:0;color:var(--ink);font:inherit;text-decoration:underline;text-decoration-color:#23503a55;text-underline-offset:3px;text-align:left}
+.hlink{border:0;background:none;padding:0;color:#fff;font:inherit;text-decoration:underline;text-decoration-color:#ffffff66;text-underline-offset:3px}
+.lrow .yr{display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+.vol{font-size:11px;font-weight:700;color:var(--accent);background:var(--accent2);border-radius:8px;padding:1px 7px}
+.nudge a,.warn a{color:var(--ink);font-weight:600}

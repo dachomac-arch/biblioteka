@@ -77,6 +77,9 @@ const TX={
  addNext:["Dodaj następną:","Add the next one:","Добавить следующую:"],nx_scan:["Skan kodu","Scan code","Штрихкод"],nx_photo:["Zdjęcia","Photos","Фото"],nx_manual:["Ręcznie","Type in","Вручную"],done:["Gotowe","Done","Готово"],
  addPhotosThis:["Uzupełnij ze zdjęć strony tytułowej i metryczki","Complete from title and imprint page photos","Дополнить по фото титула"],photosFor:["Dopiszę dane wydrukowane w książce:","I'll add the printed details to:","Добавлю данные в книгу:"],readFill:["Odczytaj i uzupełnij","Read and complete","Прочитать и дополнить"],
  otherVol:["To inny tom tej książki","It's another volume","Это другой том"],otherVolAdd:["To inny tom, dodaj","Another volume, add it","Другой том, добавить"],whichVol:["Który to tom?","Which volume is it?","Какой это том?"],whichVolP:["Wpisz numer tomu książki, którą dodajesz.","Enter the volume number of the book you're adding.","Номер тома добавляемой книги."],whichVolOld:["Tom, który już stoi na półce","Volume already on the shelf","Том, который уже на полке"],
+ fk_tag:["Temat","Subject","Тема"],fk_country:["Kraj","Country","Страна"],fk_person:["Osoba","Person","Автор"],fk_publisher:["Wydawca","Publisher","Издательство"],fk_series:["Seria","Series","Серия"],fk_lang:["Język","Language","Язык"],
+ twinH:["Ta sama książka stoi na półce drugi raz:","The same book is on the shelf twice:","Та же книга есть ещё раз:"],twinP:["Jeśli to różne tomy, wpisz ich numery.","If they're different volumes, enter their numbers.","Если это разные тома, укажите номера."],twinB:["Tomy","Volumes","Тома"],
+ whichVolThis:["Tom tej książki","Volume of this book","Том этой книги"],whichVolOther:["Tom drugiej","Volume of the other","Том второй"],
  next:["Dalej","Next","Далее"],start:["Zaczynamy","Let's start","Начнём"],skip:["Pomiń","Skip","Пропустить"]
 };
 let LG=localStorage.getItem("lib_lang")||"pl";
@@ -142,6 +145,7 @@ function normVol(v){v=String(v||"").trim().toLowerCase();if(!v)return"";const m=
 function volOf(b){if(b.volume)return normVol(b.volume);const s=[b.title,b.subtitle].join(" ").toLowerCase();
  const m=s.match(/(?:\bvol(?:ume)?\.?|\btome?\b|\bt\.|\bband\b|\bbd\.|\bpart\b|\bcz(?:ęść|\.)|том|\bт\.|часть|\bч\.|книга)\s*([0-9]+|[ivxl]+\b|[a-ząęóśłżźćńёа-я]+)/i);const r=m?normVol(m[1]):"";return /^\d+$/.test(r)?r:""}
 const diffVol=(a,b)=>{const x=volOf(a),y=volOf(b);return !!(x&&y&&x!==y)};
+function twins(b){if(volOf(b))return[];return [...books.values()].filter(x=>x.id!==b.id&&!x.wish===!b.wish&&!diffVol(x,b)&&((b.isbn&&x.isbn&&to13(b.isbn)===to13(x.isbn))||(b.title&&x.title&&normT(b.title)===normT(x.title))))}
 function similar(b){const tt=normT(b.title);if(tt.length<3)return[];const su=surn(b);
  return [...books.values()].filter(x=>x.id!==b.id&&x.title&&!diffVol(x,b)&&(!b.isbn||!x.isbn||to13(x.isbn)!==to13(b.isbn))&&(()=>{const xt=normT(x.title);const tm=xt===tt||(Math.min(xt.length,tt.length)>=8&&(xt.startsWith(tt)||tt.startsWith(xt)));if(!tm)return false;const xs=surn(x);return !su.length||!xs.length||su.some(z=>xs.includes(z))})())}
 const edTxt=x=>[x.publisher,x.place,x.year,x.edition&&("wyd. "+x.edition)].filter(Boolean).join(", ");
@@ -160,6 +164,31 @@ function lev1(a,b){if(Math.abs(a.length-b.length)>1)return false;let i=0,j=0,d=0
 function tokMatch(q,w){if(w.startsWith(q))return true;if(q.length>=4&&lev1(q,w.slice(0,q.length)))return true;if(q.length>=5&&w.startsWith(q.slice(0,q.length-2)))return true;return false}
 function matchScore(query,hay){const qs=fold(query).split(" ").filter(Boolean);if(!qs.length)return 1;const ws=fold(hay).split(" ");let n=0;for(const q of qs){if(ws.some(w=>tokMatch(q,w)))n++}return n/qs.length}
 const bookHay=b=>[b.title,b.title_tr,b.subtitle,who(b),list(b.translators).join(" "),b.publisher,list(b.tags).join(" "),b.isbn,b.notes,b.year,b.series].join(" ");
+
+/* ---------- Filtry: temat, kraj, autor, wydawca, seria ---------- */
+let fil=null;
+const FK={tag:"fk_tag",country:"fk_country",person:"fk_person",publisher:"fk_publisher",series:"fk_series",lang:"fk_lang"};
+function filMatch(f,b){const eq=(a,c)=>fold(a)===fold(c);
+ if(f.type==="tag")return list(b.tags).some(x=>eq(x,f.value));
+ if(f.type==="country")return list(b.countries).map(x=>x.toUpperCase()).includes(f.value);
+ if(f.type==="person")return list(b.authors).concat(list(b.editors),list(b.translators)).some(x=>eq(x,f.value));
+ if(f.type==="publisher")return eq(b.publisher,f.value);
+ if(f.type==="series")return eq(b.series,f.value);
+ if(f.type==="lang")return b.language===f.value;return true}
+function filLabel(f){if(f.type==="country")return flag(f.value)+" "+cName(f.value);if(f.type==="lang")return LANGS[f.value]||f.value;return f.value}
+function drawFilBar(){let bar=$("#filBar");if(!bar){bar=document.createElement("div");bar.id="filBar";$("#shelf").before(bar)}
+ if(!fil){bar.innerHTML="";bar.hidden=true;return}bar.hidden=false;
+ const n=[...books.values()].filter(b=>(shelfMode==="wish"?b.wish:!b.wish)&&filMatch(fil,b)).length;
+ bar.innerHTML=`<div class="filbar">${fil.from?`<button class="ico" id="filBack" aria-label="Wstecz">${ico("back")}</button>`:""}<div><small>${esc(t(FK[fil.type]))}</small><b>${esc(filLabel(fil))}</b></div><span class="cnt">${n}</span><button class="ico" id="filX" aria-label="Wyczyść">${ico("close")}</button></div>`;
+ $("#filX").onclick=()=>{popLayer("fil");fil=null;hap();renderShelf()};
+ const fb=$("#filBack");if(fb)fb.onclick=()=>back()}
+function applyFilter(f){const from=cur;if(layers.some(l=>l.id==="fil"))popLayer("fil");
+ if(from&&$("#book").classList.contains("on"))closeBook();
+ fil=Object.assign({from},f);$("#q").value="";if(curView!=="v-shelf")showView("v-shelf");window.scrollTo({top:0,behavior:"smooth"});hap();
+ pushLayer("fil",()=>{const id=fil&&fil.from;fil=null;renderShelf();if(id&&books.has(id))openBook(id)});
+ $("#shelf").classList.remove("stagger");void $("#shelf").offsetWidth;$("#shelf").classList.add("stagger");renderShelf()}
+document.addEventListener("click",e=>{const x=e.target.closest("[data-fil]");if(!x)return;e.preventDefault();const [type,...v]=x.dataset.fil.split(":");applyFilter({type,value:v.join(":")})});
+const fbtn=(type,value,label,cls="tag link")=>`<button class="${cls}" data-fil="${esc(type+":"+value)}">${esc(label??value)}</button>`;
 
 /* ---------- Okładki ---------- */
 const PAL=[["#2f6a52","#1d3f2e"],["#e0824f","#a9502a"],["#2a6fb0","#1b4a78"],["#1f8a78","#145a4f"],["#6b4a36","#3b2a22"],["#c9a25b","#8a6a33"]];
@@ -212,7 +241,8 @@ function renderStats(){const own=[...books.values()].filter(b=>!b.wish);const nq
 function renderShelf(){
  const q=$("#q").value.trim().toLowerCase();
  let arr=[...books.values()].filter(b=>shelfMode==="wish"?b.wish:!b.wish);
- const total=arr.length;
+ if(fil)arr=arr.filter(b=>filMatch(fil,b));
+ const total=arr.length;drawFilBar();
  if(q)arr=arr.filter(b=>matchScore(q,bookHay(b))===1);
  const C=col();const key=b=>sortBy==="author"?authKey(b):(b.title_tr||b.title||"~");
  if(sortBy==="added")arr.sort((a,b)=>(b.created||"").localeCompare(a.created||""));
@@ -227,7 +257,7 @@ function renderShelf(){
  if(viewMode==="map"){renderMap(arr,total);return}
  if(viewMode==="list"){let last="";el.className="lst";
   el.innerHTML=arr.map(b=>{let h="";if(sortBy==="author"||sortBy==="title"){const L=(key(b)[0]||"#").toUpperCase();if(L!==last){last=L;h=`<div class="letter">${esc(L)}</div>`}}
-   return h+`<button class="lrow bk" data-id="${esc(b.id)}">${coverHtml(b)}<span class="lt"><b>${esc(bTitle(b))}</b><i>${esc(who(b))}</i></span><span class="yr">${esc(b.year||"")}</span></button>`}).join("")}
+   return h+`<button class="lrow bk" data-id="${esc(b.id)}">${coverHtml(b)}<span class="lt"><b>${esc(bTitle(b))}</b><i>${esc(who(b))}</i></span><span class="yr">${b.volume?`<span class="vol">t. ${esc(b.volume)}</span>`:""}${esc(b.year||"")}</span></button>`}).join("")}
  else{el.className="grid";el.innerHTML=arr.map(b=>`<button class="bk" data-id="${esc(b.id)}">${coverHtml(b)}<b>${esc(bTitle(b))}</b><i>${esc(list(b.authors)[0]||list(b.editors)[0]||"")}</i></button>`).join("")}
  el.querySelectorAll(".bk").forEach(x=>x.onclick=()=>openBook(x.dataset.id));
 }
@@ -313,7 +343,7 @@ function drawBook(){
  const bg=$("#bhBg");bg.style.backgroundImage=b.coverData?`url("${b.coverData}")`:"";bg.style.backgroundColor=hashC(b.title||b.isbn)[1];
  $("#bCover").innerHTML=coverHtml(b)+`<span class="camhint">${ico("camera")}</span><input id="cvIn" type="file" accept="image/*" capture="environment" hidden>`;
  $("#cvIn").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;const x=books.get(cur);x.coverData=await fileToData(f,560);x.coverSrc="foto";await dbPut(x);hap("ok");toast(t("saved"))};
- $("#bTitle").textContent=bTitle(b);$("#bAuth").textContent=who(b);$("#bMeta").textContent=[edTxt(b),b.pages_total&&(b.pages_total+" s.")].filter(Boolean).join(" · ");
+ $("#bTitle").textContent=bTitle(b);$("#bAuth").innerHTML=(list(b.authors).length?list(b.authors):list(b.editors)).map(a=>fbtn("person",a,a,"hlink")).join(", ");$("#bMeta").textContent=[edTxt(b),b.pages_total&&(b.pages_total+" s.")].filter(Boolean).join(" · ");
  $("#bBadges").innerHTML=(b.wish?`<span class="badge wish">${ico("cart")}${esc(t("wishBadge"))}</span>`:"")+((b.status||"todo")!=="ok"?`<span class="badge">${esc(t("st_"+(b.status||"todo")))}</span>`:"");
  const nq=quotesOf(cur);$("#bQn").textContent=nq||"";
  $$("#btabs button").forEach(x=>x.classList.toggle("on",x.dataset.bt===bookTab));requestAnimationFrame(()=>moveInd($("#btabs")));
@@ -328,13 +358,14 @@ function infoTab(b){
  const sm=similar(b);const tags=list(b.tags),cs=list(b.countries);const dn=typeof Intl.DisplayNames==="function"?new Intl.DisplayNames([LG],{type:"region"}):null;
  const loc=[b.room,b.rack&&(t("f_rack")+" "+b.rack),b.shelf&&(t("f_shelf")+" "+b.shelf)].filter(Boolean).join(" · ");
  return `<div class="status-line" id="bStatus"></div>
- ${sm.length?`<div class="warn">${ico("alert")}<div>${esc(t("otherEd"))}: ${sm.map(x=>`<a href="#" data-sim="${esc(x.id)}">${esc(bTitle(x))}</a> (${esc(edTxt(x)||"?")})`).join("; ")}</div></div>`:""}
+ ${sm.filter(x=>!twins(b).includes(x)).length?`<div class="warn">${ico("alert")}<div>${esc(t("otherEd"))}: ${sm.map(x=>`<a href="#" data-sim="${esc(x.id)}">${esc(bTitle(x))}</a> (${esc(edTxt(x)||"?")})`).join("; ")}</div></div>`:""}
+ ${(()=>{const tw=twins(b);return tw.length?`<div class="nudge">${ico("book")}<div><b>${esc(t("twinH"))}</b>${tw.map(x=>`<a href="#" data-sim="${esc(x.id)}">${esc(bTitle(x))}</a>`).join("; ")}. ${esc(t("twinP"))}</div><button class="btn sm" id="bTwin">${esc(t("twinB"))}</button></div>`:""})()}
  ${b.wish?`<button class="btn big" id="bBought">${ico("check")}${esc(t("bought"))}</button><div style="height:12px"></div>`:""}
  ${!isDone(b)&&b.isbn?`<div class="nudge">${ico("sparkle")}<div><b>${esc(t("nudgeFillH"))}</b>${esc(t("nudgeFillP"))}</div><button class="btn sm" id="bFill">${esc(t("nudgeFillB"))}</button></div>`:""}
  ${(b.status||"todo")!=="ok"||!b.publisher||!b.place?`<button class="btn ghost big" id="bPhotos" style="margin-bottom:12px">${ico("camera")}${esc(t("addPhotosThis"))}</button>`:""}
  ${b.title?`<div class="card"><h4>${esc(t("footnote"))}</h4><div class="cite">${esc(cite(b))}</div><div class="actions"><button class="btn ghost sm" id="bCite">${ico("copy")}${esc(t("copyCite"))}</button></div></div>`:""}
- <div class="card"><h4>${esc(t("facts"))}</h4><dl class="facts">${[["f_publisher",b.publisher],["f_place",b.place],["f_year",b.year],["f_edition",b.edition],["f_volume",b.volume],["f_series",b.series],["f_translators",list(b.translators).join(", ")],["f_editors",list(b.editors).join(", ")],["f_pages",b.pages_total],["f_lang",LANGS[b.language]||""],["f_isbn",b.isbn]].filter(x=>x[1]).map(([k,v])=>`<dt>${esc(t(k).replace(/ \(.*\)/,""))}</dt><dd>${esc(v)}</dd>`).join("")||`<dd style="grid-column:1/3;color:var(--mut)">—</dd>`}</dl></div>
- ${tags.length||cs.length?`<div class="card"><h4>${esc(t("subjects"))}</h4><div class="tags">${tags.map(x=>`<span class="tag">${esc(x)}</span>`).join("")}${cs.map(c=>`<span class="tag">${esc(dn?dn.of(c):c)}</span>`).join("")}</div></div>`:""}
+ <div class="card"><h4>${esc(t("facts"))}</h4><dl class="facts">${[["f_publisher",b.publisher&&fbtn("publisher",b.publisher,null,"flink")],["f_place",b.place&&esc(b.place)],["f_year",b.year&&esc(b.year)],["f_edition",b.edition&&esc(b.edition)],["f_volume",b.volume&&esc(b.volume)],["f_series",b.series&&fbtn("series",b.series,null,"flink")],["f_translators",list(b.translators).map(x=>fbtn("person",x,null,"flink")).join(", ")],["f_editors",list(b.editors).map(x=>fbtn("person",x,null,"flink")).join(", ")],["f_pages",b.pages_total&&esc(b.pages_total)],["f_lang",LANGS[b.language]&&fbtn("lang",b.language,LANGS[b.language],"flink")],["f_isbn",b.isbn&&esc(b.isbn)]].filter(x=>x[1]).map(([k,v])=>`<dt>${esc(t(k).replace(/ \(.*\)/,""))}</dt><dd>${v}</dd>`).join("")||`<dd style="grid-column:1/3;color:var(--mut)">—</dd>`}</dl></div>
+ ${tags.length||cs.length?`<div class="card"><h4>${esc(t("subjects"))}</h4><div class="tags">${tags.map(x=>fbtn("tag",x)).join("")}${cs.map(c=>fbtn("country",c,flag(c)+" "+(dn?dn.of(c):c))).join("")}</div></div>`:""}
  ${loc?`<div class="card"><h4>${esc(t("where"))}</h4>${esc(loc)}</div>`:""}
  ${b.notes?`<div class="card"><h4>${esc(t("notes"))}</h4><div style="white-space:pre-wrap">${esc(b.notes)}</div></div>`:""}`}
 function quotesTab(b){
@@ -358,6 +389,8 @@ function wireBook(b){
  const on=(s,f)=>{const el=$(s);if(el)el.onclick=f};
  on("#bCite",()=>copyTxt(cite(b)));
  on("#bFill",()=>describe(b.id,true));
+ on("#bTwin",async()=>{const o=twins(b)[0];if(!o)return;const a=await askText(t("whichVolThis"),"",b.volume||"",true,t("whichVolOther")+": "+bTitle(o),o.volume||"");if(!a)return;
+  if(a[0]){b.volume=normVol(a[0]);await dbPut(b)}if(a[1]){o.volume=normVol(a[1]);await dbPut(o)}hap("ok");drawBook()});
  on("#bPhotos",()=>openPhotos(b.id,"book"));
  on("#bBought",async()=>{b.wish=false;b.created=new Date().toISOString();await dbPut(b);hap("ok");toast(t("movedLib"))});
  on("#bSave",async()=>{FIELDS.forEach(k=>{const el=$("#e_"+k);if(!el)return;const v=el.value.trim();b[k]=ARR.includes(k)?list(v).map(s=>k==="countries"?s.toUpperCase():s):k==="isbn"?cleanIsbn(v):v});
@@ -592,7 +625,7 @@ const TOOLS=[
  {name:"szukaj_ksiazek",description:"Przeszukuje katalog domowej biblioteki po słowach z tytułu, autora, tematu, kraju, notatek lub po ISBN. Puste zapytanie zwraca przegląd katalogu.",input_schema:{type:"object",properties:{zapytanie:{type:"string"}},required:["zapytanie"]}},
  {name:"szukaj_w_stronach",description:"Przeszukuje przepisane strony i zaznaczone cytaty ze wszystkich książek (lub jednej, gdy podasz ksiazka_id). Zwraca fragmenty z numerem strony i gotowym przypisem. Używaj do pytań o treść, cytaty, argumenty, fakty z książek.",input_schema:{type:"object",properties:{zapytanie:{type:"string"},ksiazka_id:{type:"string"}},required:["zapytanie"]}},
  {name:"uzupelnij_opis",description:"Wyszukuje w katalogach bibliotecznych i zapisuje brakujące dane książki (tytuł, autor, wydawca, rok, strony, okładka). Podaj id z szukaj_ksiazek albo ISBN. Puste = wszystkie książki bez tytułu.",input_schema:{type:"object",properties:{ksiazka:{type:"string"}}}},
- {name:"popraw_opis",description:"Zapisuje poprawki podane przez użytkownika w opisie jednej książki. Pola: title, subtitle, authors, editors, translators, publisher, place, year, edition, series, pages_total, language (kod), tags, countries (kody ISO), room, rack, shelf, notes. Tylko na wyraźną prośbę.",input_schema:{type:"object",properties:{id:{type:"string"},pola:{type:"object"}},required:["id","pola"]}},
+ {name:"popraw_opis",description:"Zapisuje poprawki podane przez użytkownika w opisie jednej książki. Pola: title, subtitle, volume (numer tomu), authors, editors, translators, publisher, place, year, edition, series, pages_total, language (kod), tags, countries (kody ISO), room, rack, shelf, notes. Tylko na wyraźną prośbę.",input_schema:{type:"object",properties:{id:{type:"string"},pola:{type:"object"}},required:["id","pola"]}},
  {type:"web_search_20250305",name:"web_search",max_uses:5}];
 async function runTool(name,inp){
  if(name==="szukaj_w_stronach")return findPages(inp.zapytanie||"",inp.ksiazka_id||"");
