@@ -80,6 +80,9 @@ const TX={
  fk_tag:["Temat","Subject","Тема"],fk_country:["Kraj","Country","Страна"],fk_person:["Osoba","Person","Автор"],fk_publisher:["Wydawca","Publisher","Издательство"],fk_series:["Seria","Series","Серия"],fk_lang:["Język","Language","Язык"],
  twinH:["Ta sama książka stoi na półce drugi raz:","The same book is on the shelf twice:","Та же книга есть ещё раз:"],twinP:["Jeśli to różne tomy, wpisz ich numery.","If they're different volumes, enter their numbers.","Если это разные тома, укажите номера."],twinB:["Tomy","Volumes","Тома"],
  whichVolThis:["Tom tej książki","Volume of this book","Том этой книги"],whichVolOther:["Tom drugiej","Volume of the other","Том второй"],
+ g_sync:["Synchronizacja","Sync","Синхронизация"],syncH:["Automatyczna kopia na GitHub","Automatic copy to GitHub","Автокопия на GitHub"],syncInfo:["Po każdej zmianie i przy zamknięciu aplikacja sama zapisuje katalog z cytatami w twoim prywatnym repozytorium. Stamtąd korzysta z niego Claude. Okładki i zdjęcia stron zostają w telefonie.","After every change the catalogue is saved to your private repository, where Claude reads it.","После каждого изменения каталог сохраняется в вашем приватном репозитории."],
+ syncNow:["Synchronizuj teraz","Sync now","Синхронизировать"],syncOff:["Wyłączona, wpisz repozytorium i token","Off, enter repository and token","Выключена"],syncLast:["Ostatnio:","Last:","Последняя:"],syncBusy:["Synchronizuję…","Syncing…","Синхронизация…"],syncOk:["Zsynchronizowano","Synced","Синхронизировано"],
+ syncNoCfg:["Najpierw wpisz repozytorium i token","Enter repository and token first","Сначала укажите репозиторий и токен"],syncAuth:["Token nie działa albo nie ma prawa zapisu do repozytorium","Token invalid or lacks write access","Токен не работает"],syncNoRepo:["Nie znalazłem repozytorium. Sprawdź nazwę i czy token ma do niego dostęp.","Repository not found","Репозиторий не найден"],
  next:["Dalej","Next","Далее"],start:["Zaczynamy","Let's start","Начнём"],skip:["Pomiń","Skip","Пропустить"]
 };
 let LG=localStorage.getItem("lib_lang")||"pl";
@@ -130,10 +133,13 @@ const getAll=st=>new Promise((res,rej)=>{const q=idb.transaction(st).objectStore
 function put(st,x){return new Promise((res,rej)=>{const tx=idb.transaction(st,"readwrite");tx.objectStore(st).put(x);tx.oncomplete=()=>res(x);tx.onerror=()=>rej(tx.error)})}
 function del(st,id){return new Promise(res=>{const tx=idb.transaction(st,"readwrite");tx.objectStore(st).delete(id);tx.oncomplete=()=>res()})}
 let rq=null;function refreshSoon(){if(rq)return;rq=requestAnimationFrame(()=>{rq=null;refreshAll()})}
-async function dbPut(b){b.updated=new Date().toISOString();books.set(b.id,b);await put("books",b);refreshSoon();return b}
-async function dbDel(id){books.delete(id);await del("books",id);refreshSoon()}
-async function pgPut(x){x.updated=new Date().toISOString();pages.set(x.id,x);await put("pages",x);refreshSoon();return x}
-async function pgDel(id){pages.delete(id);await del("pages",id);refreshSoon()}
+async function dbPut(b,keep){if(!keep)b.updated=new Date().toISOString();books.set(b.id,b);unDel(b.id);await put("books",b);refreshSoon();if(!keep)syncSoon();return b}
+async function dbDel(id,keep){books.delete(id);await del("books",id);if(!keep)markDel(id);refreshSoon();if(!keep)syncSoon()}
+async function pgPut(x,keep){if(!keep)x.updated=new Date().toISOString();pages.set(x.id,x);unDel(x.id);await put("pages",x);refreshSoon();if(!keep)syncSoon();return x}
+async function pgDel(id,keep){pages.delete(id);await del("pages",id);if(!keep)markDel(id);refreshSoon();if(!keep)syncSoon()}
+const delMap=()=>{try{return JSON.parse(localStorage.getItem("lib_del")||"{}")}catch(e){return{}}};
+function markDel(id){const m=delMap();m[id]=new Date().toISOString();localStorage.setItem("lib_del",JSON.stringify(m))}
+function unDel(id){const m=delMap();if(m[id]){delete m[id];localStorage.setItem("lib_del",JSON.stringify(m))}}
 const pagesOf=id=>[...pages.values()].filter(x=>x.bookId===id).sort((a,b)=>(parseInt(a.page)||0)-(parseInt(b.page)||0));
 const quotesOf=id=>pagesOf(id).reduce((n,x)=>n+list(x.quotes).length,0);
 const isDone=b=>!!(b.title&&b.publisher&&b.year&&(list(b.authors).length||list(b.editors).length));
@@ -680,11 +686,52 @@ $("#expBtn").onclick=async()=>{
 $("#impIn").onchange=async()=>{const f=$("#impIn").files[0];$("#impIn").value="";if(!f)return;
  try{const j=JSON.parse(await f.text());const arr=Array.isArray(j)?j:(j.books||[]);let n=0;
   for(const raw of arr){if(!raw||!(raw.title||raw.isbn))continue;const b=Object.assign({},raw);b.id=b.id||uid();
-   const same=books.get(b.id)||[...books.values()].find(x=>b.isbn&&x.isbn&&to13(x.isbn)===to13(b.isbn));
+   const same=books.get(b.id)||[...books.values()].find(x=>b.isbn&&x.isbn&&to13(x.isbn)===to13(b.isbn)&&volOf(x)===volOf(b));
    if(same){if((same.updated||"")>(b.updated||""))continue;b.id=same.id;if(!b.coverData&&same.coverData)b.coverData=same.coverData}
    b.created=b.created||new Date().toISOString();await dbPut(b);n++}
   for(const x of (j.pages||[])){if(!x||!x.bookId||!books.has(x.bookId))continue;const old=pages.get(x.id);if(old&&(old.updated||"")>(x.updated||""))continue;if(old&&!x.image&&old.image)x.image=old.image;await pgPut(x)}
   hap("ok");toast(`${t("imported")} ${n}`)}catch(e){toast(errMsg(e))}};
+
+
+/* ---------- Automatyczna synchronizacja z prywatnym repozytorium GitHub ---------- */
+const SYNC_FILE="biblioteka.json";
+const gh=()=>({repo:localStorage.getItem("lib_gh_repo")||"",tok:localStorage.getItem("lib_gh_tok")||""});
+let syncT=null,syncing=false,syncAgain=false;
+function syncSoon(ms=15000){if(!gh().tok)return;clearTimeout(syncT);syncT=setTimeout(()=>syncNow(),ms)}
+function b64utf8(str){const by=new TextEncoder().encode(str);let s="";for(let i=0;i<by.length;i+=0x8000)s+=String.fromCharCode.apply(null,by.subarray(i,i+0x8000));return btoa(s)}
+function exportData(){return{app:"biblioteka",version:3,exported:new Date().toISOString(),
+ opis:"Katalog domowej biblioteki Macieja Dachowskiego: książki (books), przepisane strony z zaznaczonymi cytatami (pages, pole quotes, page = numer strony) i gotowe przypisy (przypis).",
+ books:[...books.values()].map(b=>Object.assign({},b,{coverData:undefined,przypis:b.title?cite(b):undefined})),
+ pages:[...pages.values()].map(x=>Object.assign({},x,{image:undefined,przypis:books.has(x.bookId)?cite(books.get(x.bookId),x.page):undefined})),deleted:delMap()}}
+async function ghReq(path,opt={}){const {repo,tok}=gh();const headers=Object.assign({"Authorization":"Bearer "+tok,"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"},opt.headers||{});
+ return await http(`https://api.github.com/repos/${repo}/contents/${path}`,{method:opt.method||"GET",headers,data:opt.data||null,type:opt.type||"json"})}
+async function mergeRemote(j){let n=0;const dels=j.deleted||{};const local=delMap();
+ for(const [id,when] of Object.entries(dels)){if(local[id])continue;const b=books.get(id)||pages.get(id);if(b&&(b.updated||"")<=when){if(books.has(id))await dbDel(id,true);else await pgDel(id,true);local[id]=when;n++}}
+ localStorage.setItem("lib_del",JSON.stringify(local));
+ for(const raw of (j.books||[])){if(!raw||!raw.id||local[raw.id])continue;const old=books.get(raw.id);if(old&&(old.updated||"")>=(raw.updated||""))continue;const b=Object.assign({},raw);delete b.przypis;if(old&&old.coverData)b.coverData=old.coverData;if(!b.coverData)delete b.coverData;await dbPut(b,true);n++}
+ for(const raw of (j.pages||[])){if(!raw||!raw.id||local[raw.id]||!books.has(raw.bookId))continue;const old=pages.get(raw.id);if(old&&(old.updated||"")>=(raw.updated||""))continue;const x=Object.assign({},raw);delete x.przypis;if(old&&old.image)x.image=old.image;if(!x.image)delete x.image;await pgPut(x,true);n++}
+ return n}
+async function syncNow(loud){
+ const {repo,tok}=gh();if(!repo||!tok){if(loud)toast(t("syncNoCfg"));return}
+ if(!navigator.onLine){if(loud)toast(t("offlineQ"));return}
+ if(syncing){syncAgain=true;return}syncing=true;drawSync(t("syncBusy"),true);
+ try{let sha;
+  try{const meta=await ghReq(SYNC_FILE+"?t="+Date.now());sha=meta.sha;
+   if(sha&&sha!==localStorage.getItem("lib_gh_sha")){const raw=await ghReq(SYNC_FILE,{headers:{"Accept":"application/vnd.github.raw+json"},type:"text"});const j=typeof raw==="string"?JSON.parse(raw):raw;await mergeRemote(j)}}
+  catch(e){if(e.status!==404)throw e}
+  const body={message:"Synchronizacja z telefonu "+new Date().toISOString().slice(0,16).replace("T"," "),content:b64utf8(JSON.stringify(exportData(),null,1))};if(sha)body.sha=sha;
+  const r=await ghReq(SYNC_FILE,{method:"PUT",data:body,headers:{"Content-Type":"application/json"}});
+  localStorage.setItem("lib_gh_sha",r.content.sha);localStorage.setItem("lib_gh_last",new Date().toISOString());drawSync();if(loud){hap("ok");toast(t("syncOk"))}}
+ catch(e){const m=e.status===401||e.status===403?t("syncAuth"):e.status===404?t("syncNoRepo"):errMsg(e);drawSync(m);if(loud)toast(m)}
+ finally{syncing=false;if(syncAgain){syncAgain=false;syncSoon(3000)}}}
+function drawSync(msg,busy){const el=$("#syncState");if(!el)return;const {repo,tok}=gh();const last=localStorage.getItem("lib_gh_last");
+ el.innerHTML=busy?`<i class="spin"></i> ${esc(msg)}`:esc(msg||(!tok?t("syncOff"):last?`${t("syncLast")} ${new Date(last).toLocaleString(LG)} · ${repo}`:repo))}
+function wireSync(){const {repo}=gh();$("#ghRepo").value=repo||"dachomac-arch/biblioteka-dane";drawSync();
+ $("#ghSave").onclick=()=>{const r=$("#ghRepo").value.trim().replace(/^https?:\/\/github\.com\//,"").replace(/\/$/,""),k=$("#ghTok").value.trim();
+  if(r)localStorage.setItem("lib_gh_repo",r);if(k)localStorage.setItem("lib_gh_tok",k);$("#ghTok").value="";localStorage.removeItem("lib_gh_sha");hap();syncNow(true)};
+ $("#ghNow").onclick=()=>syncNow(true);
+ if(P.App)P.App.addListener("pause",()=>{if(syncT){clearTimeout(syncT);syncNow()}});
+ document.addEventListener("visibilitychange",()=>{if(document.hidden&&syncT){clearTimeout(syncT);syncNow()}})}
 
 /* ---------- Powitanie ---------- */
 let onbI=0;
@@ -704,5 +751,5 @@ window.addEventListener("resize",()=>{moveInd($("#shelfSeg"));moveInd($("#btabs"
  applyLang();drawSpk();drawSuggest();bub(t("hello"),"ai");$("#shelf").classList.add("stagger");
  $("#aboutTxt").textContent=`Biblioteka · wersja 1.__BUILD__ · ${isNative?"Android":"przeglądarka"}`;
  if(!localStorage.getItem("lib_onb"))startOnb();
- runQueue();
+ wireSync();runQueue();if(gh().tok)setTimeout(()=>syncNow(),2500);
 })();

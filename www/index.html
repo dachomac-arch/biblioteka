@@ -105,6 +105,14 @@
    <div class="seg small" id="langSeg"><button data-l="pl">Polski</button><button data-l="en">English</button><button data-l="ru">Русский</button></div>
   </div>
   <div class="group">
+   <h4 data-t="g_sync"></h4>
+   <div class="row-item"><svg><use href="#i-cloud"/></svg><div><b data-t="syncH"></b><small id="syncState"></small></div></div>
+   <input class="inp" id="ghRepo" placeholder="konto/repozytorium" autocomplete="off" style="margin:4px 0 8px">
+   <div class="keyrow"><input id="ghTok" type="password" placeholder="github_pat_…" autocomplete="off"><button class="btn sm" id="ghSave" data-t="save"></button></div>
+   <p class="hint" data-t="syncInfo"></p>
+   <button class="row-item btnrow" id="ghNow" style="margin-top:6px"><svg><use href="#i-upload"/></svg><div><b data-t="syncNow"></b></div></button>
+  </div>
+  <div class="group">
    <h4 data-t="g_copy"></h4>
    <button class="row-item btnrow" id="expBtn"><svg><use href="#i-upload"/></svg><div><b data-t="export"></b><small data-t="exportSub"></small></div></button>
    <label class="row-item btnrow"><svg><use href="#i-download"/></svg><div><b data-t="import"></b><small data-t="importSub"></small></div><input id="impIn" type="file" accept="application/json,.json" hidden></label>

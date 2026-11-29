@@ -284,7 +284,7 @@ textarea.inp{min-height:80px}
 .btnrow{border-top:1px solid var(--line)}
 .group h4+.btnrow{border-top:0}
 .keyrow{display:flex;gap:8px;margin:4px 0}
-.keyrow input{flex:1;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.keyrow input{flex:1;min-width:0;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#fff}
 .hint{font-size:13px;color:var(--mut);margin:8px 0 0}
 
 /* ---- powitanie ---- */
