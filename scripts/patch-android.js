@@ -42,3 +42,27 @@ const run = parseInt(process.env.GITHUB_RUN_NUMBER || "1", 10);
 b = b.replace(/versionCode \d+/, `versionCode ${run}`).replace(/versionName "[^"]*"/, `versionName "1.${run}"`);
 fs.writeFileSync(g, b);
 console.log("Wersja", run);
+
+// Stały klucz podpisu: każda kolejna wersja instaluje się jako aktualizacja.
+const ks = require("path").resolve("keystore/debug.keystore").replace(/\\/g, "/");
+let bg = fs.readFileSync(g, "utf8");
+if (!bg.includes("signingConfigs.stala")) {
+  bg += `
+android {
+    signingConfigs {
+        stala {
+            storeFile file("${ks}")
+            storePassword "android"
+            keyAlias "androiddebugkey"
+            keyPassword "android"
+        }
+    }
+    buildTypes {
+        debug { signingConfig signingConfigs.stala }
+        release { signingConfig signingConfigs.stala }
+    }
+}
+`;
+  fs.writeFileSync(g, bg);
+  console.log("Podpis ustawiony:", ks);
+}
