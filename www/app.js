@@ -39,7 +39,7 @@ const TX={
  f_publisher:["Wydawca","Publisher","Издательство"],f_place:["Miejsce wydania","Place","Место"],f_year:["Rok","Year","Год"],f_edition:["Wydanie","Edition","Издание"],f_series:["Seria","Series","Серия"],f_isbn:["ISBN","ISBN","ISBN"],
  f_pages:["Liczba stron","Pages","Страниц"],f_lang:["Język","Language","Язык"],f_tags:["Tematy (oddziel średnikiem)","Subjects (;)","Темы (;)"],f_countries:["Kraje, kody ISO (np. GE; AM)","Countries (ISO)","Страны (ISO)"],
  f_room:["Pokój","Room","Комната"],f_rack:["Regał","Bookcase","Стеллаж"],f_shelf:["Półka","Shelf","Полка"],f_notes:["Notatki","Notes","Заметки"],f_status:["Stan opisu","Status","Статус"],
- m_fill:["Uzupełnij z internetu","Fill in from the internet","Заполнить из интернета"],m_readPage:["Odczytaj stronę tytułową lub metryczkę","Read title or imprint page","Прочитать титул"],m_cover:["Zmień zdjęcie okładki","Change cover photo","Сменить обложку"],
+ m_fill:["Uzupełnij z internetu","Fill in from the internet","Заполнить из интернета"],m_readPage:["Uzupełnij ze zdjęć strony tytułowej i metryczki","Complete from title and imprint photos","Дополнить по фото титула"],m_cover:["Zmień zdjęcie okładki","Change cover photo","Сменить обложку"],
  m_typeQ:["Wpisz cytat ręcznie","Type a quote","Ввести цитату"],m_toWish:["Przenieś do listy zakupów","Move to to buy list","В список покупок"],m_del:["Usuń z biblioteki","Delete","Удалить"],
  deleted:["Usunięto","Deleted","Удалено"],undo:["Cofnij","Undo","Отменить"],
  addH:["Dodaj książkę","Add a book","Добавить книгу"],addLead:["Wybierz, dokąd trafi i jak ją dodać.","Choose where it goes and how to add it.","Куда и как добавить."],
@@ -75,6 +75,7 @@ const TX={
  mapNoCountry:["Bez przypisanego kraju","Without a country","Без страны"],mapNoCountryP:["Boblio przypisze kraje po tytułach i tematach.","Boblio will assign countries from titles and subjects.","Боблио определит страны."],mapFillB:["Przypisz","Assign","Назначить"],
  mapFilled:["Przypisano kraje książkom:","Countries assigned to books:","Страны назначены книгам:"],mapEmptyH:["Mapa jest jeszcze pusta","The map is still empty","Карта пока пуста"],mapEmptyP:["Kraje pojawią się, gdy książki będą miały je w opisie.","Countries appear once books have them.","Страны появятся из описаний."],
  addNext:["Dodaj następną:","Add the next one:","Добавить следующую:"],nx_scan:["Skan kodu","Scan code","Штрихкод"],nx_photo:["Zdjęcia","Photos","Фото"],nx_manual:["Ręcznie","Type in","Вручную"],done:["Gotowe","Done","Готово"],
+ addPhotosThis:["Uzupełnij ze zdjęć strony tytułowej i metryczki","Complete from title and imprint page photos","Дополнить по фото титула"],photosFor:["Dopiszę dane wydrukowane w książce:","I'll add the printed details to:","Добавлю данные в книгу:"],readFill:["Odczytaj i uzupełnij","Read and complete","Прочитать и дополнить"],
  next:["Dalej","Next","Далее"],start:["Zaczynamy","Let's start","Начнём"],skip:["Pomiń","Skip","Пропустить"]
 };
 let LG=localStorage.getItem("lib_lang")||"pl";
@@ -312,7 +313,8 @@ function infoTab(b){
  ${sm.length?`<div class="warn">${ico("alert")}<div>${esc(t("otherEd"))}: ${sm.map(x=>`<a href="#" data-sim="${esc(x.id)}">${esc(bTitle(x))}</a> (${esc(edTxt(x)||"?")})`).join("; ")}</div></div>`:""}
  ${b.wish?`<button class="btn big" id="bBought">${ico("check")}${esc(t("bought"))}</button><div style="height:12px"></div>`:""}
  ${!isDone(b)&&b.isbn?`<div class="nudge">${ico("sparkle")}<div><b>${esc(t("nudgeFillH"))}</b>${esc(t("nudgeFillP"))}</div><button class="btn sm" id="bFill">${esc(t("nudgeFillB"))}</button></div>`:""}
- <div class="card"><h4>${esc(t("footnote"))}</h4><div class="cite">${esc(cite(b))}</div><div class="actions"><button class="btn ghost sm" id="bCite">${ico("copy")}${esc(t("copyCite"))}</button></div></div>
+ ${(b.status||"todo")!=="ok"||!b.publisher||!b.place?`<button class="btn ghost big" id="bPhotos" style="margin-bottom:12px">${ico("camera")}${esc(t("addPhotosThis"))}</button>`:""}
+ ${b.title?`<div class="card"><h4>${esc(t("footnote"))}</h4><div class="cite">${esc(cite(b))}</div><div class="actions"><button class="btn ghost sm" id="bCite">${ico("copy")}${esc(t("copyCite"))}</button></div></div>`:""}
  <div class="card"><h4>${esc(t("facts"))}</h4><dl class="facts">${[["f_publisher",b.publisher],["f_place",b.place],["f_year",b.year],["f_edition",b.edition],["f_series",b.series],["f_translators",list(b.translators).join(", ")],["f_editors",list(b.editors).join(", ")],["f_pages",b.pages_total],["f_lang",LANGS[b.language]||""],["f_isbn",b.isbn]].filter(x=>x[1]).map(([k,v])=>`<dt>${esc(t(k).replace(/ \(.*\)/,""))}</dt><dd>${esc(v)}</dd>`).join("")||`<dd style="grid-column:1/3;color:var(--mut)">—</dd>`}</dl></div>
  ${tags.length||cs.length?`<div class="card"><h4>${esc(t("subjects"))}</h4><div class="tags">${tags.map(x=>`<span class="tag">${esc(x)}</span>`).join("")}${cs.map(c=>`<span class="tag">${esc(dn?dn.of(c):c)}</span>`).join("")}</div></div>`:""}
  ${loc?`<div class="card"><h4>${esc(t("where"))}</h4>${esc(loc)}</div>`:""}
@@ -338,6 +340,7 @@ function wireBook(b){
  const on=(s,f)=>{const el=$(s);if(el)el.onclick=f};
  on("#bCite",()=>copyTxt(cite(b)));
  on("#bFill",()=>describe(b.id,true));
+ on("#bPhotos",()=>openPhotos(b.id,"book"));
  on("#bBought",async()=>{b.wish=false;b.created=new Date().toISOString();await dbPut(b);hap("ok");toast(t("movedLib"))});
  on("#bSave",async()=>{FIELDS.forEach(k=>{const el=$("#e_"+k);if(!el)return;const v=el.value.trim();b[k]=ARR.includes(k)?list(v).map(s=>k==="countries"?s.toUpperCase():s):k==="isbn"?cleanIsbn(v):v});
   b.language=$("#e_language").value;b.status=$("#e_status").value;if(b.status!=="ok"&&isDone(b))b.status="ok";b.autofilled=[];await dbPut(b);hap("ok");toast(t("saved"));bookTab="info";drawBook()});
@@ -365,7 +368,7 @@ function askText(title,lead,val="",short=false,title2="",val2=""){return new Pro
 $("#bMenu").onclick=()=>{const b=books.get(cur);if(!b)return;
  $("#menuIn").innerHTML=`<h3>${esc(bTitle(b))}</h3><p class="lead">${esc(who(b))}</p><div class="menu">
   ${b.isbn?`<button data-m="fill">${ico("globe")}${esc(t("m_fill"))}</button>`:""}
-  <label><button data-m="read" style="pointer-events:none">${ico("image")}${esc(t("m_readPage"))}</button><input id="mRead" type="file" accept="image/*" capture="environment" hidden></label>
+  <button data-m="photos">${ico("image")}${esc(t("m_readPage"))}</button>
   <label><button style="pointer-events:none">${ico("camera")}${esc(t("m_cover"))}</button><input id="mCover" type="file" accept="image/*" capture="environment" hidden></label>
   <button data-m="type">${ico("pen")}${esc(t("m_typeQ"))}</button>
   ${!b.wish?`<button data-m="wish">${ico("cart")}${esc(t("m_toWish"))}</button>`:""}
@@ -374,12 +377,11 @@ $("#bMenu").onclick=()=>{const b=books.get(cur);if(!b)return;
  const done=()=>closeSheet("menuSheet");
  $$("#menuIn [data-m]").forEach(x=>x.onclick=async()=>{const m=x.dataset.m;done();
   if(m==="fill")describe(b.id,true);
+  if(m==="photos")openPhotos(b.id,"book");
   if(m==="type"){const v=await askText(t("typeQH"),t("typeQP"),"",false,t("pageNo"),"");if(v&&v[0]){await pgPut({id:uid(),bookId:b.id,page:v[1],note:"",text:"",quotes:[v[0]],created:new Date().toISOString()});bookTab="quotes";drawBook();hap("ok")}}
   if(m==="wish"){b.wish=true;await dbPut(b);toast(t("saved"))}
   if(m==="del"){const ps=pagesOf(b.id);closeBook();for(const p of ps)await pgDel(p.id);await dbDel(b.id);hap("heavy");toast(t("deleted"),t("undo"),async()=>{await dbPut(b);for(const p of ps)await pgPut(p)})}});
  $("#mCover").onchange=async e=>{const f=e.target.files[0];e.target.value="";done();if(!f)return;b.coverData=await fileToData(f,560);b.coverSrc="foto";await dbPut(b);hap("ok")};
- $("#mRead").onchange=async e=>{const f=e.target.files[0];e.target.value="";done();if(!f)return;if(!localStorage.getItem("lib_key")){toast(t("noKey"));return}
-  const id=b.id;setStatus(id,t("reading"),true);try{const r=await readImages([await fileToData(f,1600)]);const x=books.get(id);const got=mergeInto(x,r);x.autofilled=got;if(isDone(x))x.status="ok";else if(got.length&&x.status==="todo")x.status="check";await dbPut(x);setStatus(id,`${t("found")} ${got.length}`);hap("ok");if(got.includes("isbn"))describe(id)}catch(err){setStatus(id,errMsg(err))}};
 };
 
 /* ---------- Wyszukiwanie opisu w katalogach ---------- */
@@ -433,18 +435,19 @@ async function runQueue(loud){if(!navigator.onLine)return;const L=[...books.valu
 window.addEventListener("online",()=>{renderStats();runQueue()});window.addEventListener("offline",renderStats);
 
 /* ---------- Dodawanie ---------- */
-let addMode="lib",addPanel="home",addRes=null;const shots={cover:null,title:null,back:null};
-function openAdd(mode){addMode=mode||(shelfMode==="wish"?"wish":"lib");addPanel="home";addRes=null;drawAdd();openSheet("addSheet");$("#fab").classList.add("open");hap()}
+let addMode="lib",addPanel="home",addRes=null,photoFor=null,photoFrom="";const shots={cover:null,title:null,back:null};
+function openAdd(mode){photoFor=null;addMode=mode||(shelfMode==="wish"?"wish":"lib");addPanel="home";addRes=null;drawAdd();openSheet("addSheet");$("#fab").classList.add("open");hap()}
 $("#fab").onclick=()=>{if($("#addSheet").classList.contains("on"))closeSheet("addSheet");else openAdd()};
+function openPhotos(id,from){photoFor=id;photoFrom=from;addPanel="photos";if(from==="book"){shots.cover=shots.title=shots.back=null}drawAdd();if(!$("#addSheet").classList.contains("on"))openSheet("addSheet");hap()}
 function drawAdd(){const el=$("#addIn");
  const modeSeg=`<div class="seg" id="addSeg"><button data-am="lib" class="${addMode==="lib"?"on":""}">${ico("book")}${esc(t("modeLib"))}</button><button data-am="wish" class="${addMode==="wish"?"on":""}">${ico("cart")}${esc(t("modeWish"))}</button><i class="seg-ind"></i></div>`;
  if(addPanel==="home")el.innerHTML=`<div class="panel"><h3>${esc(t("addH"))}</h3><p class="lead">${esc(t("addLead"))}</p>${modeSeg}<div class="tiles stagger">
   <button class="tile" data-go="scan"><span class="ti c1">${ico("scan")}</span><span><b>${esc(t("t_scan"))}</b><small>${esc(t("t_scanS"))}</small></span></button>
   <button class="tile" data-go="photos"><span class="ti c2">${ico("camera")}</span><span><b>${esc(t("t_photo"))}</b><small>${esc(t("t_photoS"))}</small></span></button>
   <button class="tile" data-go="manual"><span class="ti c3">${ico("pen")}</span><span><b>${esc(t("t_manual"))}</b><small>${esc(t("t_manualS"))}</small></span></button></div></div>`;
- if(addPanel==="photos")el.innerHTML=`<div class="panel"><h3>${esc(t("photosH"))}</h3><p class="lead">${esc(t("photosLead"))}</p><div class="shots">${["cover","title","back"].map((k,i)=>`<label class="shot ${shots[k]?"has":""}" data-k="${k}">${shots[k]?`<img src="${shots[k]}" alt="">`:""}<span class="n">${i+1}</span>${ico("camera")}<span>${esc(t("sh_"+k))}</span><input type="file" accept="image/*" capture="environment" hidden></label>`).join("")}</div>
-  <button class="btn primary big" id="readBtn" ${Object.values(shots).some(Boolean)?"":"disabled"}>${ico("sparkle")}${esc(t("readAdd"))}</button>
-  <div class="btnrow2" style="margin-top:10px"><button class="btn ghost" data-go="home">${ico("back")}${esc(t("back"))}</button><label class="btn ghost">${ico("image")}${esc(t("gallery"))}<input id="galIn" type="file" accept="image/*" multiple hidden></label></div></div>`;
+ if(addPanel==="photos")el.innerHTML=`<div class="panel"><h3>${esc(t("photosH"))}</h3><p class="lead">${photoFor&&books.get(photoFor)?esc(t("photosFor"))+" <b>"+esc(bTitle(books.get(photoFor)))+"</b>":esc(t("photosLead"))}</p><div class="shots">${["cover","title","back"].map((k,i)=>`<label class="shot ${shots[k]?"has":""}" data-k="${k}">${shots[k]?`<img src="${shots[k]}" alt="">`:""}<span class="n">${i+1}</span>${ico("camera")}<span>${esc(t("sh_"+k))}</span><input type="file" accept="image/*" capture="environment" hidden></label>`).join("")}</div>
+  <button class="btn primary big" id="readBtn" ${Object.values(shots).some(Boolean)?"":"disabled"}>${ico("sparkle")}${esc(t(photoFor?"readFill":"readAdd"))}</button>
+  <div class="btnrow2" style="margin-top:10px"><button class="btn ghost" data-go="${photoFor?"pback":"home"}">${ico("back")}${esc(t("back"))}</button><label class="btn ghost">${ico("image")}${esc(t("gallery"))}<input id="galIn" type="file" accept="image/*" multiple hidden></label></div></div>`;
  if(addPanel==="manual")el.innerHTML=`<div class="panel"><h3>${esc(t("manualH"))}</h3><p class="lead">${esc(addMode==="wish"?t("modeWish"):t("modeLib"))}</p>
   <label class="f">${esc(t("f_title"))}</label><input class="inp" id="mTitle"><label class="f">${esc(t("f_authors"))}</label><input class="inp" id="mAuth">
   <label class="f">ISBN · ${esc(t("isbnOr"))}</label><input class="inp" id="mIsbn" inputmode="numeric" placeholder="978…">
@@ -459,15 +462,16 @@ function drawResult(){if(addPanel!=="result")return;const b=books.get(addRes);if
  const box=$("#resBox");if(box&&box.dataset.id===b.id){box.innerHTML=resultInfo(b);return}
  $("#addIn").innerHTML=`<div class="panel"><h3>${esc(t("resFound"))}</h3><p class="lead">${esc(b.wish?t("modeWish"):t("modeLib"))}</p>
   <div class="result" id="resBox" data-id="${esc(b.id)}">${resultInfo(b)}</div>
+  <button class="btn ghost big" id="rPhotos" style="margin-top:-2px">${ico("camera")}${esc(t("addPhotosThis"))}</button>
   <p class="lead small">${esc(t("addNext"))}</p>
   <div class="next3"><button data-nx="scan"><span class="ti c1">${ico("scan")}</span>${esc(t("nx_scan"))}</button><button data-nx="photos"><span class="ti c2">${ico("camera")}</span>${esc(t("nx_photo"))}</button><button data-nx="manual"><span class="ti c3">${ico("pen")}</span>${esc(t("nx_manual"))}</button></div>
   <div class="btnrow2" style="margin-top:12px"><button class="btn ghost" id="rOpen">${esc(t("open"))}</button><button class="btn" id="rDone">${ico("check")}${esc(t("done"))}</button></div></div>`;
- $("#rOpen").onclick=()=>{closeSheet("addSheet");openBook(b.id)};$("#rDone").onclick=()=>closeSheet("addSheet");
+ $("#rOpen").onclick=()=>{closeSheet("addSheet");openBook(b.id)};$("#rDone").onclick=()=>closeSheet("addSheet");$("#rPhotos").onclick=()=>openPhotos(b.id,"result");
  $$("#addIn [data-nx]").forEach(x=>x.onclick=()=>{hap();const g=x.dataset.nx;if(g==="scan"){scan();return}addRes=null;addPanel=g;drawAdd();if(g==="manual")setTimeout(()=>$("#mTitle")?.focus(),250)})}
 function wireAdd(){
  $$("#addIn [data-am]").forEach(b=>b.onclick=()=>{addMode=b.dataset.am;$$("#addIn [data-am]").forEach(x=>x.classList.toggle("on",x===b));moveInd($("#addSeg"));hap()});
  const seg=$("#addSeg");if(seg)requestAnimationFrame(()=>moveInd(seg));
- $$("#addIn [data-go]").forEach(b=>b.onclick=()=>{const g=b.dataset.go;hap();if(g==="scan"){scan();return}addPanel=g;drawAdd();if(g==="manual")setTimeout(()=>$("#mTitle")?.focus(),250)});
+ $$("#addIn [data-go]").forEach(b=>b.onclick=()=>{const g=b.dataset.go;hap();if(g==="scan"){scan();return}if(g==="pback"){const id=photoFor;photoFor=null;if(photoFrom==="book"){closeSheet("addSheet");return}addRes=id;addPanel="result";drawAdd();return}if(g==="home")photoFor=null;addPanel=g;drawAdd();if(g==="manual")setTimeout(()=>$("#mTitle")?.focus(),250)});
  $$("#addIn .shot input").forEach(inp=>inp.onchange=async()=>{const f=inp.files[0];inp.value="";if(!f)return;shots[inp.closest(".shot").dataset.k]=await fileToData(f,1600);drawAdd()});
  const gi=$("#galIn");if(gi)gi.onchange=async()=>{const fs=[...gi.files].slice(0,3);gi.value="";const ks=["cover","title","back"].filter(k=>!shots[k]);for(const f of fs){const k=ks.shift();if(!k)break;shots[k]=await fileToData(f,1600)}drawAdd()};
  const rb=$("#readBtn");if(rb)rb.onclick=readShots;
@@ -506,13 +510,19 @@ async function readImages(datas){
  const content=datas.map(d=>({type:"image",source:{type:"base64",media_type:"image/jpeg",data:d.split(",")[1]}}));content.push({type:"text",text:PHOTO_PROMPT});
  const r=await claude({messages:[{role:"user",content}],max_tokens:1500});
  const txt=r.content.filter(c=>c.type==="text").map(c=>c.text).join("");const m=txt.match(/\{[\s\S]*\}/);if(!m)throw new Error(t("notFound"));return JSON.parse(m[0])}
-function mergeInto(x,r){const got=[];for(const k of ["title","title_tr","subtitle","authors","editors","translators","publisher","place","year","edition","series","pages_total","tags","countries"]){const have=x[k];if(have&&(!Array.isArray(have)||have.length))continue;let v=r[k];
+function mergeInto(x,r,over){const auto=over?list(x.autofilled):[];const got=[];for(const k of ["title","title_tr","subtitle","authors","editors","translators","publisher","place","year","edition","series","pages_total","tags","countries"]){const have=x[k];if(have&&(!Array.isArray(have)||have.length)&&!(auto.includes(k)&&["title","subtitle","authors","editors","translators","publisher","place","year","edition","series","pages_total"].includes(k)))continue;let v=r[k];
   if(Array.isArray(v)||ARR.includes(k)){v=list(v);if(k==="countries")v=v.map(c=>c.toUpperCase());if(!v.length)continue}else{v=String(v??"").trim();if(!v)continue}x[k]=v;got.push(k)}
  if(!x.isbn&&r.isbn&&validIsbn(to13(r.isbn))){x.isbn=to13(r.isbn);got.push("isbn")}
  if(!x.language&&LANGS[r.language]){x.language=r.language;got.push("language")}return got}
 async function readShots(){
  if(!localStorage.getItem("lib_key")){toast(t("noKey"));return}if(!navigator.onLine){toast(t("offlineQ"));return}
  addPanel="busy";drawAdd();
+ if(photoFor&&books.get(photoFor)){const id=photoFor;try{const r=await readImages(["cover","title","back"].map(k=>shots[k]).filter(Boolean));const x=books.get(id);
+   const hadIsbn=!!x.isbn;const got=mergeInto(x,r,true);if(shots.cover){x.coverData=await shrink(shots.cover,560);x.coverSrc="foto";got.push("cover")}
+   x.autofilled=got;x.status=isDone(x)?"ok":"check";await dbPut(x);hap("ok");shots.cover=shots.title=shots.back=null;setStatus(id,`${t("found")} ${got.length}`);photoFor=null;
+   if(photoFrom==="book"){closeSheet("addSheet");toast(`${t("found")} ${got.length}`);if(cur===id){bookTab="info";drawBook()}}else{addRes=id;addPanel="result";drawAdd()}
+   if(!hadIsbn&&x.isbn)describe(id)}
+  catch(e){toast(errMsg(e));addPanel="photos";drawAdd()}return}
  try{const r=await readImages(["cover","title","back"].map(k=>shots[k]).filter(Boolean));
   if(r.isbn&&validIsbn(to13(r.isbn))&&await checkDup(to13(r.isbn))){if(addPanel==="busy"){addPanel="photos";drawAdd()}return}
   const b={id:uid(),title:"",status:"todo",wish:addMode==="wish",created:new Date().toISOString()};const got=mergeInto(b,r);
