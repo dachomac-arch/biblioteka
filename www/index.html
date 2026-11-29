@@ -552,7 +552,7 @@ document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.query
  try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
  await openDB();(await dbAll()).forEach(b=>books.set(b.id,b));(await pgAll()).forEach(x=>pages.set(x.id,x));$("#qq").addEventListener("input",renderQuotes);
  applyLang();renderQuotes();drawSpk();bub(t("hello"),"ai");
- $("#aboutTxt").textContent=`Biblioteka 1.0 · ${books.size} ${t("books")} · ${isNative?"Android":"przeglądarka"}`;
+ $("#aboutTxt").textContent=`Biblioteka wersja 1.__BUILD__ · ${books.size} ${t("books")} · ${isNative?"Android":"przeglądarka"}`;
  runQueue();
 })();
 </script>
