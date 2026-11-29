@@ -72,6 +72,8 @@ const TX={
  o1h:["Twoja biblioteka w kieszeni","Your library in your pocket","Ваша библиотека в кармане"],o1p:["Wszystkie książki z domu, z okładkami i miejscem na półce. Działa też bez internetu.","All your books with covers and shelf places. Works offline.","Все книги с обложками. Работает без интернета."],
  o2h:["Dodajesz jednym gestem","Add with one tap","Добавление одним касанием"],o2p:["Pomarańczowy plus na dole. Skanujesz kod, a opis i okładkę aplikacja znajdzie sama. Ostrzeże też, jeśli książkę już masz.","The orange plus scans the barcode and finds the rest. It warns you about duplicates.","Оранжевый плюс сканирует код и находит описание."],
  o3h:["Boblio i cytaty do doktoratu","Boblio and dissertation quotes","Боблио и цитаты"],o3p:["Zaznacz fragment ołówkiem i zrób zdjęcie strony. Boblio przepisze ją, zapisze cytat z przypisem i znajdzie go, gdy zapytasz.","Mark a passage and photograph the page. Boblio saves the quote with a footnote.","Отметьте фрагмент и сфотографируйте страницу."],
+ mapNoCountry:["Bez przypisanego kraju","Without a country","Без страны"],mapNoCountryP:["Boblio przypisze kraje po tytułach i tematach.","Boblio will assign countries from titles and subjects.","Боблио определит страны."],mapFillB:["Przypisz","Assign","Назначить"],
+ mapFilled:["Przypisano kraje książkom:","Countries assigned to books:","Страны назначены книгам:"],mapEmptyH:["Mapa jest jeszcze pusta","The map is still empty","Карта пока пуста"],mapEmptyP:["Kraje pojawią się, gdy książki będą miały je w opisie.","Countries appear once books have them.","Страны появятся из описаний."],
  next:["Dalej","Next","Далее"],start:["Zaczynamy","Let's start","Начнём"],skip:["Pomiń","Skip","Пропустить"]
 };
 let LG=localStorage.getItem("lib_lang")||"pl";
@@ -197,11 +199,12 @@ function renderShelf(){
  else if(sortBy==="year")arr.sort((a,b)=>(parseInt(b.year)||0)-(parseInt(a.year)||0)||C.compare(a.title||"",b.title||""));
  else arr.sort((a,b)=>C.compare(key(a),key(b))||C.compare(a.title||"",b.title||""));
  $$("#sortChips [data-s]").forEach(b=>b.classList.toggle("on",b.dataset.s===sortBy));
- $("#vToggle").innerHTML=ico(viewMode==="list"?"grid":"list");
+ $$("#vSeg [data-vm]").forEach(b=>b.classList.toggle("on",b.dataset.vm===viewMode));$("#sortChips").classList.toggle("mapmode",viewMode==="map");
  const el=$("#shelf");
- if(!arr.length){const [h,p]=q?["emptyFindH","emptyFindP"]:shelfMode==="wish"?["emptyWishH","emptyWishP"]:["emptyLibH","emptyLibP"];
+ if(!arr.length&&!(viewMode==="map"&&q)){const [h,p]=q?["emptyFindH","emptyFindP"]:shelfMode==="wish"?["emptyWishH","emptyWishP"]:["emptyLibH","emptyLibP"];
   el.className="";el.innerHTML=`<div class="empty stagger"><div class="em-ill"><img src="img/art.jpg" alt=""></div><h3>${esc(t(h))}</h3><p>${esc(t(p))}</p>${!q?`<button class="btn primary" id="emptyAdd">${ico("plus")}${esc(t("addH"))}</button>`:""}</div>`;
   const ea=$("#emptyAdd");if(ea)ea.onclick=()=>openAdd(shelfMode);return}
+ if(viewMode==="map"){renderMap(arr,total);return}
  if(viewMode==="list"){let last="";el.className="lst";
   el.innerHTML=arr.map(b=>{let h="";if(sortBy==="author"||sortBy==="title"){const L=(key(b)[0]||"#").toUpperCase();if(L!==last){last=L;h=`<div class="letter">${esc(L)}</div>`}}
    return h+`<button class="lrow bk" data-id="${esc(b.id)}">${coverHtml(b)}<span class="lt"><b>${esc(bTitle(b))}</b><i>${esc(who(b))}</i></span><span class="yr">${esc(b.year||"")}</span></button>`}).join("")}
@@ -210,9 +213,70 @@ function renderShelf(){
 }
 $("#q").addEventListener("input",renderShelf);
 $$("#sortChips [data-s]").forEach(b=>b.onclick=()=>{sortBy=b.dataset.s;localStorage.setItem("lib_sort",sortBy);hap();renderShelf()});
-$("#vToggle").onclick=()=>{viewMode=viewMode==="list"?"grid":"list";localStorage.setItem("lib_view",viewMode);hap();renderShelf()};
+$$("#vSeg [data-vm]").forEach(b=>b.onclick=()=>{if(viewMode===b.dataset.vm)return;viewMode=b.dataset.vm;localStorage.setItem("lib_view",viewMode);hap();$("#shelf").classList.remove("stagger");void $("#shelf").offsetWidth;$("#shelf").classList.add("stagger");renderShelf()});
 $$("#shelfSeg [data-sm]").forEach(b=>b.onclick=()=>{shelfMode=b.dataset.sm;$$("#shelfSeg button").forEach(x=>x.classList.toggle("on",x===b));moveInd($("#shelfSeg"));hap();$("#shelf").classList.remove("stagger");void $("#shelf").offsetWidth;renderShelf()});
 $("#queueBtn").onclick=()=>runQueue(true);
+
+
+/* ---------- Mapa ---------- */
+let WORLD=null,vb=null,mapSel=null;
+const flag=a=>/^[A-Z]{2}$/.test(a)?String.fromCodePoint(...[...a].map(c=>127397+c.charCodeAt(0))):"";
+const cName=a=>{try{return new Intl.DisplayNames([LG],{type:"region"}).of(a)}catch(e){return a}};
+function mix(t){const A=[201,220,205],B=[35,80,58];return `rgb(${A.map((v,i)=>Math.round(v+(B[i]-v)*t)).join(",")})`}
+async function loadWorld(){if(!WORLD){try{WORLD=await (await fetch("img/world.json")).json()}catch(e){WORLD=null}}return WORLD}
+function countByCountry(arr){const m=new Map();for(const b of arr)for(const c of new Set(list(b.countries).map(x=>x.toUpperCase())))m.set(c,(m.get(c)||[]).concat(b));return m}
+async function renderMap(arr,total){
+ const el=$("#shelf");el.className="";const W=await loadWorld();if(viewMode!=="map")return;
+ const by=countByCountry(arr);const max=Math.max(1,...[...by.values()].map(v=>v.length));
+ const without=arr.filter(b=>!list(b.countries).length);
+ const ranked=[...by.entries()].sort((a,b)=>b[1].length-a[1].length);
+ if(!W){el.innerHTML=`<div class="empty"><p>Mapa nie wczytała się.</p></div>`;return}
+ const paths=W.c.map(c=>{const n=(by.get(c.a)||[]).length;return `<path class="c ${n?"has":""}" data-a="${c.a}" d="${c.d}" ${n?`style="fill:${mix(.25+.75*Math.sqrt(n/max))}"`:""}/>`}).join("");
+ const lbls=ranked.map(([a,bs])=>{const c=W.c.find(x=>x.a===a);return c?`<text class="lbl" x="${c.c[0]}" y="${c.c[1]}">${bs.length}</text>`:""}).join("");
+ el.innerHTML=`<div class="mapcard" id="mapcard"><svg class="world" id="world" preserveAspectRatio="xMidYMid meet"><path class="sea" d="${W.sphere}"/>${paths}<g id="lbls">${lbls}</g></svg>
+  <div class="mapzoom"><button data-z="1.6" aria-label="Przybliż">+</button><button data-z="0.62" aria-label="Oddal">−</button><button data-z="0" aria-label="Cała mapa">${ico("globe")}</button></div>
+  <div class="maplegend">1<i></i>${max}</div></div>
+  ${without.length?`<div class="nudge">${ico("map")}<div><b>${esc(t("mapNoCountry"))}: ${without.length}</b>${esc(t("mapNoCountryP"))}</div><button class="btn sm" id="mapFill">${esc(t("mapFillB"))}</button></div>`:""}
+  ${ranked.length?`<div class="crank stagger">${ranked.map(([a,bs])=>`<button class="crow" data-a="${a}"><span class="fl">${flag(a)}</span><b>${esc(cName(a))}</b><span class="bar"><i style="width:${Math.round(100*bs.length/max)}%"></i></span><small>${bs.length}</small></button>`).join("")}</div>`:`<div class="empty"><h3>${esc(t("mapEmptyH"))}</h3><p>${esc(t("mapEmptyP"))}</p></div>`}`;
+ const svg=$("#world");
+ // początkowy kadr: kraje z książkami
+ if(!vb){let bb=null;for(const [a] of ranked){const p=svg.querySelector(`path[data-a="${a}"]`);if(!p)continue;const r=p.getBBox();if(r.width>400)continue;bb=bb?{x1:Math.min(bb.x1,r.x),y1:Math.min(bb.y1,r.y),x2:Math.max(bb.x2,r.x+r.width),y2:Math.max(bb.y2,r.y+r.height)}:{x1:r.x,y1:r.y,x2:r.x+r.width,y2:r.y+r.height}}
+  vb=bb?fitVB(bb.x1-40,bb.y1-30,bb.x2-bb.x1+80,bb.y2-bb.y1+60):{x:0,y:0,w:W.w,h:W.h}}
+ applyVB();wireMap(svg,by);
+ $$("#shelf .crow").forEach(b=>b.onclick=()=>countrySheet(b.dataset.a,by.get(b.dataset.a)));
+ const mf=$("#mapFill");if(mf)mf.onclick=()=>assignCountries(without);
+}
+function fitVB(x,y,w,h){const ar=0.82;if(h/w<ar){const nh=w*ar;y-=(nh-h)/2;h=nh}else{const nw=h/ar;x-=(nw-w)/2;w=nw}return{x,y,w,h}}
+function applyVB(){const svg=$("#world");if(!svg||!vb)return;const W=WORLD;vb.w=Math.min(Math.max(vb.w,40),W.w*1.1);vb.h=vb.w*0.82;vb.x=Math.min(Math.max(vb.x,-vb.w*.3),W.w-vb.w*.7);vb.y=Math.min(Math.max(vb.y,-vb.h*.3),W.h-vb.h*.7);
+ svg.setAttribute("viewBox",`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);const k=vb.w/1000;$$("#lbls text").forEach(x=>{x.style.fontSize=(Math.max(3,32*k))+"px";x.style.strokeWidth=(Math.max(.8,7*k))+"px"})}
+function zoomAt(f,cx,cy){const nw=vb.w/f,nh=nw*0.82;vb.x=cx-(cx-vb.x)*(nw/vb.w);vb.y=cy-(cy-vb.y)*(nh/vb.h);vb.w=nw;vb.h=nh;applyVB()}
+function wireMap(svg,by){
+ const pts=new Map();let moved=0,pinch0=null;
+ const toSvg=(x,y)=>{const r=svg.getBoundingClientRect();const s=Math.max(vb.w/r.width,vb.h/r.height);return[vb.x+(x-r.left-(r.width-vb.w/s)/2)*s,vb.y+(y-r.top-(r.height-vb.h/s)/2)*s]};
+ svg.addEventListener("pointerdown",e=>{svg.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);moved=0;if(pts.size===2){const [a,b]=[...pts.values()];pinch0={d:Math.hypot(a[0]-b[0],a[1]-b[1]),w:vb.w}}});
+ svg.addEventListener("pointermove",e=>{if(!pts.has(e.pointerId))return;const p0=pts.get(e.pointerId);const dx=e.clientX-p0[0],dy=e.clientY-p0[1];pts.set(e.pointerId,[e.clientX,e.clientY]);moved+=Math.abs(dx)+Math.abs(dy);
+  if(pts.size===1){const r=svg.getBoundingClientRect();const s=Math.max(vb.w/r.width,vb.h/r.height);vb.x-=dx*s;vb.y-=dy*s;applyVB()}
+  else if(pts.size===2&&pinch0){const [a,b]=[...pts.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);const [cx,cy]=toSvg((a[0]+b[0])/2,(a[1]+b[1])/2);zoomAt(vb.w/(pinch0.w*pinch0.d/d),cx,cy)}});
+ const up=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch0=null;
+  if(moved<8&&e.type==="pointerup"){const tg=document.elementFromPoint(e.clientX,e.clientY);const a=tg&&tg.dataset&&tg.dataset.a;if(a&&by.has(a))countrySheet(a,by.get(a))}};
+ svg.addEventListener("pointerup",up);svg.addEventListener("pointercancel",up);
+ svg.addEventListener("wheel",e=>{e.preventDefault();const [cx,cy]=toSvg(e.clientX,e.clientY);zoomAt(e.deltaY<0?1.25:0.8,cx,cy)},{passive:false});
+ $$(".mapzoom [data-z]").forEach(b=>b.onclick=()=>{const z=+b.dataset.z;hap();if(!z){vb={x:0,y:0,w:WORLD.w,h:WORLD.h};applyVB();return}zoomAt(z,vb.x+vb.w/2,vb.y+vb.h/2)});
+}
+function countrySheet(a,bs){hap();$$("#world path.sel").forEach(p=>p.classList.remove("sel"));const p=$(`#world path[data-a="${a}"]`);if(p){p.classList.add("sel");p.parentNode.insertBefore(p,$("#lbls"))}
+ const C=col();bs=[...bs].sort((x,y)=>C.compare(authKey(x),authKey(y)));
+ $("#menuIn").innerHTML=`<h3>${flag(a)} ${esc(cName(a))}</h3><p class="lead">${esc(t("myBooks"))}: ${bs.length}</p><div class="sheetbooks">${bs.map(b=>`<button class="lrow" data-id="${esc(b.id)}">${coverHtml(b)}<span class="lt"><b>${esc(bTitle(b))}</b><i>${esc(who(b))}</i></span><span class="yr">${esc(b.year||"")}</span></button>`).join("")}</div>`;
+ openSheet("menuSheet");$$("#menuIn .lrow").forEach(x=>x.onclick=()=>{closeSheet("menuSheet");openBook(x.dataset.id)})}
+async function assignCountries(arr){
+ if(!localStorage.getItem("lib_key")){toast(t("noKey"));return}if(!navigator.onLine){toast(t("offlineQ"));return}
+ const btn=$("#mapFill");if(btn){btn.disabled=true;btn.innerHTML='<i class="spin" style="border-top-color:#fff"></i>'}
+ let n=0;
+ try{for(let i=0;i<arr.length;i+=40){const part=arr.slice(i,i+40).map(b=>({id:b.id,tytul:b.title,podtytul:b.subtitle||"",autor:who(b),tematy:list(b.tags).join(", ")}));
+   const r=await claude({max_tokens:3000,messages:[{role:"user",content:`Dla każdej książki podaj kraje lub regiony, których dotyczy jej treść (nie kraj wydania ani autora), jako kody ISO 3166-1 alfa-2, najwyżej 4 na książkę. Krym, Donbas i inne okupowane ziemie Ukrainy to UA. Abchazja i Osetia Południowa to GE. Gdy książka nie dotyczy konkretnego kraju, zwróć pustą listę. Odpowiedz wyłącznie JSON w postaci {"<id>":["GE","AM"]}.\n\n${JSON.stringify(part)}`}]});
+   const txt=r.content.filter(c=>c.type==="text").map(c=>c.text).join("");const m=txt.match(/\{[\s\S]*\}/);if(!m)continue;const j=JSON.parse(m[0]);
+   for(const [id,cs] of Object.entries(j)){const b=books.get(id);const v=list(cs).map(x=>x.toUpperCase()).filter(x=>/^[A-Z]{2}$/.test(x));if(b&&v.length&&!list(b.countries).length){b.countries=v;await dbPut(b);n++}}}
+  hap("ok");toast(`${t("mapFilled")} ${n}`)}
+ catch(e){toast(errMsg(e))}finally{renderShelf()}}
 
 /* ---------- Karta książki ---------- */
 const FIELDS=["title","subtitle","authors","editors","translators","publisher","place","year","edition","series","isbn","pages_total","tags","countries","room","rack","shelf","notes"];
