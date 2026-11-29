@@ -27,7 +27,7 @@ jobs:
         run: npm install
 
       - name: Numer wersji
-        run: sed -i "s/__BUILD__/${{ github.run_number }}/" www/index.html
+        run: sed -i "s/__BUILD__/${{ github.run_number }}/" www/index.html www/app.js
 
       - name: Projekt Androida
         run: |

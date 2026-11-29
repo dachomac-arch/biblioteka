@@ -3,666 +3,153 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#23503a">
+<meta name="theme-color" content="#f3ece1">
 <title>Biblioteka</title>
-<style>
-:root{--ink:#23503a;--ink2:#2f6a52;--paper:#f2eadf;--card:#fffaf2;--gold:#d8703c;--gold2:#f6cfb4;--red:#b23a2a;--green:#2f7a55;--line:#e3d4c0;--mut:#7a6b5c;--sea:#2a6fb0;--teal:#1f8a78;--text:#2b231d;--kraft:#a88566}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;min-height:100%;background:var(--paper) url(img/paper.jpg);background-blend-mode:soft-light;color:var(--text);font:16px/1.45 Georgia,"Times New Roman",serif}
-button,input,select,textarea{font:inherit;color:inherit}
-header{position:relative;z-index:5;color:var(--text);padding:calc(env(safe-area-inset-top) + 16px) 18px 16px;display:flex;align-items:flex-end;gap:14px;min-height:150px;background:linear-gradient(160deg,#efe4d4 0%,#e4d2bb 60%,#d9c2a5 100%);border-radius:0 0 22px 22px;box-shadow:0 6px 18px #2b231d26;overflow:hidden}
-header:after{content:"";position:absolute;left:0;right:0;bottom:0;height:7px;background:linear-gradient(90deg,var(--sea),var(--teal),var(--sea))}
-header .art{width:96px;flex:none;align-self:center;background:#fbf7f0;padding:6px;border-radius:3px;box-shadow:0 8px 20px #2b231d55,0 0 0 1px #00000014;transform:rotate(2deg);margin-top:26px}
-header .art img{display:block;width:100%;height:auto}
-header .lang{position:absolute;top:calc(env(safe-area-inset-top) + 10px);right:12px;background:#fff8;border-color:#2b231d22}
-header .lang button{color:var(--text)}
-header h1{font-size:31px;margin:0 0 6px;flex:1;letter-spacing:.4px;font-weight:normal;color:var(--ink)}
-header h1 small{display:block;font-size:14px;color:var(--gold);font-style:italic;letter-spacing:.2px;margin-top:3px}
-.lang{display:flex;border:1px solid #ffffff40;border-radius:20px;overflow:hidden}
-.lang button{background:none;border:0;color:#f6f1e7;padding:4px 9px;font-size:13px}
-.lang button.on{background:var(--gold);color:#fff}
-main{padding:14px 14px calc(env(safe-area-inset-bottom) + 86px)}
-nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--card);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom)}
-nav button{flex:1;background:none;border:0;padding:9px 1px 8px;font-size:11px;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:2px}
-nav button svg{width:24px;height:24px}
-nav button.on{color:var(--ink);font-weight:bold}
-nav button.on svg{color:var(--gold)}
-.tab{display:none}.tab.on{display:block}
-.search{display:flex;gap:8px;margin-bottom:12px}
-input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
-textarea{min-height:70px}
-label.f{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
-.btn{border:0;border-radius:12px;padding:12px 16px;background:var(--ink);color:#fff;font-weight:bold}
-.btn.gold{background:var(--gold)}.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
-.btn.red{background:var(--red)}.btn.sm{padding:8px 12px;font-size:14px;border-radius:10px}
-.btn:disabled{opacity:.5}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.stats{font-size:13px;color:var(--mut);margin:-4px 0 10px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:14px}
-.bk{background:none;border:0;padding:0;text-align:left;display:block;align-self:start;color:var(--text)}
-.cov{aspect-ratio:2/3;border-radius:4px 8px 8px 4px;overflow:hidden;background:linear-gradient(150deg,var(--c1,#2f6a52),var(--c2,#1d3f2e));box-shadow:0 6px 14px #2b231d40,inset 6px 0 0 #0000002a;position:relative;display:flex;align-items:flex-end}
-.cov img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.cov span{position:relative;color:#fff8ee;font-size:13px;padding:10px 10px 12px 14px;line-height:1.25;font-style:italic}
-.cov:before{content:"";position:absolute;left:14px;right:10px;top:12px;height:1px;background:#fff6}
-.bk b{display:block;font-size:13px;margin-top:6px;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-.bk i{font-size:12px;color:var(--mut)}
-.dot{position:absolute;top:6px;right:6px;width:10px;height:10px;border-radius:50%;border:2px solid #fff}
-.dot.todo{background:var(--red)}.dot.check{background:var(--gold)}.dot.ok{background:var(--green)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
-.big{width:100%;padding:22px;font-size:18px;display:flex;align-items:center;justify-content:center;gap:12px}
-.big svg{width:30px;height:30px}
-.msg{font-size:14px;color:var(--ink2);margin-top:8px;min-height:1em}
-.msg.err{color:var(--red)}
-.sheet{position:fixed;inset:0;z-index:20;background:#1d234088;display:none;align-items:flex-end}
-.sheet.on{display:flex}
-.sheet>div{background:var(--paper);width:100%;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px 16px calc(env(safe-area-inset-bottom) + 20px)}
-.bhead{display:flex;gap:14px}
-.bhead .cov{width:110px;flex:none}
-.bhead h2{margin:0 0 6px;font-size:20px;line-height:1.2}
-.gold-o{outline:3px solid var(--gold)}
-.chat{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
-.bub{padding:10px 12px;border-radius:14px;max-width:88%;white-space:pre-wrap}
-.bub.me{align-self:flex-end;background:var(--ink);color:#fff;border-bottom-right-radius:4px}
-.bub.ai{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:4px}
-.ask{position:sticky;bottom:calc(env(safe-area-inset-bottom) + 70px);display:flex;gap:6px;background:var(--paper);padding-top:6px}
-.ico{width:46px;flex:none;padding:0;display:flex;align-items:center;justify-content:center}
-.ico svg{width:22px;height:22px}
-.ico.on{background:var(--red)}
-.muted{color:var(--mut);font-size:13px}
-.badge{display:inline-block;font-size:12px;padding:2px 8px;border-radius:10px;background:var(--gold2);color:var(--ink)}
-.q{font-size:13px;color:var(--mut)}
-h3{margin:4px 0 10px;font-size:17px}
-.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.shot{position:relative;aspect-ratio:3/4;border:2px dashed var(--line);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:12px;color:var(--mut);background:#fff;overflow:hidden;padding:4px}
-.shot svg{width:26px;height:26px;margin-bottom:4px;color:var(--gold)}
-.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.shot.has{border-style:solid;border-color:var(--gold)}
-.pg{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;margin:8px 0}
-.pg .qt{border-left:3px solid var(--gold);padding:4px 8px;margin:6px 0;background:#fffaf0;white-space:pre-wrap}
-.pg .tx{white-space:pre-wrap;font-size:14px;max-height:9em;overflow:hidden;color:var(--ink2)}
-.pg .tx.full{max-height:none}
-.qitem{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
-.qitem .qt{border-left:3px solid var(--gold);padding-left:10px;white-space:pre-wrap}
-.seg{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:12px;background:#fff}
-.seg button{flex:1;border:0;background:none;padding:11px 6px;font-weight:bold;color:var(--mut)}
-.seg button.on{background:var(--ink);color:#fff}
-.seg button.on.w{background:var(--red)}
-.warn{background:#fdecea;border:1px solid #e8b4ad;color:#7a2318;border-radius:12px;padding:10px 12px;margin:8px 0;font-size:14px}
-.wish .cov{filter:saturate(.6)}
-.tools{display:flex;gap:8px;align-items:center;margin-bottom:12px}
-.tools select{flex:1}
-.vbtn{width:44px;height:44px;flex:none;border:1px solid var(--line);background:#fff;border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--mut)}
-.vbtn.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.vbtn svg{width:20px;height:20px}
-.lst{display:flex;flex-direction:column;gap:0}
-.lst .letter{font-size:22px;color:var(--gold);margin:14px 0 4px;border-bottom:1px solid var(--line);padding-bottom:2px}
-.lrow{display:flex;gap:12px;align-items:center;background:none;border:0;border-bottom:1px solid var(--line);padding:9px 2px;text-align:left;width:100%}
-.lrow .cov{width:42px;flex:none}.lrow .cov span{display:none}.lrow .cov:before{display:none}
-.lrow .lt{flex:1;min-width:0}.lrow .lt b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lrow .lt i{display:block;font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lrow .yr{font-size:13px;color:var(--kraft)}
-.card{box-shadow:0 2px 10px #2b231d14}
-.btn{box-shadow:0 2px 6px #2b231d22}
-nav{box-shadow:0 -4px 16px #2b231d1f}
-.aiw{display:flex;gap:8px;align-items:flex-end;align-self:flex-start;max-width:94%}
-.aiw .av{width:34px;height:34px;flex:none;border-radius:50%;background:#fbf7f0 url(img/art.jpg) 30% 30%/260%;box-shadow:0 2px 6px #2b231d44;border:2px solid #fff}
-.aiw .bub{max-width:none}
-.boblio{display:flex;align-items:center;gap:10px;margin:0 0 12px}
-.boblio .av{width:46px;height:46px;border-radius:50%;background:#fbf7f0 url(img/art.jpg) 30% 30%/260%;box-shadow:0 2px 8px #2b231d44;border:2px solid #fff}
-.boblio b{font-size:20px;color:var(--ink)}.boblio span{display:block;font-size:13px;color:var(--mut);font-style:italic}
-.qbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:10px 0 4px}
-.foot{font-size:14px;background:#fff;border:1px dashed var(--line);border-radius:10px;padding:10px;margin:10px 0}
-</style>
+<link rel="stylesheet" href="app.css">
 </head>
 <body>
-<header>
-  <div class="art"><img src="img/art.jpg" alt=""></div>
-  <h1 data-t="app">Biblioteka<small data-t="sub">domowa · Maciej Dachowski</small></h1>
-  <div class="lang"><button data-l="pl">PL</button><button data-l="en">EN</button><button data-l="ru">RU</button></div>
-</header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <symbol id="i-shelf" viewBox="0 0 24 24"><path d="M4 20V5M8.5 20V5M13 20l3-15 4 .8-3 15z"/><path d="M2 20h20"/></symbol>
+  <symbol id="i-quote" viewBox="0 0 24 24"><path d="M4 19c3 0 6-2 6-7V5H4v7h3.5c0 3-1.5 4.5-3.5 4.5zM14 19c3 0 6-2 6-7V5h-6v7h3.5c0 3-1.5 4.5-3.5 4.5z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-scan" viewBox="0 0 24 24"><path d="M3 7V4h3M21 7V4h-3M3 17v3h3M21 17v3h-3M7 8v8M10 8v8M13.5 8v8M17 8v8"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 2-1.5L22 7H6"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></symbol>
+  <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.3-9.3M16 7l3 3M18 5l2 2"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M18 10h-1.3A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-sail" viewBox="0 0 24 24"><path d="M12 2v15M12 3 5 15h7M13 6l6 9h-6"/><path d="M3 19c3 2 15 2 18 0"/></symbol>
+  <symbol id="i-sort" viewBox="0 0 24 24"><path d="M3 6h13M3 12h9M3 18h5M17 10v10M14 17l3 3 3-3"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></symbol>
+ </defs>
+</svg>
 
-<main>
-  <section class="tab on" id="t-shelf">
-    <div class="search"><input id="q" type="search" data-p="searchPh"></div>
-    <div class="row" style="margin-bottom:10px">
-      <select id="fStatus" style="flex:1"><option value="" data-t="allBooks"></option><option value="todo" data-t="st_todo"></option><option value="check" data-t="st_check"></option><option value="ok" data-t="st_ok"></option></select>
-      <select id="fLang" style="flex:1"></select>
-    </div>
-    <div class="tools">
-      <select id="sortBy"><option value="author" data-t="s_author"></option><option value="title" data-t="s_title"></option><option value="year" data-t="s_year"></option><option value="added" data-t="s_added"></option></select>
-      <button class="vbtn" id="vGrid" aria-label="Kafelki"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></button>
-      <button class="vbtn" id="vList" aria-label="Lista"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></button>
-    </div>
+<div id="app">
+ <!-- PÓŁKI -->
+ <section class="view on" id="v-shelf">
+  <header class="masthead">
+   <figure class="frame"><img src="img/art.jpg" alt=""></figure>
+   <div class="mh-text">
+    <p class="hello" id="hello"></p>
+    <h1>Biblioteka</h1>
     <div class="stats" id="stats"></div>
-    <div class="grid" id="grid"></div>
-  </section>
+   </div>
+  </header>
+  <div class="seg" id="shelfSeg" role="tablist">
+   <button class="on" data-sm="lib"><svg><use href="#i-book"/></svg><span data-t="myBooks"></span> <b id="nLib"></b></button>
+   <button data-sm="wish"><svg><use href="#i-cart"/></svg><span data-t="toBuy"></span> <b id="nWish"></b></button>
+   <i class="seg-ind"></i>
+  </div>
+  <label class="search"><svg><use href="#i-search"/></svg><input id="q" type="search" data-p="searchPh" autocomplete="off"></label>
+  <div class="chips" id="sortChips">
+   <button data-s="author" data-t="s_author"></button><button data-s="title" data-t="s_title"></button><button data-s="year" data-t="s_year"></button><button data-s="added" data-t="s_added"></button>
+   <span class="sp"></span>
+   <button class="ico" id="vToggle" aria-label="Widok"><svg><use href="#i-list"/></svg></button>
+  </div>
+  <div class="banner" id="queueBanner" hidden><svg><use href="#i-sparkle"/></svg><span id="queueTxt"></span><button id="queueBtn" data-t="fillNow"></button></div>
+  <div id="shelf"></div>
+ </section>
 
-  <section class="tab" id="t-add">
-    <div class="seg"><button data-am="lib" class="on" data-t="modeLib"></button><button data-am="wish" class="w" data-t="modeWish"></button></div>
-    <button class="btn gold big" id="scanBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7V4h3M21 7V4h-3M3 17v3h3M21 17v3h-3M7 8v8M10 8v8M13 8v8M16 8v8"/></svg><span data-t="scan"></span></button>
-    <div class="msg" id="addMsg"></div>
-    <div class="card" style="margin-top:12px">
-      <h3 data-t="photosH"></h3>
-      <p class="q" data-t="photosInfo"></p>
-      <div class="shots">
-        <label class="shot" data-k="cover"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><span data-t="sh_cover"></span><input type="file" accept="image/*" capture="environment" hidden></label>
-        <label class="shot" data-k="title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><span data-t="sh_title"></span><input type="file" accept="image/*" capture="environment" hidden></label>
-        <label class="shot" data-k="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><span data-t="sh_back"></span><input type="file" accept="image/*" capture="environment" hidden></label>
-      </div>
-      <div class="row" style="margin-top:10px"><button class="btn gold" id="readBtn" data-t="readAdd" disabled></button><label class="btn sm ghost"><span data-t="gallery"></span><input id="galIn" type="file" accept="image/*" multiple hidden></label></div>
-      <div class="msg" id="photoMsg"></div>
-    </div>
-    <div class="card">
-      <label class="f" data-t="isbnLbl"></label>
-      <div class="row"><input id="isbnIn" inputmode="numeric" placeholder="978…" style="flex:1"><button class="btn" id="isbnBtn" data-t="add"></button></div>
-    </div>
-    <div class="card">
-      <h3 data-t="manual"></h3>
-      <label class="f" data-t="f_title"></label><input id="mTitle">
-      <label class="f" data-t="f_authors"></label><input id="mAuth">
-      <div class="row" style="margin-top:12px"><button class="btn ghost" id="mBtn" data-t="add"></button></div>
-    </div>
-    <div class="card" id="queueCard" hidden>
-      <div class="row"><span id="queueTxt" style="flex:1"></span><button class="btn sm gold" id="queueBtn" data-t="fillNow"></button></div>
-    </div>
-  </section>
+ <!-- CYTATY -->
+ <section class="view" id="v-quotes">
+  <header class="pagehead"><h2 data-t="quotesH"></h2><p class="sub" id="qstats"></p></header>
+  <label class="search"><svg><use href="#i-search"/></svg><input id="qq" type="search" data-p="qSearchPh" autocomplete="off"></label>
+  <div id="qlist"></div>
+ </section>
 
-  <section class="tab" id="t-ai">
-    <div class="boblio"><i class="av"></i><div><b>Boblio</b><span data-t="boblioSub"></span></div></div>
-    <div class="chat" id="log"></div>
-    <div class="ask">
-      <button class="btn ghost ico" id="spk" title=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path id="spkWave" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg></button>
-      <input id="askIn" data-p="askPh" style="flex:1">
-      <button class="btn ico" id="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/></svg></button>
-      <button class="btn gold ico" id="send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></button>
-    </div>
-  </section>
+ <!-- BOBLIO -->
+ <section class="view" id="v-boblio">
+  <header class="pagehead boblio-head"><i class="av big"></i><div><h2>Boblio</h2><p class="sub" data-t="boblioSub"></p></div>
+   <button class="ico round" id="spk" aria-label="Głos"><svg><use href="#i-mute"/></svg></button></header>
+  <div class="chat" id="log"></div>
+  <div class="suggest" id="suggest"></div>
+  <div class="composer">
+   <input id="askIn" data-p="askPh" autocomplete="off">
+   <button class="ico round" id="mic" aria-label="Mów"><svg><use href="#i-mic"/></svg></button>
+   <button class="ico round primary" id="send" aria-label="Wyślij"><svg><use href="#i-send"/></svg></button>
+  </div>
+ </section>
 
-  <section class="tab" id="t-wish">
-    <p class="q" data-t="wishInfo"></p>
-    <div class="stats" id="wstats"></div>
-    <div class="grid" id="wgrid"></div>
-  </section>
+ <!-- WIĘCEJ -->
+ <section class="view" id="v-more">
+  <header class="pagehead"><h2 data-t="moreH"></h2></header>
+  <div class="group">
+   <h4 data-t="g_boblio"></h4>
+   <div class="row-item"><svg><use href="#i-key"/></svg><div><b data-t="keyH"></b><small id="keyState"></small></div></div>
+   <div class="keyrow"><input id="apiKey" type="password" placeholder="sk-ant-…" autocomplete="off"><button class="btn sm" id="keySave" data-t="save"></button></div>
+   <p class="hint" data-t="keyInfo"></p>
+  </div>
+  <div class="group">
+   <h4 data-t="g_lang"></h4>
+   <div class="seg small" id="langSeg"><button data-l="pl">Polski</button><button data-l="en">English</button><button data-l="ru">Русский</button></div>
+  </div>
+  <div class="group">
+   <h4 data-t="g_copy"></h4>
+   <button class="row-item btnrow" id="expBtn"><svg><use href="#i-upload"/></svg><div><b data-t="export"></b><small data-t="exportSub"></small></div></button>
+   <label class="row-item btnrow"><svg><use href="#i-download"/></svg><div><b data-t="import"></b><small data-t="importSub"></small></div><input id="impIn" type="file" accept="application/json,.json" hidden></label>
+  </div>
+  <div class="group">
+   <h4 data-t="g_app"></h4>
+   <button class="row-item btnrow" id="onbAgain"><svg><use href="#i-sail"/></svg><div><b data-t="tour"></b><small data-t="tourSub"></small></div></button>
+   <p class="hint" id="aboutTxt"></p>
+  </div>
+ </section>
+</div>
 
-  <section class="tab" id="t-quotes">
-    <div class="search"><input id="qq" type="search" data-p="qSearchPh"></div>
-    <div class="stats" id="qstats"></div>
-    <button class="btn gold qbtn" id="qAdd"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><span data-t="addQuote"></span></button>
-    <div class="msg" id="qHint"></div>
-    <div id="qlist"></div>
-  </section>
-
-  <section class="tab" id="t-set">
-    <div class="card">
-      <h3 data-t="keyH"></h3>
-      <p class="q" data-t="keyInfo"></p>
-      <input id="apiKey" type="password" placeholder="sk-ant-…" autocomplete="off">
-      <div class="row" style="margin-top:10px"><button class="btn sm" id="keySave" data-t="save"></button><span class="msg" id="keyMsg"></span></div>
-    </div>
-    <div class="card">
-      <h3 data-t="copyH"></h3>
-      <p class="q" data-t="copyInfo"></p>
-      <div class="row"><button class="btn sm gold" id="expBtn" data-t="export"></button><label class="btn sm ghost"><span data-t="import"></span><input id="impIn" type="file" accept="application/json,.json" hidden></label></div>
-      <div class="msg" id="expMsg"></div>
-    </div>
-    <div class="card"><h3 data-t="about"></h3><p class="q" id="aboutTxt"></p></div>
-  </section>
-</main>
-
-<nav>
-  <button class="on" data-tab="t-shelf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5M8 19V5M12 19l3-14 4 1-3 14z"/><path d="M2 19h20"/></svg><span data-t="tabShelf"></span></button>
-  <button data-tab="t-add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg><span data-t="tabAdd"></span></button>
-  <button data-tab="t-wish"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg><span data-t="tabWish"></span></button>
-  <button data-tab="t-quotes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21c3 0 7-1 7-8V5H3v7h4c0 4-2 6-4 6zM14 21c3 0 7-1 7-8V5h-7v7h4c0 4-2 6-4 6z"/></svg><span data-t="tabQuotes"></span></button>
-  <button data-tab="t-ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span data-t="tabAi"></span></button>
-  <button data-tab="t-set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span data-t="tabSet"></span></button>
+<nav class="tabbar" id="tabbar">
+ <button class="on" data-v="v-shelf"><svg><use href="#i-shelf"/></svg><span data-t="tabShelf"></span></button>
+ <button data-v="v-quotes"><svg><use href="#i-quote"/></svg><span data-t="tabQuotes"></span></button>
+ <button class="fab" id="fab" aria-label="Dodaj"><svg><use href="#i-plus"/></svg></button>
+ <button data-v="v-boblio"><svg><use href="#i-chat"/></svg><span>Boblio</span></button>
+ <button data-v="v-more"><svg><use href="#i-more"/></svg><span data-t="tabMore"></span></button>
 </nav>
 
-<div class="sheet" id="sheet"><div id="sheetIn"></div></div>
+<!-- KARTA KSIĄŻKI -->
+<div class="page" id="book" aria-hidden="true">
+ <div class="bhero" id="bhero">
+  <div class="bh-bg" id="bhBg"></div>
+  <div class="bh-bar"><button class="ico round glass" id="bBack" aria-label="Wstecz"><svg><use href="#i-back"/></svg></button><span class="sp"></span><button class="ico round glass" id="bMenu" aria-label="Więcej"><svg><use href="#i-more"/></svg></button></div>
+  <div class="bh-main">
+   <label class="bh-cover" id="bCover"></label>
+   <div class="bh-info"><h2 id="bTitle"></h2><p id="bAuth"></p><p class="meta" id="bMeta"></p><div id="bBadges"></div></div>
+  </div>
+ </div>
+ <div class="btabs" id="btabs"><button class="on" data-bt="info" data-t="bt_info"></button><button data-bt="quotes"><span data-t="bt_quotes"></span> <b id="bQn"></b></button><button data-bt="edit" data-t="bt_edit"></button><i class="seg-ind"></i></div>
+ <div class="bbody" id="bbody"></div>
+ <div class="bfoot" id="bfoot">
+  <label class="btn primary big" id="bAddQuote"><svg><use href="#i-camera"/></svg><span data-t="addQuote"></span><input id="pIn" type="file" accept="image/*" capture="environment" hidden></label>
+ </div>
+</div>
 
-<script>
-"use strict";
-/* ---------- Tłumaczenia ---------- */
-const TX={
- app:["Biblioteka","Library","Библиотека"],sub:["domowa · Maciej Dachowski","home library · Maciej Dachowski","домашняя · Мачей Даховский"],
- searchPh:["Szukaj tytułu, autora, tematu…","Search title, author, subject…","Поиск по названию, автору, теме…"],
- allBooks:["Wszystkie","All","Все"],st_todo:["Do opisania","To describe","Без описания"],st_check:["Do sprawdzenia","To check","Проверить"],st_ok:["Opisane","Described","Описаны"],
- allLangs:["Każdy język","Any language","Любой язык"],
- scan:["Skanuj kod kreskowy","Scan barcode","Сканировать штрихкод"],isbnLbl:["Albo wpisz numer ISBN","Or type the ISBN","Или введите ISBN"],add:["Dodaj","Add","Добавить"],
- manual:["Książka bez kodu","Book without barcode","Книга без штрихкода"],f_title:["Tytuł","Title","Название"],f_authors:["Autorzy (oddziel średnikiem)","Authors (separate with ;)","Авторы (через ;)"],
- fillNow:["Uzupełnij teraz","Fill in now","Заполнить сейчас"],
- tabShelf:["Półki","Shelves","Полки"],tabAdd:["Dodaj","Add","Добавить"],tabAi:["Boblio","Boblio","Боблио"],tabSet:["Ustawienia","Settings","Настройки"],
- askPh:["Zapytaj Boblia…","Ask Boblio…","Спросите Боблио…"],
- keyH:["Klucz Boblia","Boblio key","Ключ Боблио"],keyInfo:["Boblio korzysta z Claude przez API Anthropic. Wklej tu swój klucz z console.anthropic.com. Zostaje tylko w tym telefonie.","Boblio uses Claude via the Anthropic API. Paste your key from console.anthropic.com. It stays on this phone only.","Боблио использует Claude через API Anthropic. Вставьте ключ с console.anthropic.com. Он хранится только на этом телефоне."],
- save:["Zapisz","Save","Сохранить"],saved:["Zapisano.","Saved.","Сохранено."],
- copyH:["Kopia katalogu","Catalogue backup","Копия каталога"],copyInfo:["Zapisz kopię i wybierz OneDrive, folder Biblioteka. Z tej kopii korzysta Claude przy przypisach do doktoratu.","Save a copy and choose OneDrive, folder Biblioteka. Claude uses this copy for dissertation footnotes.","Сохраните копию и выберите OneDrive, папку Biblioteka. Claude использует её для сносок."],
- export:["Zapisz kopię","Save copy","Сохранить копию"],import:["Wczytaj kopię","Load copy","Загрузить копию"],about:["O aplikacji","About","О приложении"],
- st:["Status","Status","Статус"],edit:["Edytuj opis","Edit description","Редактировать"],fill:["Uzupełnij z internetu","Fill in from the internet","Заполнить из интернета"],
- copyCite:["Kopiuj przypis","Copy footnote","Копировать сноску"],copied:["Skopiowano.","Copied.","Скопировано."],photoCover:["Zdjęcie okładki","Cover photo","Фото обложки"],
- del:["Usuń","Delete","Удалить"],delQ:["Usunąć tę książkę z katalogu?","Delete this book?","Удалить эту книгу?"],close:["Zamknij","Close","Закрыть"],
- searching:["Szukam w katalogach…","Searching catalogues…","Ищу в каталогах…"],found:["Uzupełniono","Filled in","Заполнено"],notFound:["Nie znalazłem tego wydania. Zrób zdjęcie strony tytułowej albo wpisz dane ręcznie.","Edition not found. Photograph the title page or type the data.","Издание не найдено. Сфотографируйте титульный лист или введите данные вручную."],
- offlineQ:["Brak internetu. Książka czeka w kolejce i uzupełni się sama po połączeniu.","Offline. The book is queued and will be filled in when online.","Нет интернета. Книга в очереди и заполнится при подключении."],
- queue:["Czeka na opis:","Waiting for description:","Ждут описания:"],dup:["Ta książka już jest w katalogu.","This book is already in the catalogue.","Эта книга уже есть в каталоге."],
- badIsbn:["To nie jest poprawny ISBN.","Not a valid ISBN.","Неверный ISBN."],noKey:["Wpisz klucz w Ustawieniach, żeby rozmawiać z Bobliem.","Enter the key in Settings to talk to Boblio.","Введите ключ в настройках, чтобы говорить с библиотекарем."],
- hello:["Cześć, jestem Boblio, twój bibliotekarz. Znam twoje półki, przepisane strony i cytaty. Pytaj o książki, cytaty i przypisy do doktoratu, mogę też uzupełniać i poprawiać opisy.","Hello. I'm Boblio, your librarian. Ask about books, quotes and footnotes; I can also fill in and correct descriptions.","Здравствуйте. Спрашивайте о книгах, цитатах и сносках. Я также могу дополнять и исправлять описания."],
- thinking:["Szukam na półkach…","Searching the shelves…","Ищу на полках…"],books:["książek","books","книг"],
- f_subtitle:["Podtytuł","Subtitle","Подзаголовок"],f_editors:["Redaktorzy","Editors","Редакторы"],f_translators:["Tłumacze","Translators","Переводчики"],f_publisher:["Wydawca","Publisher","Издательство"],
- f_place:["Miejsce wydania","Place","Место издания"],f_year:["Rok","Year","Год"],f_edition:["Wydanie","Edition","Издание"],f_series:["Seria","Series","Серия"],f_isbn:["ISBN","ISBN","ISBN"],
- f_pages:["Liczba stron","Pages","Страниц"],f_lang:["Język","Language","Язык"],f_tags:["Tematy (oddziel średnikiem)","Subjects (;)","Темы (;)"],f_countries:["Kraje, kody ISO (np. GE; AM)","Countries, ISO codes","Страны, коды ISO"],
- f_room:["Pokój","Room","Комната"],f_rack:["Regał","Bookcase","Стеллаж"],f_shelf:["Półka","Shelf","Полка"],f_notes:["Notatki","Notes","Заметки"],
- exported:["Kopia gotowa. Wybierz OneDrive.","Copy ready. Choose OneDrive.","Копия готова. Выберите OneDrive."],imported:["Wczytano książek:","Books loaded:","Загружено книг:"],
- module:["Pobieram moduł skanera Google, chwilę…","Downloading Google scanner module…","Загружаю модуль сканера Google…"],
- photosH:["Ze zdjęć","From photos","По фотографиям"],photosInfo:["Sfotografuj okładkę, stronę tytułową i metryczkę (stronę z wydawcą, rokiem i ISBN). Wystarczy jedno zdjęcie, ale z trzech opis będzie pełny.","Photograph the cover, title page and imprint page. One photo is enough, three give a full description.","Сфотографируйте обложку, титульный лист и выходные данные. Достаточно одного фото, три дают полное описание."],
- sh_cover:["Okładka","Cover","Обложка"],sh_title:["Strona tytułowa","Title page","Титульный лист"],sh_back:["Metryczka","Imprint page","Выходные данные"],
- readAdd:["Odczytaj i dodaj","Read and add","Прочитать и добавить"],gallery:["Z galerii","From gallery","Из галереи"],reading:["Boblio odczytuje zdjęcia…","Boblio is reading the photos…","Боблио читает фото…"],
- readPage:["Odczytaj stronę tytułową lub metryczkę","Read title or imprint page","Прочитать титул или выходные данные"],
- pagesH:["Strony i cytaty","Pages and quotes","Страницы и цитаты"],pagesInfo:["Wpisz numer strony i zrób zdjęcie. Fragment, który chcesz zacytować, zaznacz wcześniej ołówkiem, zakreślaczem albo wskaż palcem. Boblio przepisze stronę i odłoży zaznaczony fragment jako cytat z przypisem.","Enter the page number and take a photo. Mark the passage you want with pencil, highlighter or a finger. Boblio transcribes the page and saves the marked passage as a quote with a footnote.","Введите номер страницы и сфотографируйте. Отметьте нужный фрагмент карандашом, маркером или пальцем. Боблио перепишет страницу и сохранит отмеченный фрагмент как цитату со сноской."],
- pageNo:["Strona","Page","Стр."],pageNote:["Notatka, np. rozdział III, faza agitacji","Note, e.g. chapter III","Заметка, напр. глава III"],shootPage:["Zdjęcie strony","Photo of page","Фото страницы"],manualQ:["Wpisz cytat","Type a quote","Ввести цитату"],manualQPh:["Przepisz albo wklej fragment, potem naciśnij „Wpisz cytat” jeszcze raz","Type or paste the passage, then press again","Введите фрагмент и нажмите ещё раз"],
- readingPage:["Boblio przepisuje stronę…","Boblio is transcribing the page…","Боблио переписывает страницу…"],quotesN:["cytatów","quotes","цитат"],pagesN:["stron","pages","страниц"],copyQ:["Kopiuj cytat z przypisem","Copy quote with footnote","Копировать цитату со сноской"],more:["Cała strona","Full page","Вся страница"],
- delPage:["Usunąć tę stronę?","Delete this page?","Удалить эту страницу?"],tabQuotes:["Cytaty","Quotes","Цитаты"],qSearchPh:["Szukaj w cytatach i notatkach…","Search quotes and notes…","Поиск по цитатам и заметкам…"],openBook:["Książka","Book","Книга"],noQuotes:["Nie ma jeszcze cytatów. Dodasz je w karcie książki, w części Strony i cytaty.","No quotes yet. Add them in a book card under Pages and quotes.","Цитат пока нет. Добавьте их в карточке книги."],
- modeLib:["Do biblioteki","To library","В библиотеку"],modeWish:["Do kupienia","To buy","Купить"],tabWish:["Kupić","To buy","Купить"],
- wishInfo:["Książki, które chcesz kupić. W księgarni przełącz w zakładce Dodaj na „Do kupienia” i skanuj. Gdy kupisz, przenieś książkę do biblioteki.","Books you want to buy. In a bookshop switch Add to “To buy” and scan.","Книги, которые хотите купить. В магазине переключите «Добавить» на «Купить» и сканируйте."],
- bought:["Kupione, do biblioteki","Bought, move to library","Куплено, в библиотеку"],wishBadge:["Do kupienia","To buy","Купить"],
- haveIt:["Już masz tę książkę w bibliotece.","You already have this book in your library.","Эта книга уже есть в вашей библиотеке."],
- onWish:["Ta książka jest już na liście do kupienia.","This book is already on your to buy list.","Эта книга уже в списке покупок."],
- movedLib:["Była na liście do kupienia, przeniosłem ją do biblioteki.","It was on the to buy list, moved to the library.","Была в списке покупок, перенесена в библиотеку."],
- otherEd:["Uwaga, masz już tę książkę w innym wydaniu","Note, you already have this book in another edition","Внимание, у вас уже есть эта книга в другом издании"],
- addAnyway:["Dodać mimo to?","Add anyway?","Всё равно добавить?"],
- s_author:["Autor A–Z","Author A–Z","Автор А–Я"],s_title:["Tytuł A–Z","Title A–Z","Название А–Я"],s_year:["Rok wydania","Year","Год"],s_added:["Ostatnio dodane","Recently added","Недавно добавленные"],
- boblioSub:["twój bibliotekarz","your librarian","ваш библиотекарь"],quoteFromPhoto:["Cytat ze zdjęcia strony","Quote from a page photo","Цитата с фото страницы"],
- addQuote:["Dodaj cytat ze zdjęcia strony","Add a quote from a page photo","Добавить цитату с фото страницы"],pickBook:["Z której książki? Wybierz ją na półce, a w jej karcie kliknij „Cytat ze zdjęcia strony”.","Which book? Pick it on the shelf, then tap “Quote from a page photo”.","Из какой книги? Выберите её на полке и нажмите «Цитата с фото страницы»."],
- listen:["Słucham…","Listening…","Слушаю…"]
-};
-let LG=localStorage.getItem("lib_lang")||"pl";
-const t=k=>(TX[k]||[k])[{pl:0,en:1,ru:2}[LG]]||TX[k]?.[0]||k;
-function applyLang(){
- document.documentElement.lang=LG;
- document.querySelectorAll("[data-t]").forEach(el=>{const k=el.dataset.t;if(k==="app"){el.firstChild.nodeValue=t("app");el.querySelector("small").textContent=t("sub")}else el.textContent=t(k)});
- document.querySelectorAll("[data-p]").forEach(el=>el.placeholder=t(el.dataset.p));
- document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===LG));
- fillLangFilter();render();if(typeof renderQuotes==="function")renderQuotes();
-}
-document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>{LG=b.dataset.l;localStorage.setItem("lib_lang",LG);applyLang()});
+<!-- PANELE -->
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="addSheet" aria-hidden="true"><div class="grab"></div><div class="sheet-in" id="addIn"></div></div>
+<div class="sheet" id="menuSheet" aria-hidden="true"><div class="grab"></div><div class="sheet-in" id="menuIn"></div></div>
+<div class="dialog" id="dlg" aria-hidden="true"><div class="dlg-in" id="dlgIn"></div></div>
+<div class="toast" id="toast"><span id="toastTxt"></span><button id="toastBtn"></button></div>
+<div class="onb" id="onb" aria-hidden="true"></div>
 
-/* ---------- Narzędzia ---------- */
-const $=s=>document.querySelector(s);
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const list=v=>Array.isArray(v)?v.filter(Boolean).map(String):String(v||"").split(";").map(s=>s.trim()).filter(Boolean);
-const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
-const P=(window.Capacitor&&window.Capacitor.Plugins)||{};
-const isNative=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
-const LANGS={pl:"polski",en:"angielski",ru:"rosyjski",ar:"arabski",fa:"perski",de:"niemiecki",fr:"francuski",uk:"ukraiński",ka:"gruziński",hy:"ormiański",tr:"turecki",inne:"inny"};
-const L3={pol:"pl",eng:"en",rus:"ru",ara:"ar",per:"fa",fas:"fa",ger:"de",deu:"de",fre:"fr",fra:"fr",ukr:"uk",geo:"ka",kat:"ka",arm:"hy",hye:"hy",tur:"tr"};
-function cleanIsbn(s){return String(s||"").toUpperCase().replace(/[^0-9X]/g,"")}
-function validIsbn(s){s=cleanIsbn(s);if(s.length===13&&/^\d+$/.test(s)){let x=0;for(let i=0;i<12;i++)x+=(+s[i])*(i%2?3:1);return (10-x%10)%10===+s[12]}
- if(s.length===10){let x=0;for(let i=0;i<10;i++)x+=(s[i]==="X"?10:+s[i])*(10-i);return x%11===0}return false}
-function to13(s){s=cleanIsbn(s);if(s.length!==10)return s;const b="978"+s.slice(0,9);let x=0;for(let i=0;i<12;i++)x+=(+b[i])*(i%2?3:1);return b+((10-x%10)%10)}
-
-async function http(url,{method="GET",headers={},data=null,type="json"}={}){
- if(P.CapacitorHttp){
-  const r=await P.CapacitorHttp.request({url,method,headers,data:data||undefined,responseType:type==="blob"?"blob":type==="text"?"text":"json",connectTimeout:15000,readTimeout:60000});
-  if(r.status>=400){const e=new Error("HTTP "+r.status);e.status=r.status;e.body=r.data;throw e}
-  return r.data}
- const r=await fetch(url,{method,headers,body:data?JSON.stringify(data):undefined});
- if(!r.ok){const e=new Error("HTTP "+r.status);e.status=r.status;try{e.body=await r.json()}catch(x){}throw e}
- if(type==="blob"){const b=await r.blob();return await new Promise(res=>{const f=new FileReader();f.onload=()=>res(String(f.result).split(",")[1]);f.readAsDataURL(b)})}
- return type==="text"?r.text():r.json();
-}
-function shrink(src,max=520){return new Promise((res,rej)=>{const i=new Image();i.onload=()=>{const k=Math.min(1,max/Math.max(i.width,i.height));const c=document.createElement("canvas");c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext("2d").drawImage(i,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",.8))};i.onerror=rej;i.src=src})}
-
-/* ---------- Baza w telefonie (IndexedDB) ---------- */
-let idb;const books=new Map();
-function openDB(){return new Promise((res,rej)=>{const r=indexedDB.open("biblioteka",2);r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains("books"))d.createObjectStore("books",{keyPath:"id"});if(!d.objectStoreNames.contains("pages"))d.createObjectStore("pages",{keyPath:"id"})};r.onsuccess=()=>{idb=r.result;res()};r.onerror=()=>rej(r.error)})}
-const pages=new Map();
-function pgAll(){return new Promise((res,rej)=>{const q=idb.transaction("pages").objectStore("pages").getAll();q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})}
-function pgPut(x){x.updated=new Date().toISOString();pages.set(x.id,x);return new Promise((res,rej)=>{const tx=idb.transaction("pages","readwrite");tx.objectStore("pages").put(x);tx.oncomplete=()=>{renderQuotes();res(x)};tx.onerror=()=>rej(tx.error)})}
-function pgDel(id){pages.delete(id);return new Promise(res=>{const tx=idb.transaction("pages","readwrite");tx.objectStore("pages").delete(id);tx.oncomplete=()=>{renderQuotes();res()}})}
-const pagesOf=id=>[...pages.values()].filter(x=>x.bookId===id).sort((a,b)=>(parseInt(a.page)||0)-(parseInt(b.page)||0));
-function dbAll(){return new Promise((res,rej)=>{const q=idb.transaction("books").objectStore("books").getAll();q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})}
-function dbPut(b){b.updated=new Date().toISOString();books.set(b.id,b);return new Promise((res,rej)=>{const tx=idb.transaction("books","readwrite");tx.objectStore("books").put(b);tx.oncomplete=()=>{render();res(b)};tx.onerror=()=>rej(tx.error)})}
-function dbDel(id){books.delete(id);return new Promise(res=>{const tx=idb.transaction("books","readwrite");tx.objectStore("books").delete(id);tx.oncomplete=()=>{render();res()}})}
-const normT=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^\p{L}\p{N} ]/gu," ").replace(/\s+/g," ").trim();
-const surn=b=>list(b.authors).concat(list(b.editors)).map(a=>normT(a).split(" ").pop()).filter(Boolean);
-function similar(b){const tt=normT(b.title);if(tt.length<3)return[];const su=surn(b);
- return [...books.values()].filter(x=>x.id!==b.id&&x.title&&(!b.isbn||!x.isbn||to13(x.isbn)!==to13(b.isbn))&&(()=>{const xt=normT(x.title);const tm=xt===tt||(Math.min(xt.length,tt.length)>=8&&(xt.startsWith(tt)||tt.startsWith(xt)));if(!tm)return false;const xs=surn(x);return !su.length||!xs.length||su.some(z=>xs.includes(z))})())}
-const edTxt=x=>[x.publisher,x.place,x.year,x.edition&&("wyd. "+x.edition),x.wish?"("+t("wishBadge").toLowerCase()+")":""].filter(Boolean).join(", ");
-function warnSimilar(id){const b=books.get(id);if(!b)return;const sm=similar(b);b._sim=sm.map(x=>x.id);if(sm.length){try{navigator.vibrate&&navigator.vibrate([120,80,120])}catch(e){}}if(cur===id)drawBook();return sm}
-let addMode="lib";
-document.querySelectorAll("[data-am]").forEach(bt=>bt.onclick=()=>{addMode=bt.dataset.am;document.querySelectorAll("[data-am]").forEach(x=>x.classList.toggle("on",x===bt))});
-const isDone=b=>!!(b.title&&b.publisher&&b.year&&(list(b.authors).length||list(b.editors).length));
-
-/* ---------- Półki ---------- */
-function fillLangFilter(){const s=$("#fLang"),v=s.value;const used=[...new Set([...books.values()].map(b=>b.language).filter(Boolean))];
- s.innerHTML=`<option value="">${esc(t("allLangs"))}</option>`+used.map(l=>`<option value="${esc(l)}">${esc(LANGS[l]||l)}</option>`).join("");s.value=v}
-function bTitle(b){return b.title||("ISBN "+(b.isbn||"?"))}
-const PAL=[["#2f6a52","#1d3f2e"],["#e0824f","#a9502a"],["#2a6fb0","#1b4a78"],["#1f8a78","#145a4f"],["#6b4a36","#3b2a22"],["#c9a25b","#8a6a33"]];
-function hashC(s){let h=0;for(const c of String(s||""))h=(h*31+c.charCodeAt(0))|0;return PAL[Math.abs(h)%PAL.length]}
-function coverHtml(b){const c=hashC(b.title||b.isbn);return `<div class="cov" style="--c1:${c[0]};--c2:${c[1]}">${b.coverData?`<img src="${esc(b.coverData)}" alt="">`:""}<span>${b.coverData?"":esc(bTitle(b))}</span><i class="dot ${esc(b.status||"todo")}"></i></div>`}
-function render(){
- if(!$("#grid"))return;
- const q=$("#q").value.trim().toLowerCase(),fs=$("#fStatus").value,fl=$("#fLang").value;
- let arr=[...books.values()].filter(b=>!b.wish);
- if(fs)arr=arr.filter(b=>(b.status||"todo")===fs);if(fl)arr=arr.filter(b=>b.language===fl);
- if(q)arr=arr.filter(b=>[b.title,b.subtitle,list(b.authors).join(" "),list(b.editors).join(" "),b.publisher,list(b.tags).join(" "),b.isbn,b.notes,pagesOf(b.id).map(x=>list(x.quotes).join(" ")+" "+(x.note||"")).join(" ")].join(" ").toLowerCase().includes(q));
- $("#stats").textContent=`${arr.length} / ${[...books.values()].filter(b=>!b.wish).length} ${t("books")}`;
- const sb=$("#sortBy").value||"author";const col=new Intl.Collator(LG==="ru"?"ru":"pl",{sensitivity:"base"});
- const key=b=>sb==="author"?authKey(b):sb==="title"?(b.title_tr||b.title||"~"):"";
- if(sb==="added")arr.sort((a,b)=>(b.created||"").localeCompare(a.created||""));
- else if(sb==="year")arr.sort((a,b)=>(parseInt(b.year)||0)-(parseInt(a.year)||0)||col.compare(a.title||"",b.title||""));
- else arr.sort((a,b)=>col.compare(key(a),key(b))||col.compare(a.title||"",b.title||""));
- const g=$("#grid");g.className=viewMode==="list"?"lst":"grid";
- $("#vGrid").classList.toggle("on",viewMode!=="list");$("#vList").classList.toggle("on",viewMode==="list");
- const who=b=>list(b.authors).join(", ")||list(b.editors).join(", ");
- if(viewMode==="list"){let last="";g.innerHTML=arr.map(b=>{let h="";if(sb==="author"||sb==="title"){const L=(key(b)[0]||"#").toUpperCase();if(L!==last){last=L;h=`<div class="letter">${esc(L)}</div>`}}
-   return h+`<button class="lrow bk" data-id="${esc(b.id)}">${coverHtml(b)}<span class="lt"><b>${esc(bTitle(b))}</b><i>${esc(who(b))}</i></span><span class="yr">${esc(b.year||"")}</span></button>`}).join("")}
- else g.innerHTML=arr.map(b=>`<button class="bk" data-id="${esc(b.id)}">${coverHtml(b)}<b>${esc(bTitle(b))}</b><i>${esc(list(b.authors)[0]||list(b.editors)[0]||"")}</i></button>`).join("");
- g.querySelectorAll(".bk").forEach(x=>x.onclick=()=>openBook(x.dataset.id));
- const wl=[...books.values()].filter(b=>b.wish).sort((a,b)=>(b.created||"").localeCompare(a.created||""));
- $("#wstats").textContent=`${wl.length} ${t("books")}`;
- $("#wgrid").innerHTML=wl.map(b=>`<button class="bk wish" data-id="${esc(b.id)}">${coverHtml(b)}<b>${esc(bTitle(b))}</b><i>${esc(list(b.authors)[0]||"")}</i></button>`).join("");
- document.querySelectorAll("#wgrid .bk").forEach(x=>x.onclick=()=>openBook(x.dataset.id));
- const n=[...books.values()].filter(b=>b.isbn&&!b.title).length;$("#queueCard").hidden=!n;$("#queueTxt").textContent=`${t("queue")} ${n}`;
-}
-let viewMode=localStorage.getItem("lib_view")||"grid";
-function authKey(b){const a=list(b.authors)[0]||list(b.editors)[0]||"";if(!a)return b.title||"~";const p=a.trim().split(/\s+/);return p.length>1?p[p.length-1]+" "+p.slice(0,-1).join(" "):a}
-$("#sortBy").value=localStorage.getItem("lib_sort")||"author";
-$("#sortBy").addEventListener("input",()=>{localStorage.setItem("lib_sort",$("#sortBy").value);render()});
-$("#vGrid").onclick=()=>{viewMode="grid";localStorage.setItem("lib_view",viewMode);render()};
-$("#vList").onclick=()=>{viewMode="list";localStorage.setItem("lib_view",viewMode);render()};
-["#q","#fStatus","#fLang"].forEach(s=>$(s).addEventListener("input",render));
-
-/* ---------- Karta książki ---------- */
-const FIELDS=["title","subtitle","authors","editors","translators","publisher","place","year","edition","series","isbn","pages_total","tags","countries","room","rack","shelf","notes"];
-const FL={title:"f_title",subtitle:"f_subtitle",authors:"f_authors",editors:"f_editors",translators:"f_translators",publisher:"f_publisher",place:"f_place",year:"f_year",edition:"f_edition",series:"f_series",isbn:"f_isbn",pages_total:"f_pages",tags:"f_tags",countries:"f_countries",room:"f_room",rack:"f_rack",shelf:"f_shelf",notes:"f_notes"};
-const ARR=["authors","editors","translators","tags","countries"];
-let cur=null;const bmsg={};
-function cite(b,page){const a=list(b.authors).join(", ")||(list(b.editors).length?list(b.editors).join(", ")+" (red.)":"");const tr=list(b.translators).length?`, przeł. ${list(b.translators).join(", ")}`:"";
- return [a,`${b.title||""}${b.subtitle?". "+b.subtitle:""}${tr}`,[b.publisher,[b.place,b.year].filter(Boolean).join(" ")].filter(Boolean).join(", ")].filter(Boolean).join(", ")+", s. "+(page||"")+"."}
-function openBook(id){cur=id;drawBook();$("#sheet").classList.add("on")}
-function closeBook(){cur=null;$("#sheet").classList.remove("on")}
-$("#sheet").onclick=e=>{if(e.target.id==="sheet")closeBook()};
-function drawBook(){
- const b=books.get(cur);if(!b)return closeBook();
- const af=list(b.autofilled);
- $("#sheetIn").innerHTML=`
- <div class="row" style="justify-content:space-between;margin-bottom:10px"><span class="badge">${esc(t("st_"+(b.status||"todo")))}${b.wish?" · "+esc(t("wishBadge")):""}</span><button class="btn sm ghost" id="bx">${esc(t("close"))}</button></div>
- <div class="bhead"><label>${coverHtml(b)}<input id="cvIn" type="file" accept="image/*" capture="environment" hidden></label>
-  <div><h2>${esc(bTitle(b))}</h2><div>${esc(list(b.authors).join(", ")||list(b.editors).join(", "))}</div><div class="muted">${esc([b.publisher,b.place,b.year].filter(Boolean).join(", "))}${b.pages_total?" · "+esc(b.pages_total)+" s.":""}</div>
-  <div class="row" style="margin-top:10px"><button class="btn sm gold" id="bFill">${esc(t("fill"))}</button><button class="btn sm ghost" id="bCite">${esc(t("copyCite"))}</button><label class="btn sm ghost">${esc(t("photoCover"))}<input id="cvIn2" type="file" accept="image/*" capture="environment" hidden></label><label class="btn sm ghost">${esc(t("readPage"))}<input id="pgIn" type="file" accept="image/*" capture="environment" hidden></label></div></div></div>
- ${(()=>{const sm=similar(b);return sm.length?`<div class="warn">${esc(t("otherEd"))}: ${sm.map(x=>`<a href="#" data-sim="${esc(x.id)}">${esc(bTitle(x))}</a> (${esc(edTxt(x)||"?")})`).join("; ")}</div>`:""})()}
- ${b.wish?`<div class="row" style="margin:8px 0"><button class="btn gold" id="bBought">${esc(t("bought"))}</button></div>`:""}
- <div class="msg" id="bMsg">${esc(bmsg[cur]||"")}</div>
- <div class="foot">${esc(cite(b))}</div>
- <label class="btn gold qbtn"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>${esc(t("quoteFromPhoto"))} (${pagesOf(cur).length})<input id="pIn2" type="file" accept="image/*" capture="environment" hidden></label>
- <details ${af.length?"open":""}><summary style="font-weight:bold;margin:8px 0">${esc(t("edit"))}</summary>
- ${FIELDS.map(k=>{const v=ARR.includes(k)?list(b[k]).join("; "):(b[k]||"");return `<label class="f">${esc(t(FL[k]))}</label>${k==="notes"?`<textarea id="e_${k}">${esc(v)}</textarea>`:`<input id="e_${k}" value="${esc(v)}" class="${af.includes(k)?"gold-o":""}">`}`}).join("")}
- <label class="f">${esc(t("f_lang"))}</label><select id="e_language"><option value=""></option>${Object.entries(LANGS).map(([k,v])=>`<option value="${k}" ${b.language===k?"selected":""}>${esc(v)}</option>`).join("")}</select>
- <label class="f">${esc(t("st"))}</label><select id="e_status">${["todo","check","ok"].map(s=>`<option value="${s}" ${(b.status||"todo")===s?"selected":""}>${esc(t("st_"+s))}</option>`).join("")}</select>
- <div class="row" style="margin-top:14px"><button class="btn" id="bSave">${esc(t("save"))}</button><button class="btn red sm" id="bDel">${esc(t("del"))}</button></div></details>
- <h3 style="margin-top:18px">${esc(t("pagesH"))} (${pagesOf(cur).length})</h3>
- <div class="card"><p class="q">${esc(t("pagesInfo"))}</p>
-  <div class="row"><input id="pNo" inputmode="numeric" placeholder="${esc(t("pageNo"))}" style="width:110px;flex:none"><input id="pNote" placeholder="${esc(t("pageNote"))}" style="flex:1"></div>
-  <div class="row" style="margin-top:8px"><label class="btn gold sm">${esc(t("shootPage"))}<input id="pIn" type="file" accept="image/*" capture="environment" hidden></label><label class="btn ghost sm">${esc(t("gallery"))}<input id="pGal" type="file" accept="image/*" hidden></label><button class="btn ghost sm" id="pMan">${esc(t("manualQ"))}</button></div>
-  <textarea id="pManTx" placeholder="${esc(t("manualQPh"))}" hidden style="margin-top:8px"></textarea>
-  <div class="msg" id="pMsg"></div></div>
- ${pagesOf(cur).map(x=>`<div class="pg"><div class="row" style="justify-content:space-between"><b>s. ${esc(x.page||"?")}</b><span class="muted">${esc(x.note||"")}</span></div>
-  ${list(x.quotes).map((q,i)=>`<div class="qt">${esc(q)}</div><div class="row"><button class="btn sm ghost" data-cq="${esc(x.id)}" data-i="${i}">${esc(t("copyQ"))}</button></div>`).join("")}
-  ${x.text?`<div class="tx" data-tx>${esc(x.text)}</div>`:""}
-  <div class="row" style="margin-top:6px"><button class="btn sm ghost" data-cp="${esc(x.id)}">${esc(t("copyCite"))}</button>${x.text?`<button class="btn sm ghost" data-more>${esc(t("more"))}</button>`:""}<button class="btn sm ghost" data-dp="${esc(x.id)}">${esc(t("del"))}</button></div></div>`).join("")}`;
- $("#bx").onclick=closeBook;
- document.querySelectorAll("[data-sim]").forEach(a=>a.onclick=e=>{e.preventDefault();openBook(a.dataset.sim)});
- if($("#bBought"))$("#bBought").onclick=async()=>{const x=books.get(cur);x.wish=false;x.created=new Date().toISOString();await dbPut(x);note(cur,t("saved"));drawBook()};
- const pm=t2=>{const m=$("#pMsg");if(m)m.textContent=t2};
- const addPage=async f=>{const no=$("#pNo").value.trim(),nt=$("#pNote").value.trim(),id=cur;if(!localStorage.getItem("lib_key")){pm(t("noKey"));return}if(!navigator.onLine){pm(t("offlineQ"));return}
-  pm(t("readingPage"));try{const img=await fileToData(f,1600);const r=await readPage(img,books.get(id));
-   const x={id:uid(),bookId:id,page:no||String(r.page||""),note:nt,text:r.text||"",quotes:list(r.quotes||[]).length?r.quotes.filter(Boolean):[],image:await shrink(img,1100),created:new Date().toISOString()};
-   await pgPut(x);if(cur===id){drawBook();pm(`s. ${x.page||"?"}: ${x.quotes.length} ${t("quotesN")}`)}}catch(e){pm(String(e.body?.error?.message||e.message||e))}};
- $("#pIn").onchange=()=>{const f=$("#pIn").files[0];$("#pIn").value="";if(f)addPage(f)};
- $("#pIn2").onchange=()=>{const f=$("#pIn2").files[0];$("#pIn2").value="";if(f){note(cur,t("readingPage"));addPage(f).then(()=>{const h=document.querySelector("#pMsg");if(h)h.scrollIntoView({block:"center"})})}};
- $("#pGal").onchange=()=>{const f=$("#pGal").files[0];$("#pGal").value="";if(f)addPage(f)};
- $("#pMan").onclick=async()=>{const ta=$("#pManTx");if(ta.hidden){ta.hidden=false;ta.focus();return}const q=ta.value.trim();if(!q)return;
-  await pgPut({id:uid(),bookId:cur,page:$("#pNo").value.trim(),note:$("#pNote").value.trim(),text:"",quotes:[q],created:new Date().toISOString()});drawBook()};
- document.querySelectorAll("[data-cq]").forEach(btn=>btn.onclick=async()=>{const x=pages.get(btn.dataset.cq);const q=x.quotes[+btn.dataset.i];const txt=`„${q}”\n${cite(b,x.page)}`;try{await navigator.clipboard.writeText(txt);btn.textContent=t("copied")}catch(e){}});
- document.querySelectorAll("[data-cp]").forEach(btn=>btn.onclick=async()=>{const x=pages.get(btn.dataset.cp);try{await navigator.clipboard.writeText(cite(b,x.page));btn.textContent=t("copied")}catch(e){}});
- document.querySelectorAll("[data-dp]").forEach(btn=>btn.onclick=async()=>{if(confirm(t("delPage"))){await pgDel(btn.dataset.dp);drawBook()}});
- document.querySelectorAll("[data-more]").forEach(btn=>btn.onclick=()=>{btn.closest(".pg").querySelector("[data-tx]").classList.toggle("full")});
- $("#bCite").onclick=async()=>{try{await navigator.clipboard.writeText(cite(b));note(cur,t("copied"))}catch(e){note(cur,cite(b))}};
- $("#bFill").onclick=async()=>{const btn=$("#bFill");btn.disabled=true;await describe(cur);const n=$("#bFill");if(n)n.disabled=false};
- const setCov=async inp=>{const f=inp.files[0];inp.value="";if(!f)return;const url=URL.createObjectURL(f);const d=await shrink(url);URL.revokeObjectURL(url);const x=books.get(cur);x.coverData=d;x.coverSrc="foto";await dbPut(x);drawBook()};
- $("#cvIn").onchange=()=>setCov($("#cvIn"));
- $("#pgIn").onchange=async()=>{const f=$("#pgIn").files[0];$("#pgIn").value="";if(!f)return;if(!localStorage.getItem("lib_key")){note(cur,t("noKey"));return}const id=cur;note(id,t("reading"));
-  try{const r=await readImages([await fileToData(f,1600)]);const x=books.get(id);const got=mergeInto(x,r);x.autofilled=got;if(isDone(x))x.status="ok";else if(got.length&&x.status==="todo")x.status="check";await dbPut(x);note(id,`${t("found")}: ${got.length}`);if(cur===id)drawBook();if(got.includes("isbn"))describe(id)}catch(e){note(id,String(e.body?.error?.message||e.message||e))}};$("#cvIn2").onchange=()=>setCov($("#cvIn2"));
- $("#bSave").onclick=async()=>{const x=books.get(cur);FIELDS.forEach(k=>{const v=$("#e_"+k).value.trim();x[k]=ARR.includes(k)?list(v).map(s=>k==="countries"?s.toUpperCase():s):k==="isbn"?cleanIsbn(v):v});
-  x.language=$("#e_language").value;x.status=$("#e_status").value;if(x.status!=="ok"&&isDone(x))x.status="ok";x.autofilled=[];await dbPut(x);note(cur,t("saved"));drawBook()};
- $("#bDel").onclick=async()=>{if(confirm(t("delQ"))){for(const x of pagesOf(cur))await pgDel(x.id);await dbDel(cur);closeBook()}};
-}
-function note(id,txt){bmsg[id]=txt;if(cur===id){const m=$("#bMsg");if(m)m.textContent=txt}}
-
-/* ---------- Wyszukiwanie opisu ---------- */
-async function fromEisbn(isbn){
- const x=await http(`https://e-isbn.pl/IsbnWeb/api.xml?isbn=${isbn}`,{type:"text"});
- const d=new DOMParser().parseFromString(x,"text/xml");const g=(n,el=d)=>el.getElementsByTagName(n);const v=(n,el=d)=>(g(n,el)[0]?.textContent||"").trim();
- if(!v("TitleText"))return null;
- const r={title:v("TitleText").replace(/\s*\((barwione|zdobione|ilustrowane)[^)]*\)\s*$/i,""),subtitle:v("Subtitle"),authors:[],editors:[],translators:[],publisher:v("PublisherName").replace(/^Wydawnictwo\s+/i,"").replace(/\s+Sp\.? z o\.?o\.?$/i,""),place:v("CityOfPublication"),edition:v("EditionNumber"),language:L3[v("LanguageCode")]||""};
- for(const c of g("Contributor")){const role=v("ContributorRole",c);let n=v("PersonName",c);if(!n){const inv=v("PersonNameInverted",c);n=inv.includes(",")?inv.split(",").slice(1).join(",").trim()+" "+inv.split(",")[0].trim():inv}if(!n)continue;
-  if(role==="A01")r.authors.push(n);else if(role==="B01")r.editors.push(n);else if(role==="B06")r.translators.push(n)}
- const dt=v("PublishingDate")||v("Date");if(dt)r.year=dt.slice(0,4);
- for(const e of g("Extent")){if(["00","11"].includes(v("ExtentType",e))){r.pages_total=v("ExtentValue",e);break}}
- r.source="https://e-isbn.pl/IsbnWeb/start/search.html";return r}
-async function fromOL(isbn){
- const j=await http(`https://openlibrary.org/api/books?bibkeys=ISBN:${isbn}&format=json&jscmd=data`);const b=j&&j["ISBN:"+isbn];if(!b)return null;
- return {title:b.title||"",subtitle:b.subtitle||"",authors:(b.authors||[]).map(a=>a.name),publisher:(b.publishers||[])[0]?.name||"",place:(b.publish_places||[])[0]?.name||"",year:(String(b.publish_date||"").match(/\d{4}/)||[""])[0],pages_total:b.number_of_pages?String(b.number_of_pages):"",coverUrl:b.cover?.large||b.cover?.medium||"",source:b.url||""}}
-async function fromGB(isbn){
- const j=await http(`https://www.googleapis.com/books/v1/volumes?q=isbn:${isbn}`);const it=j&&j.items&&j.items[0];if(!it)return null;const v=it.volumeInfo||{};
- return {title:v.title||"",subtitle:v.subtitle||"",authors:v.authors||[],publisher:v.publisher||"",year:(String(v.publishedDate||"").match(/\d{4}/)||[""])[0],pages_total:v.pageCount?String(v.pageCount):"",language:v.language||"",coverUrl:(v.imageLinks?.thumbnail||"").replace("http://","https://").replace("&edge=curl",""),source:v.infoLink||""}}
-async function fromClaude(isbn){
- const key=localStorage.getItem("lib_key");if(!key)return null;
- const r=await claude({messages:[{role:"user",content:`Ustal opis bibliograficzny wydania o ISBN ${isbn}. Szukaj w sieci (Biblioteka Narodowa, e-ISBN, WorldCat, Open Library, księgarnie). Bierz tylko dane ze stron z tym samym ISBN. Nazwiska w kolejności Imię Nazwisko. Tematy po polsku, kraje, których książka dotyczy, jako kody ISO 3166-1 alfa-2. Odpowiedz wyłącznie JSON: {"title":"","subtitle":"","authors":[],"editors":[],"translators":[],"publisher":"","place":"","year":"","edition":"","pages_total":"","language":"","tags":[],"countries":[],"source":""}`}],tools:[{type:"web_search_20250305",name:"web_search",max_uses:4}],max_tokens:1500});
- const txt=r.content.filter(c=>c.type==="text").map(c=>c.text).join("");const m=txt.match(/\{[\s\S]*\}/);return m?JSON.parse(m[0]):null}
-async function coverFrom(urls){
- for(const u of urls){if(!u)continue;try{const b64=await http(u,{type:"blob"});if(!b64||b64.length<1500)continue;return await shrink("data:image/jpeg;base64,"+b64)}catch(e){}}
- return ""}
-const busy=new Set();
-async function describe(id){
- const b=books.get(id);if(!b||busy.has(id))return;const isbn=to13(b.isbn);
- if(!isbn){note(id,t("notFound"));return}
- if(!navigator.onLine){note(id,t("offlineQ"));return}
- busy.add(id);note(id,t("searching"));
- try{
-  const src=[];const pl=/^97[89]83/.test(isbn);
-  const tries=pl?[fromEisbn,fromOL,fromGB]:[fromOL,fromGB,fromEisbn];
-  const res=await Promise.allSettled(tries.map(f=>f(isbn)));
-  res.forEach(r=>{if(r.status==="fulfilled"&&r.value)src.push(r.value)});
-  let tags=[],countries=[];
-  if(!src.some(s=>s.title)||!localStorage.getItem("lib_nocl")){try{const c=await fromClaude(isbn);if(c){if(!src.some(s=>s.title))src.push(c);tags=list(c.tags);countries=list(c.countries)}}catch(e){}}
-  const x=books.get(id);const got=[];
-  const put=(k,v)=>{const have=x[k];if(have&&(!Array.isArray(have)||have.length))return;if(Array.isArray(v)?v.length:v){x[k]=v;got.push(k)}};
-  for(const s of src)for(const k of ["title","subtitle","authors","editors","translators","publisher","place","year","edition","pages_total"])put(k,Array.isArray(s[k])?s[k].filter(Boolean):String(s[k]||"").trim());
-  if(!x.language){const l=src.map(s=>s.language).find(Boolean)||(pl?"pl":"");if(l&&LANGS[l]){x.language=l;got.push("language")}}
-  put("tags",tags);put("countries",countries.map(c=>String(c).toUpperCase()));
-  if(!x.coverData){const cv=await coverFrom([...src.map(s=>s.coverUrl),`https://covers.openlibrary.org/b/isbn/${isbn}-L.jpg?default=false`]);if(cv){x.coverData=cv;x.coverSrc="sieć";got.push("cover")}}
-  if(!x.source){const s=src.map(s=>s.source).find(Boolean);if(s)x.source=s}
-  if(got.length){x.autofilled=got;x.status=isDone(x)?"ok":"check";await dbPut(x);note(id,`${t("found")}: ${got.length}`);const sm=similar(x);if(sm.length){alarm();note(id,`${t("otherEd")}: ${sm.map(y=>bTitle(y)+" ("+(edTxt(y)||"?")+")").join("; ")}`)}}else note(id,t("notFound"));
-  if(cur===id)drawBook();
- }catch(e){note(id,String(e.message||e))}finally{busy.delete(id)}
-}
-async function runQueue(){if(!navigator.onLine)return;for(const b of [...books.values()].filter(b=>b.isbn&&!b.title))await describe(b.id)}
-window.addEventListener("online",runQueue);
-$("#queueBtn").onclick=runQueue;
-
-/* ---------- Dodawanie ---------- */
-function addMsg(s,err){const m=$("#addMsg");m.textContent=s;m.classList.toggle("err",!!err)}
-function alarm(){try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}}
-async function addIsbn(raw){
- const s=to13(raw);if(!validIsbn(s))return addMsg(t("badIsbn"),true);
- const d=[...books.values()].find(b=>b.isbn&&to13(b.isbn)===s);
- if(d){alarm();
-  if(d.wish&&addMode==="lib"){d.wish=false;d.created=new Date().toISOString();await dbPut(d);addMsg(t("movedLib"));openBook(d.id);return}
-  addMsg(d.wish?t("onWish"):t("haveIt"),true);alert((d.wish?t("onWish"):t("haveIt"))+"\n\n"+bTitle(d)+(edTxt(d)?"\n"+edTxt(d):""));openBook(d.id);return}
- const b={id:uid(),isbn:s,title:"",status:"todo",wish:addMode==="wish",language:/^97[89]83/.test(s)?"pl":"",created:new Date().toISOString()};
- await dbPut(b);addMsg("ISBN "+s);openBook(b.id);
- if(navigator.onLine)describe(b.id);else note(b.id,t("offlineQ"));
-}
-$("#isbnBtn").onclick=()=>{addIsbn($("#isbnIn").value);$("#isbnIn").value=""};
-$("#mBtn").onclick=async()=>{const ti=$("#mTitle").value.trim();if(!ti)return;const b={id:uid(),title:ti,authors:list($("#mAuth").value),status:"check",wish:addMode==="wish",created:new Date().toISOString()};
- const sm=similar(b);if(sm.length){alarm();if(!confirm(`${t("otherEd")}:\n${sm.map(y=>bTitle(y)+" ("+(edTxt(y)||"?")+")").join("\n")}\n\n${t("addAnyway")}`))return}await dbPut(b);$("#mTitle").value="";$("#mAuth").value="";openBook(b.id)};
-$("#scanBtn").onclick=async()=>{
- const S=P.BarcodeScanner;if(!S){addMsg("Skaner działa w aplikacji na telefonie.",true);return}
- try{
-  const a=await S.isGoogleBarcodeScannerModuleAvailable();
-  if(!a.available){addMsg(t("module"));await new Promise(async res=>{const h=await S.addListener("googleBarcodeScannerModuleInstallProgress",ev=>{if(ev.state===4||ev.progress===100){h.remove();res()}});await S.installGoogleBarcodeScannerModule();setTimeout(res,60000)})}
-  const r=await S.scan({formats:["EAN_13","UPC_A"]});const code=r.barcodes&&r.barcodes[0]&&(r.barcodes[0].rawValue||r.barcodes[0].displayValue);
-  if(code){try{navigator.vibrate&&navigator.vibrate(80)}catch(e){}addIsbn(code)}
- }catch(e){if(!/cancel/i.test(String(e.message||e)))addMsg(String(e.message||e),true)}
-};
-
-/* ---------- Dodawanie ze zdjęć ---------- */
-const shots={cover:null,title:null,back:null};
-function drawShots(){document.querySelectorAll(".shot").forEach(el=>{const d=shots[el.dataset.k];el.classList.toggle("has",!!d);let im=el.querySelector("img");if(d){if(!im){im=document.createElement("img");el.prepend(im)}im.src=d}else if(im)im.remove()});$("#readBtn").disabled=!Object.values(shots).some(Boolean)}
-async function fileToData(f,max){const u=URL.createObjectURL(f);try{return await shrink(u,max)}finally{URL.revokeObjectURL(u)}}
-document.querySelectorAll(".shot input").forEach(inp=>inp.onchange=async()=>{const f=inp.files[0];inp.value="";if(!f)return;shots[inp.closest(".shot").dataset.k]=await fileToData(f,1600);drawShots()});
-$("#galIn").onchange=async()=>{const fs=[...$("#galIn").files].slice(0,3);$("#galIn").value="";const ks=["cover","title","back"].filter(k=>!shots[k]);for(const f of fs){const k=ks.shift();if(!k)break;shots[k]=await fileToData(f,1600)}drawShots()};
-const PHOTO_PROMPT=`To zdjęcia jednej książki (okładka, strona tytułowa, metryczka lub tył okładki). Odczytaj opis bibliograficzny tego wydania tak, jak jest wydrukowany. Tytuł i nazwiska w oryginalnym języku i piśmie; jeśli pismo nie jest łacińskie, dodaj title_tr z transliteracją. Nazwiska w kolejności Imię Nazwisko. ISBN tylko cyfry. Rok wydania z metryczki. Liczba stron tylko jeśli jest podana. Tematy podaj po polsku, kraje, których książka dotyczy, jako kody ISO 3166-1 alfa-2. Pola, których nie widać, zostaw puste. Odpowiedz wyłącznie JSON: {"title":"","title_tr":"","subtitle":"","authors":[],"editors":[],"translators":[],"publisher":"","place":"","year":"","edition":"","series":"","isbn":"","pages_total":"","language":"pl|en|ru|ar|fa|de|fr|uk|ka|hy|tr|inne","tags":[],"countries":[]}`;
-async function readImages(datas){
- const content=datas.map(d=>({type:"image",source:{type:"base64",media_type:"image/jpeg",data:d.split(",")[1]}}));content.push({type:"text",text:PHOTO_PROMPT});
- const r=await claude({messages:[{role:"user",content}],max_tokens:1500});
- const txt=r.content.filter(c=>c.type==="text").map(c=>c.text).join("");const m=txt.match(/\{[\s\S]*\}/);if(!m)throw new Error(t("notFound"));return JSON.parse(m[0])}
-function mergeInto(x,r){const got=[];for(const k of ["title","title_tr","subtitle","authors","editors","translators","publisher","place","year","edition","series","pages_total","tags","countries"]){const have=x[k];if(have&&(!Array.isArray(have)||have.length))continue;let v=r[k];
-  if(Array.isArray(v)||ARR.includes(k)){v=list(v);if(k==="countries")v=v.map(c=>c.toUpperCase());if(!v.length)continue}else{v=String(v??"").trim();if(!v)continue}x[k]=v;got.push(k)}
- if(!x.isbn&&r.isbn&&validIsbn(to13(r.isbn))){x.isbn=to13(r.isbn);got.push("isbn")}
- if(!x.language&&LANGS[r.language]){x.language=r.language;got.push("language")}return got}
-$("#readBtn").onclick=async()=>{
- const m=$("#photoMsg");m.classList.remove("err");
- if(!localStorage.getItem("lib_key")){m.textContent=t("noKey");m.classList.add("err");return}
- if(!navigator.onLine){m.textContent=t("offlineQ");m.classList.add("err");return}
- const btn=$("#readBtn");btn.disabled=true;m.textContent=t("reading");
- try{const r=await readImages(["cover","title","back"].map(k=>shots[k]).filter(Boolean));
-  if(r.isbn){const d=[...books.values()].find(b=>b.isbn&&to13(b.isbn)===to13(r.isbn));if(d){alarm();if(d.wish&&addMode==="lib"){d.wish=false;await dbPut(d);m.textContent=t("movedLib")}else{m.textContent=d.wish?t("onWish"):t("haveIt");alert(m.textContent+"\n\n"+bTitle(d))}openBook(d.id);return}}
-  const b={id:uid(),title:"",status:"todo",wish:addMode==="wish",created:new Date().toISOString()};const got=mergeInto(b,r);
-  const sm=similar(b);if(sm.length){alarm();if(!confirm(`${t("otherEd")}:\n${sm.map(y=>bTitle(y)+" ("+(edTxt(y)||"?")+")").join("\n")}\n\n${t("addAnyway")}`)){m.textContent="";return}}
-  if(shots.cover){b.coverData=await shrink(shots.cover,520);b.coverSrc="foto"}
-  b.autofilled=got;b.status=isDone(b)?"ok":"check";await dbPut(b);
-  shots.cover=shots.title=shots.back=null;drawShots();m.textContent="";openBook(b.id);note(b.id,`${t("found")}: ${got.length}`);
-  if(b.isbn)describe(b.id);
- }catch(e){m.textContent=String(e.body?.error?.message||e.message||e);m.classList.add("err")}finally{btn.disabled=!Object.values(shots).some(Boolean)}
-};
-
-async function readPage(img,b){
- const prompt=`To zdjęcie strony z książki „${b.title||""}”${list(b.authors).length?" ("+list(b.authors).join(", ")+")":""}. Przepisz dokładnie cały tekst główny strony w oryginalnym języku i piśmie, zachowując akapity. Pomiń żywą paginę i nagłówki. Przypisy dolne przepisz na końcu po linii „Przypisy:”. Osobno wypisz dosłownie fragmenty, które czytelnik zaznaczył na stronie (podkreślenie, zakreślacz, nawias lub kreska na marginesie, palec wskazujący fragment); jeśli niczego nie zaznaczono, zostaw quotes puste. Podaj numer strony, jeśli jest widoczny. Odpowiedz wyłącznie JSON: {"page":"","quotes":[""],"text":""}`;
- const r=await claude({messages:[{role:"user",content:[{type:"image",source:{type:"base64",media_type:"image/jpeg",data:img.split(",")[1]}},{type:"text",text:prompt}]}],max_tokens:6000});
- const txt=r.content.filter(c=>c.type==="text").map(c=>c.text).join("");const m=txt.match(/\{[\s\S]*\}/);if(!m)return{text:txt,quotes:[]};
- try{return JSON.parse(m[0])}catch(e){return{text:txt,quotes:[]}}}
-
-/* ---------- Cytaty ---------- */
-function renderQuotes(){const box=$("#qlist");if(!box)return;const q=($("#qq").value||"").trim().toLowerCase();
- const items=[];for(const x of pages.values()){const b=books.get(x.bookId);if(!b)continue;const qs=list(x.quotes);
-  (qs.length?qs:[]).forEach((qt,i)=>items.push({x,b,qt,i}))}
- let arr=items;if(q)arr=items.filter(it=>[it.qt,it.x.note,it.b.title,list(it.b.authors).join(" ")].join(" ").toLowerCase().includes(q));
- arr.sort((a,c)=>(c.x.created||"").localeCompare(a.x.created||""));
- $("#qstats").textContent=`${arr.length} ${t("quotesN")} · ${pages.size} ${t("pagesN")}`;
- box.innerHTML=arr.map(it=>`<div class="qitem"><div class="qt">${esc(it.qt)}</div><div class="muted" style="margin-top:6px">${esc(cite(it.b,it.x.page))}${it.x.note?" · "+esc(it.x.note):""}</div><div class="row" style="margin-top:6px"><button class="btn sm ghost" data-qc="${esc(it.x.id)}" data-i="${it.i}">${esc(t("copyQ"))}</button><button class="btn sm ghost" data-qb="${esc(it.b.id)}">${esc(t("openBook"))}</button></div></div>`).join("")||`<p class="muted">${esc(t("noQuotes"))}</p>`;
- box.querySelectorAll("[data-qc]").forEach(btn=>btn.onclick=async()=>{const x=pages.get(btn.dataset.qc),b=books.get(x.bookId);try{await navigator.clipboard.writeText(`„${x.quotes[+btn.dataset.i]}”\n${cite(b,x.page)}`);btn.textContent=t("copied")}catch(e){}});
- box.querySelectorAll("[data-qb]").forEach(btn=>btn.onclick=()=>openBook(btn.dataset.qb))}
-
-$("#qAdd").onclick=()=>{alert(t("pickBook"));document.querySelector('nav button[data-tab="t-shelf"]').click()};
-
-/* ---------- Bibliotekarz ---------- */
-const MODEL="claude-sonnet-5-5";
-async function claude(body){
- const key=localStorage.getItem("lib_key");if(!key)throw new Error(t("noKey"));
- return await http("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"x-api-key":key,"anthropic-version":"2023-06-01","content-type":"application/json","anthropic-dangerous-direct-browser-access":"true"},data:Object.assign({model:MODEL,max_tokens:2000},body)});
-}
-const brief=b=>({do_kupienia:!!b.wish,przepisane_strony:pagesOf(b.id).length,id:b.id,isbn:b.isbn||"",tytul:b.title||"",podtytul:b.subtitle||"",autorzy:list(b.authors).join(", "),redaktorzy:list(b.editors).join(", "),wydawca:b.publisher||"",miejsce:b.place||"",rok:b.year||"",strony:b.pages_total||"",jezyk:LANGS[b.language]||"",tematy:list(b.tags).join(", "),kraje:list(b.countries).join(", "),polka:[b.room,b.rack&&"regał "+b.rack,b.shelf&&"półka "+b.shelf].filter(Boolean).join(", "),status:b.status||"todo",notatki:b.notes||"",przypis:cite(b)});
-function findBooks(q){const w=String(q).toLowerCase().split(/\s+/).filter(x=>x.length>1);const all=[...books.values()];
- if(!w.length)return all.slice(0,40).map(brief);
- return all.map(b=>{const h=JSON.stringify(brief(b)).toLowerCase();return[w.filter(x=>h.includes(x)).length,b]}).filter(x=>x[0]).sort((a,b)=>b[0]-a[0]).slice(0,20).map(x=>brief(x[1]))}
-const TOOLS=[
- {name:"szukaj_ksiazek",description:"Przeszukuje katalog domowej biblioteki po słowach z tytułu, autora, tematu, kraju, notatek lub po ISBN. Puste zapytanie zwraca przegląd katalogu.",input_schema:{type:"object",properties:{zapytanie:{type:"string"}},required:["zapytanie"]}},
- {name:"szukaj_w_stronach",description:"Przeszukuje przepisane strony i zaznaczone cytaty ze wszystkich książek (lub jednej, gdy podasz ksiazka_id). Zwraca fragmenty z numerem strony i gotowym przypisem. Używaj do pytań o treść, cytaty, argumenty, fakty z książek.",input_schema:{type:"object",properties:{zapytanie:{type:"string"},ksiazka_id:{type:"string"}},required:["zapytanie"]}},
- {name:"uzupelnij_opis",description:"Wyszukuje w katalogach bibliotecznych i zapisuje brakujące dane książki (tytuł, autor, wydawca, rok, strony, okładka). Podaj id z szukaj_ksiazek albo ISBN. Puste = wszystkie książki bez tytułu.",input_schema:{type:"object",properties:{ksiazka:{type:"string"}}}},
- {name:"popraw_opis",description:"Zapisuje poprawki podane przez użytkownika w opisie jednej książki. Pola: title, subtitle, authors, editors, translators, publisher, place, year, edition, series, pages_total, language (kod), tags, countries (kody ISO), room, rack, shelf, notes. Tylko na wyraźną prośbę.",input_schema:{type:"object",properties:{id:{type:"string"},pola:{type:"object"}},required:["id","pola"]}},
- {type:"web_search_20250305",name:"web_search",max_uses:5}
-];
-function findPages(q,bid){const w=String(q).toLowerCase().split(/\s+/).filter(x=>x.length>2);let arr=[...pages.values()].filter(x=>books.has(x.bookId)&&(!bid||x.bookId===bid));
- const scored=arr.map(x=>{const h=[x.text,list(x.quotes).join(" "),x.note].join(" ").toLowerCase();return[w.length?w.filter(y=>h.includes(y)).length:1,x]}).filter(z=>z[0]).sort((a,b)=>b[0]-a[0]).slice(0,10);
- return scored.map(([s,x])=>{const b=books.get(x.bookId);let frag="";const tx=x.text||"";const i=w.map(y=>tx.toLowerCase().indexOf(y)).filter(n=>n>=0).sort((a,b)=>a-b)[0];
-  frag=i>=0?tx.slice(Math.max(0,i-500),i+900):tx.slice(0,1200);
-  return{ksiazka:bTitle(b),ksiazka_id:b.id,strona:x.page||"",notatka:x.note||"",zaznaczone_cytaty:list(x.quotes),fragment:frag,przypis:cite(b,x.page)}})}
-async function runTool(name,inp){
- if(name==="szukaj_w_stronach")return findPages(inp.zapytanie||"",inp.ksiazka_id||"");
- if(name==="szukaj_ksiazek")return findBooks(inp.zapytanie||"");
- if(name==="uzupelnij_opis"){const q=String(inp.ksiazka||"").trim(),d=cleanIsbn(q);let L=!q?[...books.values()].filter(b=>b.isbn&&!b.title):[...books.values()].filter(b=>b.id===q||(d.length>=10&&to13(b.isbn)===to13(d)));
-  if(q&&!L.length)L=findBooks(q).slice(0,3).map(x=>books.get(x.id));if(!L.length)return{wynik:"Nie ma takiej książki w katalogu."};
-  const out=[];for(const b of L.slice(0,10)){await describe(b.id);out.push({id:b.id,wynik:bmsg[b.id],opis:brief(books.get(b.id))})}return out}
- if(name==="popraw_opis"){const b=books.get(inp.id);if(!b)return{blad:"Nieznane id. Użyj szukaj_ksiazek."};const OK=FIELDS.concat(["language"]);const zm=[];
-  for(const [k,v] of Object.entries(inp.pola||{})){if(!OK.includes(k)||k==="isbn")continue;b[k]=ARR.includes(k)?list(v).map(s=>k==="countries"?s.toUpperCase():s):String(v??"").trim();zm.push(k)}
-  if(isDone(b)&&b.status!=="ok")b.status="ok";await dbPut(b);return{zapisano:zm,ksiazka:bTitle(b)}}
- return{blad:"nieznane narzędzie"}}
-let turns=[],speakOn=localStorage.getItem("lib_spk")==="1";
-const LGN={pl:"polskim",en:"angielskim",ru:"rosyjskim"},SPL={pl:"pl-PL",en:"en-US",ru:"ru-RU"};
-function bub(txt,who){const d=document.createElement("div");d.className="bub "+who;d.textContent=txt;
- if(who==="ai"){const w=document.createElement("div");w.className="aiw";const a=document.createElement("i");a.className="av";w.append(a,d);$("#log").append(w);w.scrollIntoView({block:"end"})}
- else{$("#log").append(d);d.scrollIntoView({block:"end"})}return d}
-function sys(){return `Nazywasz się Boblio. Jesteś osobistym bibliotekarzem prywatnej biblioteki naukowej Macieja Dachowskiego (rozprawa doktorska o rosyjskiej polityce etnicznej i ekspansji: Kaukaz Południowy, Asyryjczycy, Ukraina). O księgozbiorze wiesz tylko to, co zwrócą narzędzia; zawsze najpierw użyj szukaj_ksiazek. Treść książek znasz tylko z przepisanych stron: do pytań o treść, argumenty i cytaty zawsze użyj szukaj_w_stronach. Cytuj dosłownie wyłącznie zwrócone fragmenty, w języku oryginału, z przypisem z pola przypis (z numerem strony); przy tekstach nie po polsku możesz dodać własne tłumaczenie, wyraźnie oznaczone. Nie wymyślaj książek, stron ani cytatów. Gdy czegoś nie ma w przepisanych stronach, powiedz to i podpowiedz, którą książkę i jaki fragment sfotografować. Gdy prosi o uzupełnienie opisu, użyj uzupelnij_opis. Poprawki zapisuj przez popraw_opis. web_search służy do informacji spoza katalogu. Zwracaj się do Macieja na ty, ciepło, ale rzeczowo, jak zaprzyjaźniony bibliotekarz uniwersytecki. Odpowiadaj zwięźle, prozą, wyłącznie w języku ${LGN[LG]}. Książki z do_kupienia=true to lista zakupów, a nie posiadany księgozbiór; nie traktuj ich jako źródeł. W katalogu jest ${books.size} książek i ${pages.size} przepisanych stron.`}
-async function ask(q){
- if(!q.trim())return;bub(q,"me");$("#askIn").value="";
- if(!localStorage.getItem("lib_key")){bub(t("noKey"),"ai");return}
- const out=bub(t("thinking"),"ai");turns.push({role:"user",content:q});
- try{
-  let msgs=turns.slice(-12);if(msgs[0].role!=="user")msgs=msgs.slice(1);
-  for(let i=0;i<8;i++){
-   const r=await claude({system:sys(),messages:msgs,tools:TOOLS});
-   msgs.push({role:"assistant",content:r.content});
-   if(r.stop_reason==="tool_use"){const res=[];for(const c of r.content)if(c.type==="tool_use"){let v;try{v=await runTool(c.name,c.input||{})}catch(e){v={blad:String(e.message||e)}}res.push({type:"tool_result",tool_use_id:c.id,content:JSON.stringify(v).slice(0,20000)})}
-    msgs.push({role:"user",content:res});continue}
-   if(r.stop_reason==="pause_turn")continue;
-   const txt=r.content.filter(c=>c.type==="text").map(c=>c.text).join("\n").trim();out.textContent=txt||"…";
-   turns.push({role:"assistant",content:txt||"…"});
-   if(speakOn&&P.TextToSpeech&&txt){P.TextToSpeech.stop().catch(()=>{});P.TextToSpeech.speak({text:txt.slice(0,3500),lang:SPL[LG],rate:1.0}).catch(()=>{})}
-   return}
-  out.textContent="…";
- }catch(e){out.textContent=(e.status===401?"Klucz API jest nieprawidłowy.":"")+" "+(e.body?.error?.message||e.message||e);turns.pop()}
-}
-$("#send").onclick=()=>ask($("#askIn").value);
-$("#askIn").addEventListener("keydown",e=>{if(e.key==="Enter")ask($("#askIn").value)});
-function drawSpk(){$("#spk").classList.toggle("gold",speakOn);$("#spk").classList.toggle("ghost",!speakOn);$("#spkWave").style.opacity=speakOn?1:.2}
-$("#spk").onclick=()=>{speakOn=!speakOn;localStorage.setItem("lib_spk",speakOn?"1":"0");drawSpk();if(!speakOn&&P.TextToSpeech)P.TextToSpeech.stop().catch(()=>{})};
-$("#mic").onclick=async()=>{
- const R=P.SpeechRecognition;if(!R){bub("Mikrofon działa w aplikacji na telefonie.","ai");return}
- try{const p=await R.requestPermissions();if(p&&p.speechRecognition&&p.speechRecognition!=="granted")return;
-  $("#mic").classList.add("on");const r=await R.start({language:SPL[LG],maxResults:1,prompt:t("listen"),partialResults:false,popup:true});
-  $("#mic").classList.remove("on");const s=r&&r.matches&&r.matches[0];if(s)ask(s)}
- catch(e){$("#mic").classList.remove("on")}
-};
-
-/* ---------- Ustawienia, kopia ---------- */
-$("#keySave").onclick=()=>{const k=$("#apiKey").value.trim();if(k)localStorage.setItem("lib_key",k);else localStorage.removeItem("lib_key");$("#apiKey").value="";$("#keyMsg").textContent=t("saved")};
-$("#expBtn").onclick=async()=>{
- const data=JSON.stringify({app:"biblioteka",version:1,exported:new Date().toISOString(),books:[...books.values()],pages:[...pages.values()].map(x=>Object.assign({},x,{image:undefined}))});
- const name=`biblioteka_${new Date().toISOString().slice(0,10).replace(/-/g,"")}.json`;
- try{
-  if(P.Filesystem&&P.Share){const w=await P.Filesystem.writeFile({path:name,data,directory:"CACHE",encoding:"utf8"});await P.Share.share({title:name,files:[w.uri]});$("#expMsg").textContent=t("exported")}
-  else{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type:"application/json"}));a.download=name;a.click()}
- }catch(e){$("#expMsg").textContent=String(e.message||e)}
-};
-$("#impIn").onchange=async()=>{const f=$("#impIn").files[0];$("#impIn").value="";if(!f)return;
- try{const j=JSON.parse(await f.text());const arr=Array.isArray(j)?j:(j.books||[]);let n=0;
-  for(const raw of arr){if(!raw||!(raw.title||raw.isbn))continue;const b=Object.assign({},raw);b.id=b.id||uid();
-   const same=books.get(b.id)||[...books.values()].find(x=>b.isbn&&to13(x.isbn)===to13(b.isbn));
-   if(same){if((same.updated||"")>(b.updated||""))continue;b.id=same.id;if(!b.coverData&&same.coverData)b.coverData=same.coverData}
-   b.created=b.created||new Date().toISOString();await dbPut(b);n++}
-  for(const x of (j.pages||[])){if(!x||!x.bookId||!books.has(x.bookId))continue;const old=pages.get(x.id);if(old&&(old.updated||"")>(x.updated||""))continue;if(old&&!x.image&&old.image)x.image=old.image;await pgPut(x)}
-  $("#expMsg").textContent=`${t("imported")} ${n}`;fillLangFilter()}catch(e){$("#expMsg").textContent=String(e.message||e)}};
-
-/* ---------- Nawigacja i start ---------- */
-document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));document.querySelectorAll(".tab").forEach(s=>s.classList.toggle("on",s.id===b.dataset.tab));window.scrollTo(0,0)});
-(async()=>{
- try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
- await openDB();(await dbAll()).forEach(b=>books.set(b.id,b));(await pgAll()).forEach(x=>pages.set(x.id,x));$("#qq").addEventListener("input",renderQuotes);
- applyLang();renderQuotes();drawSpk();bub(t("hello"),"ai");
- $("#aboutTxt").textContent=`Biblioteka wersja 1.__BUILD__ · ${books.size} ${t("books")} · ${isNative?"Android":"przeglądarka"}`;
- runQueue();
-})();
-</script>
+<script src="app.js"></script>
 </body>
 </html>
