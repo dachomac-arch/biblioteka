@@ -104,6 +104,13 @@ h3{margin:4px 0 10px;font-size:17px}
 .card{box-shadow:0 2px 10px #2b231d14}
 .btn{box-shadow:0 2px 6px #2b231d22}
 nav{box-shadow:0 -4px 16px #2b231d1f}
+.aiw{display:flex;gap:8px;align-items:flex-end;align-self:flex-start;max-width:94%}
+.aiw .av{width:34px;height:34px;flex:none;border-radius:50%;background:#fbf7f0 url(img/art.jpg) 30% 30%/260%;box-shadow:0 2px 6px #2b231d44;border:2px solid #fff}
+.aiw .bub{max-width:none}
+.boblio{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+.boblio .av{width:46px;height:46px;border-radius:50%;background:#fbf7f0 url(img/art.jpg) 30% 30%/260%;box-shadow:0 2px 8px #2b231d44;border:2px solid #fff}
+.boblio b{font-size:20px;color:var(--ink)}.boblio span{display:block;font-size:13px;color:var(--mut);font-style:italic}
+.qbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:10px 0 4px}
 .foot{font-size:14px;background:#fff;border:1px dashed var(--line);border-radius:10px;padding:10px;margin:10px 0}
 </style>
 </head>
@@ -161,6 +168,7 @@ nav{box-shadow:0 -4px 16px #2b231d1f}
   </section>
 
   <section class="tab" id="t-ai">
+    <div class="boblio"><i class="av"></i><div><b>Boblio</b><span data-t="boblioSub"></span></div></div>
     <div class="chat" id="log"></div>
     <div class="ask">
       <button class="btn ghost ico" id="spk" title=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path id="spkWave" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg></button>
@@ -179,6 +187,8 @@ nav{box-shadow:0 -4px 16px #2b231d1f}
   <section class="tab" id="t-quotes">
     <div class="search"><input id="qq" type="search" data-p="qSearchPh"></div>
     <div class="stats" id="qstats"></div>
+    <button class="btn gold qbtn" id="qAdd"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><span data-t="addQuote"></span></button>
+    <div class="msg" id="qHint"></div>
     <div id="qlist"></div>
   </section>
 
@@ -221,9 +231,9 @@ const TX={
  scan:["Skanuj kod kreskowy","Scan barcode","Сканировать штрихкод"],isbnLbl:["Albo wpisz numer ISBN","Or type the ISBN","Или введите ISBN"],add:["Dodaj","Add","Добавить"],
  manual:["Książka bez kodu","Book without barcode","Книга без штрихкода"],f_title:["Tytuł","Title","Название"],f_authors:["Autorzy (oddziel średnikiem)","Authors (separate with ;)","Авторы (через ;)"],
  fillNow:["Uzupełnij teraz","Fill in now","Заполнить сейчас"],
- tabShelf:["Półki","Shelves","Полки"],tabAdd:["Dodaj","Add","Добавить"],tabAi:["Bibliotekarz","Librarian","Библиотекарь"],tabSet:["Ustawienia","Settings","Настройки"],
- askPh:["Zapytaj bibliotekarza…","Ask the librarian…","Спросите библиотекаря…"],
- keyH:["Klucz bibliotekarza","Librarian key","Ключ библиотекаря"],keyInfo:["Bibliotekarz korzysta z Claude przez API Anthropic. Wklej tu swój klucz z console.anthropic.com. Zostaje tylko w tym telefonie.","The librarian uses Claude via the Anthropic API. Paste your key from console.anthropic.com. It stays on this phone only.","Библиотекарь использует Claude через API Anthropic. Вставьте ключ с console.anthropic.com. Он хранится только на этом телефоне."],
+ tabShelf:["Półki","Shelves","Полки"],tabAdd:["Dodaj","Add","Добавить"],tabAi:["Boblio","Boblio","Боблио"],tabSet:["Ustawienia","Settings","Настройки"],
+ askPh:["Zapytaj Boblia…","Ask Boblio…","Спросите Боблио…"],
+ keyH:["Klucz Boblia","Boblio key","Ключ Боблио"],keyInfo:["Boblio korzysta z Claude przez API Anthropic. Wklej tu swój klucz z console.anthropic.com. Zostaje tylko w tym telefonie.","Boblio uses Claude via the Anthropic API. Paste your key from console.anthropic.com. It stays on this phone only.","Боблио использует Claude через API Anthropic. Вставьте ключ с console.anthropic.com. Он хранится только на этом телефоне."],
  save:["Zapisz","Save","Сохранить"],saved:["Zapisano.","Saved.","Сохранено."],
  copyH:["Kopia katalogu","Catalogue backup","Копия каталога"],copyInfo:["Zapisz kopię i wybierz OneDrive, folder Biblioteka. Z tej kopii korzysta Claude przy przypisach do doktoratu.","Save a copy and choose OneDrive, folder Biblioteka. Claude uses this copy for dissertation footnotes.","Сохраните копию и выберите OneDrive, папку Biblioteka. Claude использует её для сносок."],
  export:["Zapisz kopię","Save copy","Сохранить копию"],import:["Wczytaj kopię","Load copy","Загрузить копию"],about:["O aplikacji","About","О приложении"],
@@ -233,8 +243,8 @@ const TX={
  searching:["Szukam w katalogach…","Searching catalogues…","Ищу в каталогах…"],found:["Uzupełniono","Filled in","Заполнено"],notFound:["Nie znalazłem tego wydania. Zrób zdjęcie strony tytułowej albo wpisz dane ręcznie.","Edition not found. Photograph the title page or type the data.","Издание не найдено. Сфотографируйте титульный лист или введите данные вручную."],
  offlineQ:["Brak internetu. Książka czeka w kolejce i uzupełni się sama po połączeniu.","Offline. The book is queued and will be filled in when online.","Нет интернета. Книга в очереди и заполнится при подключении."],
  queue:["Czeka na opis:","Waiting for description:","Ждут описания:"],dup:["Ta książka już jest w katalogu.","This book is already in the catalogue.","Эта книга уже есть в каталоге."],
- badIsbn:["To nie jest poprawny ISBN.","Not a valid ISBN.","Неверный ISBN."],noKey:["Wpisz klucz w Ustawieniach, żeby rozmawiać z bibliotekarzem.","Enter the key in Settings to talk to the librarian.","Введите ключ в настройках, чтобы говорить с библиотекарем."],
- hello:["Dzień dobry. Pytaj o książki, cytaty i przypisy. Mogę też uzupełniać i poprawiać opisy.","Hello. Ask about books, quotes and footnotes. I can also fill in and correct descriptions.","Здравствуйте. Спрашивайте о книгах, цитатах и сносках. Я также могу дополнять и исправлять описания."],
+ badIsbn:["To nie jest poprawny ISBN.","Not a valid ISBN.","Неверный ISBN."],noKey:["Wpisz klucz w Ustawieniach, żeby rozmawiać z Bobliem.","Enter the key in Settings to talk to Boblio.","Введите ключ в настройках, чтобы говорить с библиотекарем."],
+ hello:["Cześć, jestem Boblio, twój bibliotekarz. Znam twoje półki, przepisane strony i cytaty. Pytaj o książki, cytaty i przypisy do doktoratu, mogę też uzupełniać i poprawiać opisy.","Hello. I'm Boblio, your librarian. Ask about books, quotes and footnotes; I can also fill in and correct descriptions.","Здравствуйте. Спрашивайте о книгах, цитатах и сносках. Я также могу дополнять и исправлять описания."],
  thinking:["Szukam na półkach…","Searching the shelves…","Ищу на полках…"],books:["książek","books","книг"],
  f_subtitle:["Podtytuł","Subtitle","Подзаголовок"],f_editors:["Redaktorzy","Editors","Редакторы"],f_translators:["Tłumacze","Translators","Переводчики"],f_publisher:["Wydawca","Publisher","Издательство"],
  f_place:["Miejsce wydania","Place","Место издания"],f_year:["Rok","Year","Год"],f_edition:["Wydanie","Edition","Издание"],f_series:["Seria","Series","Серия"],f_isbn:["ISBN","ISBN","ISBN"],
@@ -244,11 +254,11 @@ const TX={
  module:["Pobieram moduł skanera Google, chwilę…","Downloading Google scanner module…","Загружаю модуль сканера Google…"],
  photosH:["Ze zdjęć","From photos","По фотографиям"],photosInfo:["Sfotografuj okładkę, stronę tytułową i metryczkę (stronę z wydawcą, rokiem i ISBN). Wystarczy jedno zdjęcie, ale z trzech opis będzie pełny.","Photograph the cover, title page and imprint page. One photo is enough, three give a full description.","Сфотографируйте обложку, титульный лист и выходные данные. Достаточно одного фото, три дают полное описание."],
  sh_cover:["Okładka","Cover","Обложка"],sh_title:["Strona tytułowa","Title page","Титульный лист"],sh_back:["Metryczka","Imprint page","Выходные данные"],
- readAdd:["Odczytaj i dodaj","Read and add","Прочитать и добавить"],gallery:["Z galerii","From gallery","Из галереи"],reading:["Bibliotekarz odczytuje zdjęcia…","The librarian is reading the photos…","Библиотекарь читает фото…"],
+ readAdd:["Odczytaj i dodaj","Read and add","Прочитать и добавить"],gallery:["Z galerii","From gallery","Из галереи"],reading:["Boblio odczytuje zdjęcia…","Boblio is reading the photos…","Боблио читает фото…"],
  readPage:["Odczytaj stronę tytułową lub metryczkę","Read title or imprint page","Прочитать титул или выходные данные"],
- pagesH:["Strony i cytaty","Pages and quotes","Страницы и цитаты"],pagesInfo:["Wpisz numer strony i zrób zdjęcie. Fragment, który chcesz zacytować, zaznacz wcześniej ołówkiem, zakreślaczem albo wskaż palcem. Bibliotekarz przepisze stronę i odłoży zaznaczony fragment jako cytat z przypisem.","Enter the page number and take a photo. Mark the passage you want with pencil, highlighter or a finger. The librarian transcribes the page and saves the marked passage as a quote with a footnote.","Введите номер страницы и сфотографируйте. Отметьте нужный фрагмент карандашом, маркером или пальцем. Библиотекарь перепишет страницу и сохранит отмеченный фрагмент как цитату со сноской."],
+ pagesH:["Strony i cytaty","Pages and quotes","Страницы и цитаты"],pagesInfo:["Wpisz numer strony i zrób zdjęcie. Fragment, który chcesz zacytować, zaznacz wcześniej ołówkiem, zakreślaczem albo wskaż palcem. Boblio przepisze stronę i odłoży zaznaczony fragment jako cytat z przypisem.","Enter the page number and take a photo. Mark the passage you want with pencil, highlighter or a finger. Boblio transcribes the page and saves the marked passage as a quote with a footnote.","Введите номер страницы и сфотографируйте. Отметьте нужный фрагмент карандашом, маркером или пальцем. Боблио перепишет страницу и сохранит отмеченный фрагмент как цитату со сноской."],
  pageNo:["Strona","Page","Стр."],pageNote:["Notatka, np. rozdział III, faza agitacji","Note, e.g. chapter III","Заметка, напр. глава III"],shootPage:["Zdjęcie strony","Photo of page","Фото страницы"],manualQ:["Wpisz cytat","Type a quote","Ввести цитату"],manualQPh:["Przepisz albo wklej fragment, potem naciśnij „Wpisz cytat” jeszcze raz","Type or paste the passage, then press again","Введите фрагмент и нажмите ещё раз"],
- readingPage:["Bibliotekarz przepisuje stronę…","The librarian is transcribing the page…","Библиотекарь переписывает страницу…"],quotesN:["cytatów","quotes","цитат"],pagesN:["stron","pages","страниц"],copyQ:["Kopiuj cytat z przypisem","Copy quote with footnote","Копировать цитату со сноской"],more:["Cała strona","Full page","Вся страница"],
+ readingPage:["Boblio przepisuje stronę…","Boblio is transcribing the page…","Боблио переписывает страницу…"],quotesN:["cytatów","quotes","цитат"],pagesN:["stron","pages","страниц"],copyQ:["Kopiuj cytat z przypisem","Copy quote with footnote","Копировать цитату со сноской"],more:["Cała strona","Full page","Вся страница"],
  delPage:["Usunąć tę stronę?","Delete this page?","Удалить эту страницу?"],tabQuotes:["Cytaty","Quotes","Цитаты"],qSearchPh:["Szukaj w cytatach i notatkach…","Search quotes and notes…","Поиск по цитатам и заметкам…"],openBook:["Książka","Book","Книга"],noQuotes:["Nie ma jeszcze cytatów. Dodasz je w karcie książki, w części Strony i cytaty.","No quotes yet. Add them in a book card under Pages and quotes.","Цитат пока нет. Добавьте их в карточке книги."],
  modeLib:["Do biblioteki","To library","В библиотеку"],modeWish:["Do kupienia","To buy","Купить"],tabWish:["Kupić","To buy","Купить"],
  wishInfo:["Książki, które chcesz kupić. W księgarni przełącz w zakładce Dodaj na „Do kupienia” i skanuj. Gdy kupisz, przenieś książkę do biblioteki.","Books you want to buy. In a bookshop switch Add to “To buy” and scan.","Книги, которые хотите купить. В магазине переключите «Добавить» на «Купить» и сканируйте."],
@@ -259,6 +269,8 @@ const TX={
  otherEd:["Uwaga, masz już tę książkę w innym wydaniu","Note, you already have this book in another edition","Внимание, у вас уже есть эта книга в другом издании"],
  addAnyway:["Dodać mimo to?","Add anyway?","Всё равно добавить?"],
  s_author:["Autor A–Z","Author A–Z","Автор А–Я"],s_title:["Tytuł A–Z","Title A–Z","Название А–Я"],s_year:["Rok wydania","Year","Год"],s_added:["Ostatnio dodane","Recently added","Недавно добавленные"],
+ boblioSub:["twój bibliotekarz","your librarian","ваш библиотекарь"],quoteFromPhoto:["Cytat ze zdjęcia strony","Quote from a page photo","Цитата с фото страницы"],
+ addQuote:["Dodaj cytat ze zdjęcia strony","Add a quote from a page photo","Добавить цитату с фото страницы"],pickBook:["Z której książki? Wybierz ją na półce, a w jej karcie kliknij „Cytat ze zdjęcia strony”.","Which book? Pick it on the shelf, then tap “Quote from a page photo”.","Из какой книги? Выберите её на полке и нажмите «Цитата с фото страницы»."],
  listen:["Słucham…","Listening…","Слушаю…"]
 };
 let LG=localStorage.getItem("lib_lang")||"pl";
@@ -381,6 +393,7 @@ function drawBook(){
  ${b.wish?`<div class="row" style="margin:8px 0"><button class="btn gold" id="bBought">${esc(t("bought"))}</button></div>`:""}
  <div class="msg" id="bMsg">${esc(bmsg[cur]||"")}</div>
  <div class="foot">${esc(cite(b))}</div>
+ <label class="btn gold qbtn"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>${esc(t("quoteFromPhoto"))} (${pagesOf(cur).length})<input id="pIn2" type="file" accept="image/*" capture="environment" hidden></label>
  <details ${af.length?"open":""}><summary style="font-weight:bold;margin:8px 0">${esc(t("edit"))}</summary>
  ${FIELDS.map(k=>{const v=ARR.includes(k)?list(b[k]).join("; "):(b[k]||"");return `<label class="f">${esc(t(FL[k]))}</label>${k==="notes"?`<textarea id="e_${k}">${esc(v)}</textarea>`:`<input id="e_${k}" value="${esc(v)}" class="${af.includes(k)?"gold-o":""}">`}`}).join("")}
  <label class="f">${esc(t("f_lang"))}</label><select id="e_language"><option value=""></option>${Object.entries(LANGS).map(([k,v])=>`<option value="${k}" ${b.language===k?"selected":""}>${esc(v)}</option>`).join("")}</select>
@@ -405,6 +418,7 @@ function drawBook(){
    const x={id:uid(),bookId:id,page:no||String(r.page||""),note:nt,text:r.text||"",quotes:list(r.quotes||[]).length?r.quotes.filter(Boolean):[],image:await shrink(img,1100),created:new Date().toISOString()};
    await pgPut(x);if(cur===id){drawBook();pm(`s. ${x.page||"?"}: ${x.quotes.length} ${t("quotesN")}`)}}catch(e){pm(String(e.body?.error?.message||e.message||e))}};
  $("#pIn").onchange=()=>{const f=$("#pIn").files[0];$("#pIn").value="";if(f)addPage(f)};
+ $("#pIn2").onchange=()=>{const f=$("#pIn2").files[0];$("#pIn2").value="";if(f){note(cur,t("readingPage"));addPage(f).then(()=>{const h=document.querySelector("#pMsg");if(h)h.scrollIntoView({block:"center"})})}};
  $("#pGal").onchange=()=>{const f=$("#pGal").files[0];$("#pGal").value="";if(f)addPage(f)};
  $("#pMan").onclick=async()=>{const ta=$("#pManTx");if(ta.hidden){ta.hidden=false;ta.focus();return}const q=ta.value.trim();if(!q)return;
   await pgPut({id:uid(),bookId:cur,page:$("#pNo").value.trim(),note:$("#pNote").value.trim(),text:"",quotes:[q],created:new Date().toISOString()});drawBook()};
@@ -550,6 +564,8 @@ function renderQuotes(){const box=$("#qlist");if(!box)return;const q=($("#qq").v
  box.querySelectorAll("[data-qc]").forEach(btn=>btn.onclick=async()=>{const x=pages.get(btn.dataset.qc),b=books.get(x.bookId);try{await navigator.clipboard.writeText(`„${x.quotes[+btn.dataset.i]}”\n${cite(b,x.page)}`);btn.textContent=t("copied")}catch(e){}});
  box.querySelectorAll("[data-qb]").forEach(btn=>btn.onclick=()=>openBook(btn.dataset.qb))}
 
+$("#qAdd").onclick=()=>{alert(t("pickBook"));document.querySelector('nav button[data-tab="t-shelf"]').click()};
+
 /* ---------- Bibliotekarz ---------- */
 const MODEL="claude-sonnet-5-5";
 async function claude(body){
@@ -584,8 +600,10 @@ async function runTool(name,inp){
  return{blad:"nieznane narzędzie"}}
 let turns=[],speakOn=localStorage.getItem("lib_spk")==="1";
 const LGN={pl:"polskim",en:"angielskim",ru:"rosyjskim"},SPL={pl:"pl-PL",en:"en-US",ru:"ru-RU"};
-function bub(txt,who){const d=document.createElement("div");d.className="bub "+who;d.textContent=txt;$("#log").append(d);d.scrollIntoView({block:"end"});return d}
-function sys(){return `Jesteś bibliotekarzem prywatnej biblioteki naukowej Macieja Dachowskiego (rozprawa doktorska o rosyjskiej polityce etnicznej i ekspansji: Kaukaz Południowy, Asyryjczycy, Ukraina). O księgozbiorze wiesz tylko to, co zwrócą narzędzia; zawsze najpierw użyj szukaj_ksiazek. Treść książek znasz tylko z przepisanych stron: do pytań o treść, argumenty i cytaty zawsze użyj szukaj_w_stronach. Cytuj dosłownie wyłącznie zwrócone fragmenty, w języku oryginału, z przypisem z pola przypis (z numerem strony); przy tekstach nie po polsku możesz dodać własne tłumaczenie, wyraźnie oznaczone. Nie wymyślaj książek, stron ani cytatów. Gdy czegoś nie ma w przepisanych stronach, powiedz to i podpowiedz, którą książkę i jaki fragment sfotografować. Gdy prosi o uzupełnienie opisu, użyj uzupelnij_opis. Poprawki zapisuj przez popraw_opis. web_search służy do informacji spoza katalogu. Odpowiadaj zwięźle, prozą, wyłącznie w języku ${LGN[LG]}. Książki z do_kupienia=true to lista zakupów, a nie posiadany księgozbiór; nie traktuj ich jako źródeł. W katalogu jest ${books.size} książek i ${pages.size} przepisanych stron.`}
+function bub(txt,who){const d=document.createElement("div");d.className="bub "+who;d.textContent=txt;
+ if(who==="ai"){const w=document.createElement("div");w.className="aiw";const a=document.createElement("i");a.className="av";w.append(a,d);$("#log").append(w);w.scrollIntoView({block:"end"})}
+ else{$("#log").append(d);d.scrollIntoView({block:"end"})}return d}
+function sys(){return `Nazywasz się Boblio. Jesteś osobistym bibliotekarzem prywatnej biblioteki naukowej Macieja Dachowskiego (rozprawa doktorska o rosyjskiej polityce etnicznej i ekspansji: Kaukaz Południowy, Asyryjczycy, Ukraina). O księgozbiorze wiesz tylko to, co zwrócą narzędzia; zawsze najpierw użyj szukaj_ksiazek. Treść książek znasz tylko z przepisanych stron: do pytań o treść, argumenty i cytaty zawsze użyj szukaj_w_stronach. Cytuj dosłownie wyłącznie zwrócone fragmenty, w języku oryginału, z przypisem z pola przypis (z numerem strony); przy tekstach nie po polsku możesz dodać własne tłumaczenie, wyraźnie oznaczone. Nie wymyślaj książek, stron ani cytatów. Gdy czegoś nie ma w przepisanych stronach, powiedz to i podpowiedz, którą książkę i jaki fragment sfotografować. Gdy prosi o uzupełnienie opisu, użyj uzupelnij_opis. Poprawki zapisuj przez popraw_opis. web_search służy do informacji spoza katalogu. Zwracaj się do Macieja na ty, ciepło, ale rzeczowo, jak zaprzyjaźniony bibliotekarz uniwersytecki. Odpowiadaj zwięźle, prozą, wyłącznie w języku ${LGN[LG]}. Książki z do_kupienia=true to lista zakupów, a nie posiadany księgozbiór; nie traktuj ich jako źródeł. W katalogu jest ${books.size} książek i ${pages.size} przepisanych stron.`}
 async function ask(q){
  if(!q.trim())return;bub(q,"me");$("#askIn").value="";
  if(!localStorage.getItem("lib_key")){bub(t("noKey"),"ai");return}
