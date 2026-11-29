@@ -66,6 +66,11 @@ label.f{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
 .badge{display:inline-block;font-size:12px;padding:2px 8px;border-radius:10px;background:var(--gold2);color:var(--ink)}
 .q{font-size:13px;color:var(--mut)}
 h3{margin:4px 0 10px;font-size:17px}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.shot{position:relative;aspect-ratio:3/4;border:2px dashed var(--line);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:12px;color:var(--mut);background:#fff;overflow:hidden;padding:4px}
+.shot svg{width:26px;height:26px;margin-bottom:4px;color:var(--gold)}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shot.has{border-style:solid;border-color:var(--gold)}
 .foot{font-size:14px;background:#fff;border:1px dashed var(--line);border-radius:10px;padding:10px;margin:10px 0}
 </style>
 </head>
@@ -90,6 +95,17 @@ h3{margin:4px 0 10px;font-size:17px}
     <button class="btn gold big" id="scanBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7V4h3M21 7V4h-3M3 17v3h3M21 17v3h-3M7 8v8M10 8v8M13 8v8M16 8v8"/></svg><span data-t="scan"></span></button>
     <div class="msg" id="addMsg"></div>
     <div class="card" style="margin-top:12px">
+      <h3 data-t="photosH"></h3>
+      <p class="q" data-t="photosInfo"></p>
+      <div class="shots">
+        <label class="shot" data-k="cover"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><span data-t="sh_cover"></span><input type="file" accept="image/*" capture="environment" hidden></label>
+        <label class="shot" data-k="title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><span data-t="sh_title"></span><input type="file" accept="image/*" capture="environment" hidden></label>
+        <label class="shot" data-k="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><span data-t="sh_back"></span><input type="file" accept="image/*" capture="environment" hidden></label>
+      </div>
+      <div class="row" style="margin-top:10px"><button class="btn gold" id="readBtn" data-t="readAdd" disabled></button><label class="btn sm ghost"><span data-t="gallery"></span><input id="galIn" type="file" accept="image/*" multiple hidden></label></div>
+      <div class="msg" id="photoMsg"></div>
+    </div>
+    <div class="card">
       <label class="f" data-t="isbnLbl"></label>
       <div class="row"><input id="isbnIn" inputmode="numeric" placeholder="978…" style="flex:1"><button class="btn" id="isbnBtn" data-t="add"></button></div>
     </div>
@@ -172,6 +188,10 @@ const TX={
  f_room:["Pokój","Room","Комната"],f_rack:["Regał","Bookcase","Стеллаж"],f_shelf:["Półka","Shelf","Полка"],f_notes:["Notatki","Notes","Заметки"],
  exported:["Kopia gotowa. Wybierz OneDrive.","Copy ready. Choose OneDrive.","Копия готова. Выберите OneDrive."],imported:["Wczytano książek:","Books loaded:","Загружено книг:"],
  module:["Pobieram moduł skanera Google, chwilę…","Downloading Google scanner module…","Загружаю модуль сканера Google…"],
+ photosH:["Ze zdjęć","From photos","По фотографиям"],photosInfo:["Sfotografuj okładkę, stronę tytułową i metryczkę (stronę z wydawcą, rokiem i ISBN). Wystarczy jedno zdjęcie, ale z trzech opis będzie pełny.","Photograph the cover, title page and imprint page. One photo is enough, three give a full description.","Сфотографируйте обложку, титульный лист и выходные данные. Достаточно одного фото, три дают полное описание."],
+ sh_cover:["Okładka","Cover","Обложка"],sh_title:["Strona tytułowa","Title page","Титульный лист"],sh_back:["Metryczka","Imprint page","Выходные данные"],
+ readAdd:["Odczytaj i dodaj","Read and add","Прочитать и добавить"],gallery:["Z galerii","From gallery","Из галереи"],reading:["Bibliotekarz odczytuje zdjęcia…","The librarian is reading the photos…","Библиотекарь читает фото…"],
+ readPage:["Odczytaj stronę tytułową lub metryczkę","Read title or imprint page","Прочитать титул или выходные данные"],
  listen:["Słucham…","Listening…","Слушаю…"]
 };
 let LG=localStorage.getItem("lib_lang")||"pl";
@@ -254,7 +274,7 @@ function drawBook(){
  <div class="row" style="justify-content:space-between;margin-bottom:10px"><span class="badge">${esc(t("st_"+(b.status||"todo")))}</span><button class="btn sm ghost" id="bx">${esc(t("close"))}</button></div>
  <div class="bhead"><label>${coverHtml(b)}<input id="cvIn" type="file" accept="image/*" capture="environment" hidden></label>
   <div><h2>${esc(bTitle(b))}</h2><div>${esc(list(b.authors).join(", ")||list(b.editors).join(", "))}</div><div class="muted">${esc([b.publisher,b.place,b.year].filter(Boolean).join(", "))}${b.pages_total?" · "+esc(b.pages_total)+" s.":""}</div>
-  <div class="row" style="margin-top:10px"><button class="btn sm gold" id="bFill">${esc(t("fill"))}</button><button class="btn sm ghost" id="bCite">${esc(t("copyCite"))}</button><label class="btn sm ghost">${esc(t("photoCover"))}<input id="cvIn2" type="file" accept="image/*" capture="environment" hidden></label></div></div></div>
+  <div class="row" style="margin-top:10px"><button class="btn sm gold" id="bFill">${esc(t("fill"))}</button><button class="btn sm ghost" id="bCite">${esc(t("copyCite"))}</button><label class="btn sm ghost">${esc(t("photoCover"))}<input id="cvIn2" type="file" accept="image/*" capture="environment" hidden></label><label class="btn sm ghost">${esc(t("readPage"))}<input id="pgIn" type="file" accept="image/*" capture="environment" hidden></label></div></div></div>
  <div class="msg" id="bMsg">${esc(bmsg[cur]||"")}</div>
  <div class="foot">${esc(cite(b))}</div>
  <details ${af.length?"open":""}><summary style="font-weight:bold;margin:8px 0">${esc(t("edit"))}</summary>
@@ -266,7 +286,9 @@ function drawBook(){
  $("#bCite").onclick=async()=>{try{await navigator.clipboard.writeText(cite(b));note(cur,t("copied"))}catch(e){note(cur,cite(b))}};
  $("#bFill").onclick=async()=>{const btn=$("#bFill");btn.disabled=true;await describe(cur);const n=$("#bFill");if(n)n.disabled=false};
  const setCov=async inp=>{const f=inp.files[0];inp.value="";if(!f)return;const url=URL.createObjectURL(f);const d=await shrink(url);URL.revokeObjectURL(url);const x=books.get(cur);x.coverData=d;x.coverSrc="foto";await dbPut(x);drawBook()};
- $("#cvIn").onchange=()=>setCov($("#cvIn"));$("#cvIn2").onchange=()=>setCov($("#cvIn2"));
+ $("#cvIn").onchange=()=>setCov($("#cvIn"));
+ $("#pgIn").onchange=async()=>{const f=$("#pgIn").files[0];$("#pgIn").value="";if(!f)return;if(!localStorage.getItem("lib_key")){note(cur,t("noKey"));return}const id=cur;note(id,t("reading"));
+  try{const r=await readImages([await fileToData(f,1600)]);const x=books.get(id);const got=mergeInto(x,r);x.autofilled=got;if(isDone(x))x.status="ok";else if(got.length&&x.status==="todo")x.status="check";await dbPut(x);note(id,`${t("found")}: ${got.length}`);if(cur===id)drawBook();if(got.includes("isbn"))describe(id)}catch(e){note(id,String(e.body?.error?.message||e.message||e))}};$("#cvIn2").onchange=()=>setCov($("#cvIn2"));
  $("#bSave").onclick=async()=>{const x=books.get(cur);FIELDS.forEach(k=>{const v=$("#e_"+k).value.trim();x[k]=ARR.includes(k)?list(v).map(s=>k==="countries"?s.toUpperCase():s):k==="isbn"?cleanIsbn(v):v});
   x.language=$("#e_language").value;x.status=$("#e_status").value;if(x.status!=="ok"&&isDone(x))x.status="ok";x.autofilled=[];await dbPut(x);note(cur,t("saved"));drawBook()};
  $("#bDel").onclick=async()=>{if(confirm(t("delQ"))){await dbDel(cur);closeBook()}};
@@ -344,6 +366,36 @@ $("#scanBtn").onclick=async()=>{
   const r=await S.scan({formats:["EAN_13","UPC_A"]});const code=r.barcodes&&r.barcodes[0]&&(r.barcodes[0].rawValue||r.barcodes[0].displayValue);
   if(code){try{navigator.vibrate&&navigator.vibrate(80)}catch(e){}addIsbn(code)}
  }catch(e){if(!/cancel/i.test(String(e.message||e)))addMsg(String(e.message||e),true)}
+};
+
+/* ---------- Dodawanie ze zdjęć ---------- */
+const shots={cover:null,title:null,back:null};
+function drawShots(){document.querySelectorAll(".shot").forEach(el=>{const d=shots[el.dataset.k];el.classList.toggle("has",!!d);let im=el.querySelector("img");if(d){if(!im){im=document.createElement("img");el.prepend(im)}im.src=d}else if(im)im.remove()});$("#readBtn").disabled=!Object.values(shots).some(Boolean)}
+async function fileToData(f,max){const u=URL.createObjectURL(f);try{return await shrink(u,max)}finally{URL.revokeObjectURL(u)}}
+document.querySelectorAll(".shot input").forEach(inp=>inp.onchange=async()=>{const f=inp.files[0];inp.value="";if(!f)return;shots[inp.closest(".shot").dataset.k]=await fileToData(f,1600);drawShots()});
+$("#galIn").onchange=async()=>{const fs=[...$("#galIn").files].slice(0,3);$("#galIn").value="";const ks=["cover","title","back"].filter(k=>!shots[k]);for(const f of fs){const k=ks.shift();if(!k)break;shots[k]=await fileToData(f,1600)}drawShots()};
+const PHOTO_PROMPT=`To zdjęcia jednej książki (okładka, strona tytułowa, metryczka lub tył okładki). Odczytaj opis bibliograficzny tego wydania tak, jak jest wydrukowany. Tytuł i nazwiska w oryginalnym języku i piśmie; jeśli pismo nie jest łacińskie, dodaj title_tr z transliteracją. Nazwiska w kolejności Imię Nazwisko. ISBN tylko cyfry. Rok wydania z metryczki. Liczba stron tylko jeśli jest podana. Tematy podaj po polsku, kraje, których książka dotyczy, jako kody ISO 3166-1 alfa-2. Pola, których nie widać, zostaw puste. Odpowiedz wyłącznie JSON: {"title":"","title_tr":"","subtitle":"","authors":[],"editors":[],"translators":[],"publisher":"","place":"","year":"","edition":"","series":"","isbn":"","pages_total":"","language":"pl|en|ru|ar|fa|de|fr|uk|ka|hy|tr|inne","tags":[],"countries":[]}`;
+async function readImages(datas){
+ const content=datas.map(d=>({type:"image",source:{type:"base64",media_type:"image/jpeg",data:d.split(",")[1]}}));content.push({type:"text",text:PHOTO_PROMPT});
+ const r=await claude({messages:[{role:"user",content}],max_tokens:1500});
+ const txt=r.content.filter(c=>c.type==="text").map(c=>c.text).join("");const m=txt.match(/\{[\s\S]*\}/);if(!m)throw new Error(t("notFound"));return JSON.parse(m[0])}
+function mergeInto(x,r){const got=[];for(const k of ["title","title_tr","subtitle","authors","editors","translators","publisher","place","year","edition","series","pages_total","tags","countries"]){const have=x[k];if(have&&(!Array.isArray(have)||have.length))continue;let v=r[k];
+  if(Array.isArray(v)||ARR.includes(k)){v=list(v);if(k==="countries")v=v.map(c=>c.toUpperCase());if(!v.length)continue}else{v=String(v??"").trim();if(!v)continue}x[k]=v;got.push(k)}
+ if(!x.isbn&&r.isbn&&validIsbn(to13(r.isbn))){x.isbn=to13(r.isbn);got.push("isbn")}
+ if(!x.language&&LANGS[r.language]){x.language=r.language;got.push("language")}return got}
+$("#readBtn").onclick=async()=>{
+ const m=$("#photoMsg");m.classList.remove("err");
+ if(!localStorage.getItem("lib_key")){m.textContent=t("noKey");m.classList.add("err");return}
+ if(!navigator.onLine){m.textContent=t("offlineQ");m.classList.add("err");return}
+ const btn=$("#readBtn");btn.disabled=true;m.textContent=t("reading");
+ try{const r=await readImages(["cover","title","back"].map(k=>shots[k]).filter(Boolean));
+  if(r.isbn){const d=[...books.values()].find(b=>b.isbn&&to13(b.isbn)===to13(r.isbn));if(d){m.textContent=t("dup");openBook(d.id);return}}
+  const b={id:uid(),title:"",status:"todo",created:new Date().toISOString()};const got=mergeInto(b,r);
+  if(shots.cover){b.coverData=await shrink(shots.cover,520);b.coverSrc="foto"}
+  b.autofilled=got;b.status=isDone(b)?"ok":"check";await dbPut(b);
+  shots.cover=shots.title=shots.back=null;drawShots();m.textContent="";openBook(b.id);note(b.id,`${t("found")}: ${got.length}`);
+  if(b.isbn)describe(b.id);
+ }catch(e){m.textContent=String(e.body?.error?.message||e.message||e);m.classList.add("err")}finally{btn.disabled=!Object.values(shots).some(Boolean)}
 };
 
 /* ---------- Bibliotekarz ---------- */
