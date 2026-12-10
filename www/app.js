@@ -367,7 +367,7 @@ function infoTab(b){
  ${sm.filter(x=>!twins(b).includes(x)).length?`<div class="warn">${ico("alert")}<div>${esc(t("otherEd"))}: ${sm.map(x=>`<a href="#" data-sim="${esc(x.id)}">${esc(bTitle(x))}</a> (${esc(edTxt(x)||"?")})`).join("; ")}</div></div>`:""}
  ${(()=>{const tw=twins(b);return tw.length?`<div class="nudge">${ico("book")}<div><b>${esc(t("twinH"))}</b>${tw.map(x=>`<a href="#" data-sim="${esc(x.id)}">${esc(bTitle(x))}</a>`).join("; ")}. ${esc(t("twinP"))}</div><button class="btn sm" id="bTwin">${esc(t("twinB"))}</button></div>`:""})()}
  ${b.wish?`<button class="btn big" id="bBought">${ico("check")}${esc(t("bought"))}</button><div style="height:12px"></div>`:""}
- ${!isDone(b)&&b.isbn?`<div class="nudge">${ico("sparkle")}<div><b>${esc(t("nudgeFillH"))}</b>${esc(t("nudgeFillP"))}</div><button class="btn sm" id="bFill">${esc(t("nudgeFillB"))}</button></div>`:""}
+ ${!isDone(b)&&(b.isbn||b.title)?`<div class="nudge">${ico("sparkle")}<div><b>${esc(t("nudgeFillH"))}</b>${esc(t("nudgeFillP"))}</div><button class="btn sm" id="bFill">${esc(t("nudgeFillB"))}</button></div>`:""}
  ${(b.status||"todo")!=="ok"||!b.publisher||!b.place?`<button class="btn ghost big" id="bPhotos" style="margin-bottom:12px">${ico("camera")}${esc(t("addPhotosThis"))}</button>`:""}
  ${b.title?`<div class="card"><h4>${esc(t("footnote"))}</h4><div class="cite">${esc(cite(b))}</div><div class="actions"><button class="btn ghost sm" id="bCite">${ico("copy")}${esc(t("copyCite"))}</button></div></div>`:""}
  <div class="card"><h4>${esc(t("facts"))}</h4><dl class="facts">${[["f_publisher",b.publisher&&fbtn("publisher",b.publisher,null,"flink")],["f_place",b.place&&esc(b.place)],["f_year",b.year&&esc(b.year)],["f_edition",b.edition&&esc(b.edition)],["f_volume",b.volume&&esc(b.volume)],["f_series",b.series&&fbtn("series",b.series,null,"flink")],["f_translators",list(b.translators).map(x=>fbtn("person",x,null,"flink")).join(", ")],["f_editors",list(b.editors).map(x=>fbtn("person",x,null,"flink")).join(", ")],["f_pages",b.pages_total&&esc(b.pages_total)],["f_lang",LANGS[b.language]&&fbtn("lang",b.language,LANGS[b.language],"flink")],["f_isbn",b.isbn&&esc(b.isbn)]].filter(x=>x[1]).map(([k,v])=>`<dt>${esc(t(k).replace(/ \(.*\)/,""))}</dt><dd>${v}</dd>`).join("")||`<dd style="grid-column:1/3;color:var(--mut)">—</dd>`}</dl></div>
@@ -424,7 +424,7 @@ function askText(title,lead,val="",short=false,title2="",val2=""){return new Pro
 // menu ⋯
 $("#bMenu").onclick=()=>{const b=books.get(cur);if(!b)return;
  $("#menuIn").innerHTML=`<h3>${esc(bTitle(b))}</h3><p class="lead">${esc(who(b))}</p><div class="menu">
-  ${b.isbn?`<button data-m="fill">${ico("globe")}${esc(t("m_fill"))}</button>`:""}
+  ${(b.isbn||b.title)?`<button data-m="fill">${ico("globe")}${esc(t("m_fill"))}</button>`:""}
   <button data-m="photos">${ico("image")}${esc(t("m_readPage"))}</button>
   <label><button style="pointer-events:none">${ico("camera")}${esc(t("m_cover"))}</button><input id="mCover" type="file" accept="image/*" capture="environment" hidden></label>
   <button data-m="type">${ico("pen")}${esc(t("m_typeQ"))}</button>
@@ -470,7 +470,7 @@ async function coverFrom(urls){for(const u of urls){if(!u)continue;try{const b64
 const busy=new Set();
 async function describe(id,loud=false){
  const b=books.get(id);if(!b||busy.has(id))return;const isbn=to13(b.isbn);
- if(!isbn){setStatus(id,t("notFound"));return}
+ if(!isbn){if(b.title)return describeByTitle(id,loud);setStatus(id,t("notFound"));return}
  if(!navigator.onLine){setStatus(id,t("offlineQ"));return}
  busy.add(id);setStatus(id,t("searching"),true);
  try{
@@ -492,6 +492,45 @@ async function describe(id,loud=false){
   if(addRes===id)drawResult();
  }catch(e){setStatus(id,errMsg(e))}finally{busy.delete(id);if(cur===id)drawBook()}
 }
+/* Książki bez ISBN (stare wydania, druki rosyjskie, zdjęcia bez metryczki): szukanie po tytule, autorze, wydawcy i roku */
+function eqYear(a,b){return !a||!b||String(a).slice(0,4)===String(b).slice(0,4)}
+function sameAuthor(b,arr){const su=list(b.authors).map(n=>fold(n).split(" ").pop()).filter(Boolean);if(!su.length)return true;const h=fold(list(arr).join(" "));return su.some(x=>h.split(" ").some(w=>tokMatch(x,w)))}
+async function fromGBTitle(b){
+ const ti=b.title,au=list(b.authors)[0]||"";const q=`intitle:${ti}${au?` inauthor:${au.split(" ").pop()}`:""}`;
+ const j=await http(`https://www.googleapis.com/books/v1/volumes?q=${encodeURIComponent(q)}&maxResults=10`);
+ for(const it of (j&&j.items)||[]){const v=it.volumeInfo||{};const y=(String(v.publishedDate||"").match(/\d{4}/)||[""])[0];
+  if(matchScore(ti,v.title||"")<.8||!sameAuthor(b,v.authors)||!eqYear(b.year,y))continue;
+  const samePub=!b.publisher||!v.publisher||matchScore(b.publisher,v.publisher)>=.5;if(!samePub)continue;
+  const ids=(v.industryIdentifiers||[]).map(i=>i.identifier);const isbn=(b.year&&y&&b.publisher&&v.publisher)?(ids.find(i=>i.length===13)||ids[0]||""):"";
+  return {subtitle:v.subtitle||"",pages_total:v.pageCount?String(v.pageCount):"",language:v.language||"",isbn,coverUrl:(v.imageLinks?.thumbnail||"").replace("http://","https://").replace("&edge=curl",""),source:v.infoLink||""}}
+ return null}
+async function fromClaudeTitle(b){
+ if(!localStorage.getItem("lib_key"))return null;
+ const known=JSON.stringify({title:b.title,title_tr:b.title_tr||"",volume:b.volume||"",authors:list(b.authors),editors:list(b.editors),translators:list(b.translators),publisher:b.publisher||"",place:b.place||"",year:b.year||"",edition:b.edition||"",series:b.series||"",language:b.language||""});
+ const r=await claude({messages:[{role:"user",content:`Mam w ręku książkę bez numeru ISBN w katalogu. Oto dane odczytane z niej: ${known}. Znajdź w sieci to samo wydanie (ten sam wydawca, miejsce i rok, jeśli są podane): katalogi Biblioteki Narodowej, NUKAT, WorldCat, Rosyjskiej Biblioteki Państwowej, Open Library, Google Books, antykwariaty i księgarnie. Uzupełnij tylko brakujące pola. Nie zmieniaj danych odczytanych z książki. ISBN podaj tylko wtedy, gdy znalazłeś dokładnie to wydanie, inaczej zostaw pusty. Liczbę stron podaj tylko z opisu tego wydania. Nazwiska w kolejności Imię Nazwisko. Tematy po polsku, kraje, których książka dotyczy, jako kody ISO 3166-1 alfa-2. Jeśli tytuł nie jest zapisany alfabetem łacińskim, w title_tr podaj transliterację tytułu, polskie tłumaczenie i łacińską pisownię nazwisk, oddzielone średnikami. W polu match napisz "pewne", jeśli znalazłeś dokładnie to wydanie, "inne wydanie", jeśli tylko inne wydanie tego dzieła, albo "brak". Odpowiedz wyłącznie JSON: {"match":"","isbn":"","title_tr":"","subtitle":"","authors":[],"editors":[],"translators":[],"publisher":"","place":"","year":"","edition":"","series":"","pages_total":"","language":"","tags":[],"countries":[],"source":""}`}],tools:[{type:"web_search_20250305",name:"web_search",max_uses:5}],max_tokens:1800});
+ const txt=r.content.filter(c=>c.type==="text").map(c=>c.text).join("");const m=txt.match(/\{[\s\S]*\}/);return m?JSON.parse(m[0]):null}
+async function describeByTitle(id,loud){
+ const b=books.get(id);if(!b||busy.has(id))return;
+ if(!navigator.onLine){setStatus(id,t("offlineQ"));return}
+ busy.add(id);setStatus(id,t("searching"),true);let newIsbn=false;
+ try{
+  const [g,c]=await Promise.allSettled([fromGBTitle(b),fromClaudeTitle(b)]);const gb=g.status==="fulfilled"?g.value:null,cl=c.status==="fulfilled"?c.value:null;
+  const x=books.get(id);if(!x)return;const got=[];
+  const put=(k,v)=>{const have=x[k];if(have&&(!Array.isArray(have)||have.length))return;if(ARR.includes(k)||Array.isArray(v)){v=list(v);if(k==="countries")v=v.map(s=>s.toUpperCase());if(!v.length)return}else{v=String(v??"").trim();if(!v)return}x[k]=v;got.push(k)};
+  const sure=cl&&/pewne/i.test(cl.match||"");
+  if(cl&&!/brak/i.test(cl.match||"")){
+   const keys=sure?["title_tr","subtitle","authors","editors","translators","publisher","place","year","edition","series","pages_total","tags","countries"]:["title_tr","authors","tags","countries"];
+   for(const k of keys)put(k,cl[k]);
+   if(sure&&cl.isbn&&validIsbn(to13(cl.isbn))&&!x.isbn){const i13=to13(cl.isbn);if(![...books.values()].some(o=>o.id!==id&&o.isbn&&to13(o.isbn)===i13&&!diffVol(o,x))){x.isbn=i13;got.push("isbn");newIsbn=true}}
+   if(!x.source&&cl.source)x.source=cl.source}
+  if(gb){put("subtitle",gb.subtitle);put("pages_total",gb.pages_total);if(!x.isbn&&gb.isbn&&validIsbn(to13(gb.isbn))){x.isbn=to13(gb.isbn);got.push("isbn");newIsbn=true}if(!x.source&&gb.source)x.source=gb.source}
+  if(!x.language){const l=[cl&&cl.language,gb&&gb.language].find(l=>l&&LANGS[l]);if(l){x.language=l;got.push("language")}}
+  if(!x.coverData&&gb&&gb.coverUrl){const cv=await coverFrom([gb.coverUrl]);if(cv){x.coverData=cv;x.coverSrc="sieć";got.push("cover")}}
+  if(got.length){x.autofilled=[...new Set([...list(x.autofilled),...got])];x.status=isDone(x)?"ok":"check";await dbPut(x);setStatus(id,`${t("found")} ${got.length}`)}
+  else setStatus(id,t("notFound"));
+  if(addRes===id)drawResult();
+ }catch(e){setStatus(id,errMsg(e))}finally{busy.delete(id);if(cur===id)drawBook()}
+ if(newIsbn)describe(id,loud)}
 async function runQueue(loud){if(!navigator.onLine)return;const L=[...books.values()].filter(b=>b.isbn&&!b.title);if(loud&&L.length)toast(t("searching"));for(const b of L)await describe(b.id)}
 window.addEventListener("online",()=>{renderStats();runQueue()});window.addEventListener("offline",renderStats);
 
@@ -572,7 +611,7 @@ async function addManual(){const ti=$("#mTitle").value.trim(),is=cleanIsbn($("#m
  const b={id:uid(),title:ti,authors:list($("#mAuth").value),isbn:validIsbn(to13(is))?to13(is):"",status:"check",wish:addMode==="wish",created:new Date().toISOString()};
  if(b.isbn&&await checkDup(b.isbn,volOf(b)))return;if(pendingVol)b.volume=pendingVol;
  if(!await confirmSimilar(b))return;
- await dbPut(b);hap("ok");addRes=b.id;addPanel="result";drawAdd();if(b.isbn)describe(b.id)}
+ await dbPut(b);hap("ok");addRes=b.id;addPanel="result";drawAdd();describe(b.id)}
 const PHOTO_PROMPT=`To zdjęcia jednej książki (okładka, strona tytułowa, metryczka lub tył okładki). Odczytaj opis bibliograficzny tego wydania tak, jak jest wydrukowany. Tytuł i nazwiska w oryginalnym języku i piśmie; jeśli pismo nie jest łacińskie, dodaj title_tr z transliteracją tytułu, polskim tłumaczeniem tytułu i łacińską pisownią nazwisk, oddzielonymi średnikami. Nazwiska w kolejności Imię Nazwisko. ISBN tylko cyfry. Rok wydania z metryczki. Liczba stron tylko jeśli jest podana. Tematy podaj po polsku, kraje, których książka dotyczy, jako kody ISO 3166-1 alfa-2. Pola, których nie widać, zostaw puste. Odpowiedz wyłącznie JSON: {"title":"","title_tr":"","subtitle":"","authors":[],"editors":[],"translators":[],"publisher":"","place":"","year":"","edition":"","series":"","isbn":"","pages_total":"","language":"pl|en|ru|ar|fa|de|fr|uk|ka|hy|tr|inne","tags":[],"countries":[]}`;
 async function readImages(datas){
  const content=datas.map(d=>({type:"image",source:{type:"base64",media_type:"image/jpeg",data:d.split(",")[1]}}));content.push({type:"text",text:PHOTO_PROMPT});
@@ -589,7 +628,7 @@ async function readShots(){
    const hadIsbn=!!x.isbn;const got=mergeInto(x,r,true);if(shots.cover){x.coverData=await shrink(shots.cover,560);x.coverSrc="foto";got.push("cover")}
    x.autofilled=got;x.status=isDone(x)?"ok":"check";await dbPut(x);hap("ok");shots.cover=shots.title=shots.back=null;setStatus(id,`${t("found")} ${got.length}`);photoFor=null;
    if(photoFrom==="book"){closeSheet("addSheet");toast(`${t("found")} ${got.length}`);if(cur===id){bookTab="info";drawBook()}}else{addRes=id;addPanel="result";drawAdd()}
-   if(!hadIsbn&&x.isbn)describe(id)}
+   describe(id)}
   catch(e){toast(errMsg(e));addPanel="photos";drawAdd()}return}
  try{const r=await readImages(["cover","title","back"].map(k=>shots[k]).filter(Boolean));
   if(r.isbn&&validIsbn(to13(r.isbn))&&await checkDup(to13(r.isbn),r.volume)){if(addPanel==="busy"){addPanel="photos";drawAdd()}return}
@@ -598,7 +637,7 @@ async function readShots(){
   if(shots.cover){b.coverData=await shrink(shots.cover,560);b.coverSrc="foto"}
   b.autofilled=got;b.status=isDone(b)?"ok":"check";await dbPut(b);hap("ok");
   shots.cover=shots.title=shots.back=null;addRes=b.id;addPanel="result";setStatus(b.id,`${t("found")} ${got.length}`);drawAdd();
-  if(b.isbn)describe(b.id)}
+  describe(b.id)}
  catch(e){toast(errMsg(e));addPanel="photos";drawAdd()}}
 async function readPage(img,b){
  const prompt=`To zdjęcie strony z książki „${b.title||""}”${list(b.authors).length?" ("+list(b.authors).join(", ")+")":""}. Przepisz dokładnie cały tekst główny strony w oryginalnym języku i piśmie, zachowując akapity. Pomiń żywą paginę i nagłówki. Przypisy dolne przepisz na końcu po linii „Przypisy:”. Osobno wypisz dosłownie fragmenty, które czytelnik zaznaczył na stronie (podkreślenie, zakreślacz, nawias lub kreska na marginesie, palec wskazujący fragment); jeśli niczego nie zaznaczono, zostaw quotes puste. Podaj numer strony, jeśli jest widoczny. Odpowiedz wyłącznie JSON: {"page":"","quotes":[""],"text":""}`;
