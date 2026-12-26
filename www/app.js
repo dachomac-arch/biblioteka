@@ -77,7 +77,8 @@ const TX={
  addNext:["Dodaj następną:","Add the next one:","Добавить следующую:"],nx_scan:["Skan kodu","Scan code","Штрихкод"],nx_photo:["Zdjęcia","Photos","Фото"],nx_manual:["Ręcznie","Type in","Вручную"],done:["Gotowe","Done","Готово"],
  addPhotosThis:["Uzupełnij ze zdjęć strony tytułowej i metryczki","Complete from title and imprint page photos","Дополнить по фото титула"],photosFor:["Dopiszę dane wydrukowane w książce:","I'll add the printed details to:","Добавлю данные в книгу:"],readFill:["Odczytaj i uzupełnij","Read and complete","Прочитать и дополнить"],
  otherVol:["To inny tom tej książki","It's another volume","Это другой том"],otherVolAdd:["To inny tom, dodaj","Another volume, add it","Другой том, добавить"],whichVol:["Który to tom?","Which volume is it?","Какой это том?"],whichVolP:["Wpisz numer tomu książki, którą dodajesz.","Enter the volume number of the book you're adding.","Номер тома добавляемой книги."],whichVolOld:["Tom, który już stoi na półce","Volume already on the shelf","Том, который уже на полке"],
- fk_tag:["Temat","Subject","Тема"],fk_country:["Kraj","Country","Страна"],fk_person:["Osoba","Person","Автор"],fk_publisher:["Wydawca","Publisher","Издательство"],fk_series:["Seria","Series","Серия"],fk_lang:["Język","Language","Язык"],
+ fk_tag:["Temat","Subject","Тема"],fk_phd_rel:["Doktorat, przydatność"],fk_phd_ch:["Doktorat, rozdział"],fk_phd_h:["Doktorat, hipoteza"],fk_phd_reg:["Doktorat, ustrój"],fk_phd_case:["Doktorat, przypadek"],
+ phdH:["Doktorat","Dissertation","Диссертация"],phdEmpty:["Ta książka nie ma jeszcze oceny przydatności dla doktoratu."],phdRate:["Oceń dla doktoratu"],phdAgain:["Oceń ponownie"],phdEdit:["Popraw"],phdByC:["Ocena Claude’a"],phdGuess:["Ocena Claude’a, przypuszczenie na podstawie opisu. Sfotografuj spis treści i oceń ponownie, żeby była pewniejsza."],phdByYou:["Ocena poprawiona przez ciebie"],phdDone:["Ocena dla doktoratu zapisana"],phdRun:["Oceniam książki bez oceny"],phdNone:["Wszystkie książki mają już ocenę"],phdRel:["Przydatność"],phdCh:["Rozdziały"],phdHyp:["Hipotezy"],phdReg:["Ustroje"],phdCases:["Przypadki"],phdAll:["Oceń książki bez oceny"],phdText:["Teza, hipotezy i plan"],phdTextInfo:["Na tej podstawie Claude ocenia każdą książkę. Po zmianie w doktoracie wklej nową wersję i użyj „Oceń ponownie” albo oceń wszystkie od nowa."],phdReset:["Przywróć wersję domyślną"],phdAllRe:["Oceń wszystkie od nowa"],phdNote:["Co z niej wziąć"],fk_country:["Kraj","Country","Страна"],fk_person:["Osoba","Person","Автор"],fk_publisher:["Wydawca","Publisher","Издательство"],fk_series:["Seria","Series","Серия"],fk_lang:["Język","Language","Язык"],
  twinH:["Ta sama książka stoi na półce drugi raz:","The same book is on the shelf twice:","Та же книга есть ещё раз:"],twinP:["Jeśli to różne tomy, wpisz ich numery.","If they're different volumes, enter their numbers.","Если это разные тома, укажите номера."],twinB:["Tomy","Volumes","Тома"],
  whichVolThis:["Tom tej książki","Volume of this book","Том этой книги"],whichVolOther:["Tom drugiej","Volume of the other","Том второй"],
  g_sync:["Synchronizacja","Sync","Синхронизация"],syncH:["Automatyczna kopia na GitHub","Automatic copy to GitHub","Автокопия на GitHub"],syncInfo:["Po każdej zmianie i przy zamknięciu aplikacja sama zapisuje katalog z cytatami w twoim prywatnym repozytorium. Stamtąd korzysta z niego Claude. Okładki i zdjęcia stron zostają w telefonie.","After every change the catalogue is saved to your private repository, where Claude reads it.","После каждого изменения каталог сохраняется в вашем приватном репозитории."],
@@ -169,19 +170,21 @@ function fold(str){return String(str||"").toLowerCase().replace(/[а-яёєії�
 function lev1(a,b){if(Math.abs(a.length-b.length)>1)return false;let i=0,j=0,d=0;while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++;continue}if(++d>1)return false;if(a.length>b.length)i++;else if(b.length>a.length)j++;else{i++;j++}}return d+(a.length-i)+(b.length-j)<=1}
 function tokMatch(q,w){if(w.startsWith(q))return true;if(q.length>=4&&lev1(q,w.slice(0,q.length)))return true;if(q.length>=5&&w.startsWith(q.slice(0,q.length-2)))return true;return false}
 function matchScore(query,hay){const qs=fold(query).split(" ").filter(Boolean);if(!qs.length)return 1;const ws=fold(hay).split(" ");let n=0;for(const q of qs){if(ws.some(w=>tokMatch(q,w)))n++}return n/qs.length}
-const bookHay=b=>[b.title,b.title_tr,b.subtitle,who(b),list(b.translators).join(" "),b.publisher,list(b.tags).join(" "),b.isbn,b.notes,b.year,b.series].join(" ");
+const bookHay=b=>[b.title,b.title_tr,b.subtitle,who(b),list(b.translators).join(" "),b.publisher,list(b.tags).join(" "),b.isbn,b.notes,b.year,b.series,b.phd&&b.phd.note].join(" ");
 
 /* ---------- Filtry: temat, kraj, autor, wydawca, seria ---------- */
 let fil=null;
-const FK={tag:"fk_tag",country:"fk_country",person:"fk_person",publisher:"fk_publisher",series:"fk_series",lang:"fk_lang"};
+const FK={phd_rel:"fk_phd_rel",phd_ch:"fk_phd_ch",phd_h:"fk_phd_h",phd_reg:"fk_phd_reg",phd_case:"fk_phd_case",tag:"fk_tag",country:"fk_country",person:"fk_person",publisher:"fk_publisher",series:"fk_series",lang:"fk_lang"};
 function filMatch(f,b){const eq=(a,c)=>fold(a)===fold(c);
  if(f.type==="tag")return list(b.tags).some(x=>eq(x,f.value));
  if(f.type==="country")return list(b.countries).map(x=>x.toUpperCase()).includes(f.value);
  if(f.type==="person")return list(b.authors).concat(list(b.editors),list(b.translators)).some(x=>eq(x,f.value));
  if(f.type==="publisher")return eq(b.publisher,f.value);
  if(f.type==="series")return eq(b.series,f.value);
- if(f.type==="lang")return b.language===f.value;return true}
-function filLabel(f){if(f.type==="country")return flag(f.value)+" "+cName(f.value);if(f.type==="lang")return LANGS[f.value]||f.value;return f.value}
+ if(f.type==="lang")return b.language===f.value;
+ if(f.type.startsWith("phd_")){const p=b.phd;if(!p)return false;if(f.type==="phd_rel")return p.rel===f.value;const k={phd_ch:"ch",phd_h:"h",phd_reg:"reg",phd_case:"cases"}[f.type];return list(p[k]).some(x=>k==="ch"||k==="h"?x===f.value:eq(x,f.value))}
+ return true}
+function filLabel(f){if(f.type==="phd_rel")return PHD_REL[f.value]||f.value;if(f.type==="phd_ch")return f.value+" "+(PHD_CH[f.value]||"").split(".")[0];if(f.type==="phd_h")return f.value+" "+(PHD_H[f.value]||"");if(f.type==="country")return flag(f.value)+" "+cName(f.value);if(f.type==="lang")return LANGS[f.value]||f.value;return f.value}
 function drawFilBar(){let bar=$("#filBar");if(!bar){bar=document.createElement("div");bar.id="filBar";$("#shelf").before(bar)}
  if(!fil){bar.innerHTML="";bar.hidden=true;return}bar.hidden=false;
  const n=[...books.values()].filter(b=>(shelfMode==="wish"?b.wish:!b.wish)&&filMatch(fil,b)).length;
@@ -193,7 +196,7 @@ function applyFilter(f){const from=cur;if(layers.some(l=>l.id==="fil"))popLayer(
  fil=Object.assign({from},f);$("#q").value="";if(curView!=="v-shelf")showView("v-shelf");window.scrollTo({top:0,behavior:"smooth"});hap();
  pushLayer("fil",()=>{const id=fil&&fil.from;fil=null;renderShelf();if(id&&books.has(id))openBook(id)});
  $("#shelf").classList.remove("stagger");void $("#shelf").offsetWidth;$("#shelf").classList.add("stagger");renderShelf()}
-document.addEventListener("click",e=>{const x=e.target.closest("[data-fil]");if(!x)return;e.preventDefault();const [type,...v]=x.dataset.fil.split(":");applyFilter({type,value:v.join(":")})});
+document.addEventListener("click",e=>{const x=e.target.closest("[data-fil]");if(!x)return;e.preventDefault();if(x.closest("#dlg")){$("#dlg").classList.remove("on");popLayer("dlg")}const [type,...v]=x.dataset.fil.split(":");applyFilter({type,value:v.join(":")})});
 const fbtn=(type,value,label,cls="tag link")=>`<button class="${cls}" data-fil="${esc(type+":"+value)}">${esc(label??value)}</button>`;
 
 /* ---------- Okładki ---------- */
@@ -254,6 +257,7 @@ function renderShelf(){
  if(sortBy==="added")arr.sort((a,b)=>(b.created||"").localeCompare(a.created||""));
  else if(sortBy==="year")arr.sort((a,b)=>(parseInt(b.year)||0)-(parseInt(a.year)||0)||C.compare(a.title||"",b.title||""));
  else arr.sort((a,b)=>C.compare(key(a),key(b))||C.compare(a.title||"",b.title||""));
+ if(fil&&fil.type.startsWith("phd_")&&fil.type!=="phd_rel"){const R={p:0,w:1,t:2,n:3};arr.sort((a,b)=>(R[a.phd?.rel]??4)-(R[b.phd?.rel]??4))}
  $$("#sortChips [data-s]").forEach(b=>b.classList.toggle("on",b.dataset.s===sortBy));
  $$("#vSeg [data-vm]").forEach(b=>b.classList.toggle("on",b.dataset.vm===viewMode));$("#sortChips").classList.toggle("mapmode",viewMode==="map");
  const el=$("#shelf");
@@ -370,6 +374,7 @@ function infoTab(b){
  ${!isDone(b)&&(b.isbn||b.title)?`<div class="nudge">${ico("sparkle")}<div><b>${esc(t("nudgeFillH"))}</b>${esc(t("nudgeFillP"))}</div><button class="btn sm" id="bFill">${esc(t("nudgeFillB"))}</button></div>`:""}
  ${(b.status||"todo")!=="ok"||!b.publisher||!b.place?`<button class="btn ghost big" id="bPhotos" style="margin-bottom:12px">${ico("camera")}${esc(t("addPhotosThis"))}</button>`:""}
  ${b.title?`<div class="card"><h4>${esc(t("footnote"))}</h4><div class="cite">${esc(cite(b))}</div><div class="actions"><button class="btn ghost sm" id="bCite">${ico("copy")}${esc(t("copyCite"))}</button></div></div>`:""}
+${b.title?phdCard(b):""}
  <div class="card"><h4>${esc(t("facts"))}</h4><dl class="facts">${[["f_publisher",b.publisher&&fbtn("publisher",b.publisher,null,"flink")],["f_place",b.place&&esc(b.place)],["f_year",b.year&&esc(b.year)],["f_edition",b.edition&&esc(b.edition)],["f_volume",b.volume&&esc(b.volume)],["f_series",b.series&&fbtn("series",b.series,null,"flink")],["f_translators",list(b.translators).map(x=>fbtn("person",x,null,"flink")).join(", ")],["f_editors",list(b.editors).map(x=>fbtn("person",x,null,"flink")).join(", ")],["f_pages",b.pages_total&&esc(b.pages_total)],["f_lang",LANGS[b.language]&&fbtn("lang",b.language,LANGS[b.language],"flink")],["f_isbn",b.isbn&&esc(b.isbn)]].filter(x=>x[1]).map(([k,v])=>`<dt>${esc(t(k).replace(/ \(.*\)/,""))}</dt><dd>${v}</dd>`).join("")||`<dd style="grid-column:1/3;color:var(--mut)">—</dd>`}</dl></div>
  ${tags.length||cs.length?`<div class="card"><h4>${esc(t("subjects"))}</h4><div class="tags">${tags.map(x=>fbtn("tag",x)).join("")}${cs.map(c=>fbtn("country",c,flag(c)+" "+(dn?dn.of(c):c))).join("")}</div></div>`:""}
  ${loc?`<div class="card"><h4>${esc(t("where"))}</h4>${esc(loc)}</div>`:""}
@@ -387,6 +392,7 @@ function editTab(b){const af=list(b.autofilled);
  <div class="card"><div class="two"><div>${fld("publisher")}</div><div>${fld("place")}</div><div>${fld("year")}</div><div>${fld("edition")}</div><div>${fld("volume")}</div><div></div><div>${fld("pages_total")}</div><div>${fld("isbn")}</div></div>${fld("series")}
   <label class="f">${esc(t("f_lang"))}</label><select class="inp" id="e_language"><option value=""></option>${Object.entries(LANGS).map(([k,v])=>`<option value="${k}" ${b.language===k?"selected":""}>${esc(v)}</option>`).join("")}</select></div>
  <div class="card">${fld("tags")}${fld("countries")}</div>
+ ${(()=>{const p=b.phd||{};const inp=(id,lab,v)=>`<label class="f">${esc(lab)}</label><input class="inp" id="${id}" value="${esc(list(v).join("; "))}">`;return `<div class="card" id="phdEdit"><h4>${esc(t("phdH"))}</h4><label class="f">${esc(t("phdRel"))}</label><select class="inp" id="e_phd_rel"><option value=""></option>${Object.entries(PHD_REL).map(([k,v])=>`<option value="${k}" ${p.rel===k?"selected":""}>${esc(v)}</option>`).join("")}</select>${inp("e_phd_ch",t("phdCh")+" (I; IV; VII)",p.ch)}${inp("e_phd_h",t("phdHyp")+" (H1; H4)",p.h)}${inp("e_phd_reg",t("phdReg")+" (carski; radziecki; putinowski; 1991-1993)",p.reg)}${inp("e_phd_cases",t("phdCases"),p.cases)}<label class="f">${esc(t("phdNote"))}</label><textarea class="inp" id="e_phd_note">${esc(p.note||"")}</textarea></div>`})()}
  <div class="card"><div class="two"><div>${fld("room")}</div><div>${fld("rack")}</div></div>${fld("shelf")}${fld("notes")}
   <label class="f">${esc(t("f_status"))}</label><select class="inp" id="e_status">${["todo","check","ok"].map(s=>`<option value="${s}" ${(b.status||"todo")===s?"selected":""}>${esc(t("st_"+s))}</option>`).join("")}</select></div>
  <button class="btn big" id="bSave">${ico("check")}${esc(t("save"))}</button>`}
@@ -395,11 +401,16 @@ function wireBook(b){
  const on=(s,f)=>{const el=$(s);if(el)el.onclick=f};
  on("#bCite",()=>copyTxt(cite(b)));
  on("#bFill",()=>describe(b.id,true));
+ on("#bPhd",()=>assessPhd(b.id,true));
+ on("#bPhdEd",()=>{bookTab="edit";drawBook();setTimeout(()=>$("#phdEdit")?.scrollIntoView({block:"start",behavior:"smooth"}),80)});
  on("#bTwin",async()=>{const o=twins(b)[0];if(!o)return;const a=await askText(t("whichVolThis"),"",b.volume||"",true,t("whichVolOther")+": "+bTitle(o),o.volume||"");if(!a)return;
   if(a[0]){b.volume=normVol(a[0]);await dbPut(b)}if(a[1]){o.volume=normVol(a[1]);await dbPut(o)}hap("ok");drawBook()});
  on("#bPhotos",()=>openPhotos(b.id,"book"));
  on("#bBought",async()=>{b.wish=false;b.created=new Date().toISOString();await dbPut(b);hap("ok");toast(t("movedLib"))});
  on("#bSave",async()=>{FIELDS.forEach(k=>{const el=$("#e_"+k);if(!el)return;const v=el.value.trim();b[k]=ARR.includes(k)?list(v).map(s=>k==="countries"?s.toUpperCase():s):k==="isbn"?cleanIsbn(v):v});
+  {const rel=$("#e_phd_rel").value;const np={rel,ch:list($("#e_phd_ch").value).map(x=>x.toUpperCase()),h:list($("#e_phd_h").value).map(x=>x.toUpperCase()),reg:list($("#e_phd_reg").value),cases:list($("#e_phd_cases").value),note:$("#e_phd_note").value.trim()};
+   const op=b.phd||{};const same=["rel","note"].every(k=>(op[k]||"")===np[k])&&["ch","h","reg","cases"].every(k=>list(op[k]).join("|")===np[k].join("|"));
+   if(!same){if(!rel&&!np.note&&!np.ch.length)delete b.phd;else b.phd=Object.assign(np,{sure:true,by:"ty",at:new Date().toISOString()})}}
   b.language=$("#e_language").value;b.status=$("#e_status").value;if(b.status!=="ok"&&isDone(b))b.status="ok";b.autofilled=[];await dbPut(b);hap("ok");toast(t("saved"));bookTab="info";drawBook()});
  $$("#bbody [data-cq]").forEach(x=>x.onclick=()=>{const pg=pages.get(x.dataset.cq);copyTxt(`„${list(pg.quotes)[+x.dataset.i]}”\n${cite(b,pg.page)}`)});
  $$("#bbody [data-cp]").forEach(x=>x.onclick=()=>{const pg=pages.get(x.dataset.cp);copyTxt(cite(b,pg.page))});
@@ -491,7 +502,7 @@ async function describe(id,loud=false){
   else setStatus(id,t("notFound"));
   if(addRes===id)drawResult();
  }catch(e){setStatus(id,errMsg(e))}finally{busy.delete(id);if(cur===id)drawBook()}
-}
+ autoPhd(id)}
 /* Książki bez ISBN (stare wydania, druki rosyjskie, zdjęcia bez metryczki): szukanie po tytule, autorze, wydawcy i roku */
 function eqYear(a,b){return !a||!b||String(a).slice(0,4)===String(b).slice(0,4)}
 function sameAuthor(b,arr){const su=list(b.authors).map(n=>fold(n).split(" ").pop()).filter(Boolean);if(!su.length)return true;const h=fold(list(arr).join(" "));return su.some(x=>h.split(" ").some(w=>tokMatch(x,w)))}
@@ -530,7 +541,7 @@ async function describeByTitle(id,loud){
   else setStatus(id,t("notFound"));
   if(addRes===id)drawResult();
  }catch(e){setStatus(id,errMsg(e))}finally{busy.delete(id);if(cur===id)drawBook()}
- if(newIsbn)describe(id,loud)}
+ if(newIsbn)describe(id,loud);else autoPhd(id)}
 async function runQueue(loud){if(!navigator.onLine)return;const L=[...books.values()].filter(b=>b.isbn&&!b.title);if(loud&&L.length)toast(t("searching"));for(const b of L)await describe(b.id)}
 window.addEventListener("online",()=>{renderStats();runQueue()});window.addEventListener("offline",renderStats);
 
@@ -663,7 +674,7 @@ const MODEL="claude-sonnet-5-5";
 async function claude(body){
  const key=localStorage.getItem("lib_key");if(!key)throw new Error(t("noKey"));
  return await http("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"x-api-key":key,"anthropic-version":"2023-06-01","content-type":"application/json","anthropic-dangerous-direct-browser-access":"true"},data:Object.assign({model:MODEL,max_tokens:2000},body)})}
-const brief=b=>({do_kupienia:!!b.wish,przepisane_strony:pagesOf(b.id).length,id:b.id,isbn:b.isbn||"",tytul:b.title||"",podtytul:b.subtitle||"",autorzy:list(b.authors).join(", "),redaktorzy:list(b.editors).join(", "),wydawca:b.publisher||"",miejsce:b.place||"",rok:b.year||"",strony:b.pages_total||"",jezyk:LANGS[b.language]||"",tematy:list(b.tags).join(", "),kraje:list(b.countries).join(", "),polka:[b.room,b.rack&&"regał "+b.rack,b.shelf&&"półka "+b.shelf].filter(Boolean).join(", "),status:b.status||"todo",notatki:b.notes||"",przypis:cite(b)});
+const brief=b=>({do_kupienia:!!b.wish,przepisane_strony:pagesOf(b.id).length,id:b.id,isbn:b.isbn||"",tytul:b.title||"",podtytul:b.subtitle||"",autorzy:list(b.authors).join(", "),redaktorzy:list(b.editors).join(", "),wydawca:b.publisher||"",miejsce:b.place||"",rok:b.year||"",strony:b.pages_total||"",jezyk:LANGS[b.language]||"",tematy:list(b.tags).join(", "),kraje:list(b.countries).join(", "),polka:[b.room,b.rack&&"regał "+b.rack,b.shelf&&"półka "+b.shelf].filter(Boolean).join(", "),status:b.status||"todo",notatki:b.notes||"",doktorat:b.phd?{przydatnosc:PHD_REL[b.phd.rel]||"",rozdzialy:list(b.phd.ch).join(", "),hipotezy:list(b.phd.h).join(", "),ustroje:list(b.phd.reg).join(", "),przypadki:list(b.phd.cases).join(", "),co_wziac:b.phd.note||""}:"",przypis:cite(b)});
 function findBooks(q){const all=[...books.values()];if(!String(q).trim())return all.slice(0,40).map(brief);
  return all.map(b=>[matchScore(q,bookHay(b)+" "+JSON.stringify(brief(b))),b]).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]).slice(0,20).map(x=>brief(x[1]))}
 function findPages(q,bid){const w=String(q).toLowerCase().split(/\s+/).filter(x=>x.length>2);const arr=[...pages.values()].filter(x=>books.has(x.bookId)&&(!bid||x.bookId===bid));
@@ -743,12 +754,13 @@ let syncT=null,syncing=false,syncAgain=false;
 function syncSoon(ms=15000){if(!gh().tok)return;clearTimeout(syncT);syncT=setTimeout(()=>syncNow(),ms)}
 function b64utf8(str){const by=new TextEncoder().encode(str);let s="";for(let i=0;i<by.length;i+=0x8000)s+=String.fromCharCode.apply(null,by.subarray(i,i+0x8000));return btoa(s)}
 function exportData(){return{app:"biblioteka",version:3,exported:new Date().toISOString(),
- opis:"Katalog domowej biblioteki Macieja Dachowskiego: książki (books), przepisane strony z zaznaczonymi cytatami (pages, pole quotes, page = numer strony) i gotowe przypisy (przypis).",
+ opis:"Katalog domowej biblioteki Macieja Dachowskiego: książki (books), przepisane strony z zaznaczonymi cytatami (pages, pole quotes, page = numer strony), gotowe przypisy (przypis) i ocena przydatności dla doktoratu (phd: rel p podstawowa, w pomocnicza, t tło, n nieprzydatna; ch rozdziały; h hipotezy; reg ustroje; cases przypadki; note co wziąć). Teza, hipotezy i plan w polu doktorat.",
+ doktorat:{text:phdText(),updated:localStorage.getItem("lib_phd_upd")||""},
  books:[...books.values()].map(b=>Object.assign({},b,{coverData:undefined,przypis:b.title?cite(b):undefined})),
  pages:[...pages.values()].map(x=>Object.assign({},x,{image:undefined,przypis:books.has(x.bookId)?cite(books.get(x.bookId),x.page):undefined})),deleted:delMap()}}
 async function ghReq(path,opt={}){const {repo,tok}=gh();const headers=Object.assign({"Authorization":"Bearer "+tok,"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"},opt.headers||{});
  return await http(`https://api.github.com/repos/${repo}/contents/${path}`,{method:opt.method||"GET",headers,data:opt.data||null,type:opt.type||"json"})}
-async function mergeRemote(j){let n=0;const dels=j.deleted||{};const local=delMap();
+async function mergeRemote(j){let n=0;if(j.doktorat&&j.doktorat.text&&(j.doktorat.updated||"")>(localStorage.getItem("lib_phd_upd")||"")){if(j.doktorat.text===PHD_DEFAULT)localStorage.removeItem("lib_phd");else localStorage.setItem("lib_phd",j.doktorat.text);localStorage.setItem("lib_phd_upd",j.doktorat.updated);const ta=$("#phdTxt");if(ta)ta.value=phdText()}const dels=j.deleted||{};const local=delMap();
  for(const [id,when] of Object.entries(dels)){if(local[id])continue;const b=books.get(id)||pages.get(id);if(b&&(b.updated||"")<=when){if(books.has(id))await dbDel(id,true);else await pgDel(id,true);local[id]=when;n++}}
  localStorage.setItem("lib_del",JSON.stringify(local));
  for(const raw of (j.books||[])){if(!raw||!raw.id||local[raw.id])continue;const old=books.get(raw.id);if(old&&(old.updated||"")>=(raw.updated||""))continue;const b=Object.assign({},raw);delete b.przypis;if(old&&old.coverData)b.coverData=old.coverData;if(!b.coverData)delete b.coverData;await dbPut(b,true);n++}
@@ -776,6 +788,76 @@ function wireSync(){const {repo}=gh();$("#ghRepo").value=repo||"dachomac-arch/bi
  if(P.App)P.App.addListener("pause",()=>{if(syncT){clearTimeout(syncT);syncNow()}});
  document.addEventListener("visibilitychange",()=>{if(document.hidden&&syncT){clearTimeout(syncT);syncNow()}})}
 
+/* ---------- Doktorat: ocena przydatności książek ---------- */
+const PHD_CH={I:"Przedmiot badań, teza i metoda",II:"Repertuar państwa. Podstawy teoretyczne",III:"Imperium Rosyjskie. Kształtowanie repertuaru",IV:"Rosja Radziecka i ZSRR. Dojrzały repertuar",V:"Federacja Rosyjska. Repertuar po 1991 roku",VI:"Warunki użycia repertuaru",VII:"Trzy ustroje, jeden repertuar"};
+const PHD_REL={p:"Podstawowa",w:"Pomocnicza",t:"Tło",n:"Nieprzydatna"};
+const PHD_H={H1:"geneza repertuaru",H2:"sąsiad bez sojusznika",H3:"granica",H4:"przedmiot anihilacji",H5:"usuwanie elit",H6:"forma pośrednia"};
+const PHD_REG=["carski","radziecki","1991-1993","putinowski"];
+const PHD_DEFAULT=`Rozprawa doktorska o polityce etnicznej i ekspansji Rosji. Analizowana jest wyłącznie Rosja, bez porównań z innymi imperiami.
+
+TEZA
+Państwo rosyjskie w każdym ustroju stosuje ten sam repertuar pięciu faz, ponieważ w każdym ustroju rozwiązuje ten sam problem. Chce przejąć terytorium sąsiada taniej niż przez podbój, więc wzmacnia żyjącą tam grupę. Po przyłączeniu wzmocniona grupa zagraża jedności państwa, więc Rosja niszczy jej odrębność.
+Pięć faz: agitacja, eskalacja, konfrontacja, aneksja (forma pośrednia albo wcielenie), anihilacja. Punkt wyjścia to pojęcie repertuaru Charlesa Tilly’ego. Grupa chroniona zmienia się z ustrojem: wyznaniowa w ustroju carskim, klasa i naród w radzieckim, rodacy w putinowskim. Głównym celem jest terytorium, drugim destabilizacja sąsiada. Finlandia jest najtrudniejszym przypadkiem dla tezy.
+
+HIPOTEZY
+H1 Repertuar powstał w monarchii jako opieka nad prawosławnymi za granicą i dojrzał, gdy opiekę nad wyznaniem zastąpiła opieka nad narodem (szkoła, prasa, pobór umożliwiły masową mobilizację).
+H2 Rosja przeprowadza pełny repertuar wobec sąsiada, którego nie broni sojusznik zobowiązany traktatem. Wobec sąsiada chronionego takim zobowiązaniem zatrzymuje się na agitacji i eskalacji i używa repertuaru do destabilizacji.
+H3 Rosja w tym samym czasie wzmacnia odrębność grupy za granicą i tłumi ją we własnych granicach. Zmiana następuje w chwili przejścia grupy pod władzę Moskwy.
+H4 Anihilacja uderza przede wszystkim w odrębność grupy (instytucje, język, Kościół, tożsamość, także tę zbudowaną przez Rosję). Usunięcie przywódców jest jednym z jej elementów.
+H5 Rosja usuwa elity, które sama wcześniej wzmocniła, gdy przestają być jej potrzebne, po aneksji albo przy zmianie celu wobec sąsiada (np. rozwiązanie KPP).
+H6 Forma pośrednia służy prawomocności przyłączenia wobec odbiorców zewnętrznych. Konflikty zamrożone są jej trwałą postacią.
+
+PLAN
+Wstęp
+I Przedmiot badań, teza i metoda
+II Repertuar państwa. Podstawy teoretyczne
+III Imperium Rosyjskie. Kształtowanie repertuaru
+IV Rosja Radziecka i ZSRR. Dojrzały repertuar
+V Federacja Rosyjska. Repertuar po 1991 roku
+VI Warunki użycia repertuaru
+VII Trzy ustroje, jeden repertuar
+Zakończenie
+
+USTROJE: carski, radziecki, putinowski; lata 1991 do 1993 jako osobny test.
+GŁÓWNE PRZYPADKI: Kaukaz (Gruzja, Abchazja, Osetia, Armenia, Azerbejdżan, górale), Asyryjczycy, Ukraina; także Azja Środkowa i Kazachstan, Finlandia, Iran 1945 i 1946.`;
+const phdText=()=>localStorage.getItem("lib_phd")||PHD_DEFAULT;
+const phdBusy=new Set();
+function phdCard(b){const p=b.phd,busy=phdBusy.has(b.id);const spin=busy?`<i class="spin"></i>`:ico("sparkle");
+ if(!p)return `<div class="card phd"><h4>${esc(t("phdH"))}</h4><p class="hint" style="margin:0 0 10px">${esc(t("phdEmpty"))}</p><div class="actions"><button class="btn ghost sm" id="bPhd" ${busy?"disabled":""}>${spin}${esc(t("phdRate"))}</button></div></div>`;
+ const chips=[fbtn("phd_rel",p.rel,PHD_REL[p.rel]||p.rel,"tag link rel rel-"+p.rel)].concat(list(p.ch).map(c=>fbtn("phd_ch",c,c+" "+(PHD_CH[c]||"").split(".")[0])),list(p.h).map(h=>fbtn("phd_h",h,h+" "+(PHD_H[h]||""))),list(p.reg).map(r=>fbtn("phd_reg",r)),list(p.cases).map(c=>fbtn("phd_case",c)));
+ return `<div class="card phd"><h4>${esc(t("phdH"))}</h4><div class="tags">${chips.join("")}</div>${p.note?`<p class="phd-note">${esc(p.note)}</p>`:""}<p class="hint">${esc(t(p.by==="ty"?"phdByYou":p.sure===false?"phdGuess":"phdByC"))}</p><div class="actions"><button class="btn ghost sm" id="bPhd" ${busy?"disabled":""}>${spin}${esc(t("phdAgain"))}</button><button class="btn ghost sm" id="bPhdEd">${ico("pen")}${esc(t("phdEdit"))}</button></div></div>`}
+async function assessPhd(id,loud){const b=books.get(id);if(!b||!b.title||phdBusy.has(id))return;
+ if(!localStorage.getItem("lib_key")){if(loud)toast(t("noKey"));return}if(!navigator.onLine){if(loud)toast(t("offlineQ"));return}
+ phdBusy.add(id);if(cur===id&&bookTab==="info")drawBook();
+ try{
+  const ps=pagesOf(id).map(x=>(x.page?`s. ${x.page}. `:"")+String(x.text||"").slice(0,3000)).join("\n\n").slice(0,12000);
+  const known=JSON.stringify({tytul:b.title,tytul_tr:b.title_tr||"",podtytul:b.subtitle||"",tom:b.volume||"",autorzy:list(b.authors),redaktorzy:list(b.editors),wydawca:b.publisher||"",miejsce:b.place||"",rok:b.year||"",jezyk:b.language||"",tematy:list(b.tags),kraje:list(b.countries),notatki:b.notes||""});
+  const prev=b.phd&&b.phd.by==="ty"?`\nWłaściciel sam poprawił wcześniejszą ocenę tej książki: ${JSON.stringify(b.phd)}. Uwzględnij jego poprawki.`:"";
+  const r=await claude({messages:[{role:"user",content:`Pomagasz doktorantowi wykorzystać jego domową bibliotekę. Oto jego rozprawa.\n\n${phdText()}\n\nOceń, jak przyda mu się ta książka z jego półki.\nKsiążka: ${known}${ps?`\nPrzepisane strony z tej książki (na przykład spis treści):\n${ps}`:""}${prev}\n\nJeśli nie znasz dobrze treści książki, sprawdź ją w sieci (opis wydawcy, spis treści, recenzje). Oceniaj wyłącznie przydatność dla tej rozprawy o Rosji i nie proponuj porównań z innymi imperiami. Pole rel to p (podstawowa), w (pomocnicza), t (tło) albo n (nieprzydatna). Pole ch to rzymskie numery rozdziałów z planu (I do VII). Pole h to hipotezy H1 do H6, które książka może wesprzeć albo podważyć. Pole reg to ustroje spośród carski, radziecki, 1991-1993, putinowski. Pole cases to przypadki, na przykład Kaukaz, Asyryjczycy, Ukraina, Azja Środkowa, Kazachstan, Finlandia, Iran. Pole note to dwa lub trzy zdania po polsku o tym, co konkretnie z niej wziąć i do którego rozdziału lub hipotezy, a przy nieprzydatnej jedno krótkie zdanie. Pisz bez myślników i dwukropków. Pole sure ma wartość true, jeśli znasz treść książki albo widziałeś jej spis treści, i false, jeśli oceniasz po samym opisie. Odpowiedz wyłącznie JSON: {"rel":"","ch":[],"h":[],"reg":[],"cases":[],"note":"","sure":true}`}],tools:[{type:"web_search_20250305",name:"web_search",max_uses:3}],max_tokens:1500});
+  const txt=r.content.filter(c=>c.type==="text").map(c=>c.text).join("");const m=txt.match(/\{[\s\S]*\}/);if(!m)throw new Error(t("notFound"));const o=JSON.parse(m[0]);
+  const x=books.get(id);if(!x)return;const rw=String(o.rel||"").toLowerCase().trim();const rel=/^pom|^w/.test(rw)?"w":/^pod|^p/.test(rw)?"p":/^t/.test(rw)?"t":/^n/.test(rw)?"n":"";
+  x.phd={rel:PHD_REL[rel]?rel:"t",ch:[...new Set(list(o.ch).map(c=>(String(c).toUpperCase().match(/\b[IVX]+\b/g)||[]).pop()||"").filter(c=>PHD_CH[c]))],h:list(o.h).map(h=>String(h).toUpperCase().replace(/\s/g,"")).filter(h=>PHD_H[h]),reg:list(o.reg).map(s=>s.toLowerCase()).filter(s=>PHD_REG.includes(s)),cases:list(o.cases),note:String(o.note||"").trim(),sure:o.sure!==false,by:"claude",at:new Date().toISOString()};
+  await dbPut(x);if(loud){hap("ok");toast(t("phdDone"))}
+ }catch(e){if(loud)toast(errMsg(e))}finally{phdBusy.delete(id);if(cur===id&&bookTab==="info")drawBook()}}
+function autoPhd(id){const b=books.get(id);if(b&&b.title&&!b.phd&&localStorage.getItem("lib_key"))assessPhd(id)}
+let phdRunning=false;
+async function phdQueue(all){if(phdRunning)return;const L=[...books.values()].filter(b=>b.title&&(all||!b.phd)&&!(all&&b.phd&&b.phd.by==="ty"));if(!L.length){toast(t("phdNone"));return}
+ if(!localStorage.getItem("lib_key")){toast(t("noKey"));return}phdRunning=true;toast(`${t("phdRun")} ${L.length}`);try{for(const b of L)await assessPhd(b.id)}finally{phdRunning=false}toast(t("phdDone"))}
+function openPhdIndex(){const own=[...books.values()].filter(b=>shelfMode==="wish"?b.wish:!b.wish);const cnt=(type,v)=>own.filter(b=>filMatch({type,value:v},b)).length;
+ const row=(type,vals,lab)=>vals.map(v=>[v,cnt(type,v)]).filter(x=>x[1]).map(([v,n])=>`<button class="tag link" data-fil="${esc(type+":"+v)}">${esc(lab?lab(v):v)} <b>${n}</b></button>`).join("");
+ const cases=[...new Set(own.flatMap(b=>b.phd?list(b.phd.cases):[]))].sort((a,b)=>col().compare(a,b));const missing=own.filter(b=>b.title&&!b.phd).length;
+ const sec=(h,html)=>html?`<h4 class="phd-h">${esc(h)}</h4><div class="tags">${html}</div>`:"";
+ $("#dlgIn").innerHTML=`<h3>${esc(t("phdH"))}</h3>${sec(t("phdRel"),row("phd_rel",["p","w","t"],v=>PHD_REL[v]))}${sec(t("phdCh"),row("phd_ch",Object.keys(PHD_CH),v=>v+" "+PHD_CH[v].split(".")[0]))}${sec(t("phdHyp"),row("phd_h",Object.keys(PHD_H),v=>v+" "+PHD_H[v]))}${sec(t("phdReg"),row("phd_reg",PHD_REG))}${sec(t("phdCases"),row("phd_case",cases))}
+ <div class="dlg-btns" style="margin-top:16px">${missing?`<button class="btn" id="phdRunB">${ico("sparkle")}${esc(t("phdAll"))} (${missing})</button>`:""}<button class="btn ghost" id="phdClose">${esc(t("close"))}</button></div>`;
+ const close=()=>{$("#dlg").classList.remove("on");popLayer("dlg")};
+ $("#phdClose").onclick=close;const rb=$("#phdRunB");if(rb)rb.onclick=()=>{close();phdQueue()};
+ $("#dlg").classList.add("on");pushLayer("dlg",close);hap()}
+function wirePhd(){const ta=$("#phdTxt");if(!ta)return;ta.value=phdText();
+ $("#phdSave").onclick=()=>{const v=ta.value.trim();if(!v||v===PHD_DEFAULT)localStorage.removeItem("lib_phd");else localStorage.setItem("lib_phd",v);localStorage.setItem("lib_phd_upd",new Date().toISOString());hap("ok");toast(t("saved"));syncSoon()};
+ $("#phdDef").onclick=()=>{ta.value=PHD_DEFAULT};
+ $("#phdAllB").onclick=()=>phdQueue(false);$("#phdReB").onclick=()=>phdQueue(true);
+ const pb=$("#phdBtn");if(pb)pb.onclick=openPhdIndex}
+
 /* ---------- Powitanie ---------- */
 let onbI=0;
 function drawOnb(){const S=[{ill:true,h:"o1h",p:"o1p"},{ic:"plus",c:"var(--accent)",h:"o2h",p:"o2p"},{ic:"quote",c:"var(--ink)",h:"o3h",p:"o3p"}];const s=S[onbI];
@@ -794,5 +876,5 @@ window.addEventListener("resize",()=>{moveInd($("#shelfSeg"));moveInd($("#btabs"
  applyLang();drawSpk();drawSuggest();bub(t("hello"),"ai");$("#shelf").classList.add("stagger");
  $("#aboutTxt").textContent=`Biblioteka · wersja 1.__BUILD__ · ${isNative?"Android":"przeglądarka"}`;
  if(!localStorage.getItem("lib_onb"))startOnb();
- wireSync();runQueue();if(gh().tok)setTimeout(()=>syncNow(),2500);
+ wireSync();wirePhd();runQueue();if(gh().tok)setTimeout(()=>syncNow(),2500);
 })();
