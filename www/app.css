@@ -360,3 +360,8 @@ button.tag.rel{color:#fff}
 button.tag.rel-p{background:#2f6a52}button.tag.rel-w{background:#2a6fb0}button.tag.rel-t{background:#8a6a33}button.tag.rel-n{background:#8b8b8b}
 .phd-h{margin:14px 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
 #dlgIn .tags b{opacity:.6;margin-left:2px}
+/* Sortowanie w osobnym rzędzie: wszystkie cztery przyciski widoczne bez przesuwania */
+.chips{flex-wrap:wrap;justify-content:space-between;row-gap:10px}
+.chips .sorts{order:9;flex:1 0 100%;display:grid;grid-template-columns:repeat(4,auto);gap:6px;overflow:visible;-webkit-mask-image:none;mask-image:none}
+.chips .sorts button{min-width:0;padding:8px 4px;text-align:center;white-space:nowrap}
+.chips.mapmode .sorts{display:none}
