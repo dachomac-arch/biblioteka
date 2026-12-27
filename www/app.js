@@ -76,6 +76,7 @@ const TX={
  mapFilled:["Przypisano kraje książkom:","Countries assigned to books:","Страны назначены книгам:"],mapEmptyH:["Mapa jest jeszcze pusta","The map is still empty","Карта пока пуста"],mapEmptyP:["Kraje pojawią się, gdy książki będą miały je w opisie.","Countries appear once books have them.","Страны появятся из описаний."],
  addNext:["Dodaj następną:","Add the next one:","Добавить следующую:"],nx_scan:["Skan kodu","Scan code","Штрихкод"],nx_photo:["Zdjęcia","Photos","Фото"],nx_manual:["Ręcznie","Type in","Вручную"],done:["Gotowe","Done","Готово"],
  addPhotosThis:["Uzupełnij ze zdjęć strony tytułowej i metryczki","Complete from title and imprint page photos","Дополнить по фото титула"],photosFor:["Dopiszę dane wydrukowane w książce:","I'll add the printed details to:","Добавлю данные в книгу:"],readFill:["Odczytaj i uzupełnij","Read and complete","Прочитать и дополнить"],
+ nfH:["Nie znalazłem tej książki","Book not found","Книга не найдена"],nfP:["Nic nie zapisałem. Co zrobić?","Nothing was saved. What next?","Ничего не сохранено. Что делать?"],nfPhoto:["Zrób zdjęcia","Take photos","Сфотографировать"],nfMan:["Wpisz ręcznie","Type it in","Ввести вручную"],nfNum:["Zapisz sam numer","Save the number only","Сохранить только номер"],nfNo:["Nie zapisuj","Don't save","Не сохранять"],nfSaved:["Zapisano sam numer ISBN","ISBN saved","ISBN сохранён"],rUndo:["To nie ta książka, usuń","Wrong book, remove","Не та книга, удалить"],
  readAs:["Ze zdjęć odczytałem","Read from your photos","С фотографий прочитано"],readCmp:["Niżej książka, która już stoi na półce.","Below is the book already on your shelf.","Ниже книга, которая уже на полке."],otherVol:["To inny tom tej książki","It's another volume","Это другой том"],otherVolAdd:["To inny tom, dodaj","Another volume, add it","Другой том, добавить"],whichVol:["Który to tom?","Which volume is it?","Какой это том?"],whichVolP:["Wpisz numer tomu książki, którą dodajesz.","Enter the volume number of the book you're adding.","Номер тома добавляемой книги."],whichVolOld:["Tom, który już stoi na półce","Volume already on the shelf","Том, который уже на полке"],
  fk_tag:["Temat","Subject","Тема"],fk_phd_rel:["Doktorat, przydatność"],fk_phd_ch:["Doktorat, rozdział"],fk_phd_h:["Doktorat, hipoteza"],fk_phd_reg:["Doktorat, ustrój"],fk_phd_case:["Doktorat, przypadek"],
  phdH:["Doktorat","Dissertation","Диссертация"],phdEmpty:["Ta książka nie ma jeszcze oceny przydatności dla doktoratu."],phdRate:["Oceń dla doktoratu"],phdAgain:["Oceń ponownie"],phdEdit:["Popraw"],phdByC:["Ocena Claude’a"],phdGuess:["Ocena Claude’a, przypuszczenie na podstawie opisu. Sfotografuj spis treści i oceń ponownie, żeby była pewniejsza."],phdByYou:["Ocena poprawiona przez ciebie"],phdDone:["Ocena dla doktoratu zapisana"],phdRun:["Oceniam książki bez oceny"],phdNone:["Wszystkie książki mają już ocenę"],phdRel:["Przydatność"],phdCh:["Rozdziały"],phdHyp:["Hipotezy"],phdReg:["Ustroje"],phdCases:["Przypadki"],phdAll:["Oceń książki bez oceny"],phdText:["Teza, hipotezy i plan"],phdTextInfo:["Na tej podstawie Claude ocenia każdą książkę. Po zmianie w doktoracie wklej nową wersję i użyj „Oceń ponownie” albo oceń wszystkie od nowa."],phdReset:["Przywróć wersję domyślną"],phdAllRe:["Oceń wszystkie od nowa"],phdNote:["Co z niej wziąć"],fk_country:["Kraj","Country","Страна"],fk_person:["Osoba","Person","Автор"],fk_publisher:["Wydawca","Publisher","Издательство"],fk_series:["Seria","Series","Серия"],fk_lang:["Język","Language","Язык"],
@@ -134,7 +135,7 @@ const getAll=st=>new Promise((res,rej)=>{const q=idb.transaction(st).objectStore
 function put(st,x){return new Promise((res,rej)=>{const tx=idb.transaction(st,"readwrite");tx.objectStore(st).put(x);tx.oncomplete=()=>res(x);tx.onerror=()=>rej(tx.error)})}
 function del(st,id){return new Promise(res=>{const tx=idb.transaction(st,"readwrite");tx.objectStore(st).delete(id);tx.oncomplete=()=>res()})}
 let rq=null;function refreshSoon(){if(rq)return;rq=requestAnimationFrame(()=>{rq=null;refreshAll()})}
-async function dbPut(b,keep){if(!keep)b.updated=new Date().toISOString();books.set(b.id,b);unDel(b.id);await put("books",b);refreshSoon();if(!keep)syncSoon();return b}
+async function dbPut(b,keep){delete b.draft;if(!keep)b.updated=new Date().toISOString();books.set(b.id,b);unDel(b.id);await put("books",b);refreshSoon();if(!keep)syncSoon();return b}
 async function dbDel(id,keep){books.delete(id);await del("books",id);if(!keep)markDel(id);refreshSoon();if(!keep)syncSoon()}
 async function pgPut(x,keep){if(!keep)x.updated=new Date().toISOString();pages.set(x.id,x);unDel(x.id);await put("pages",x);refreshSoon();if(!keep)syncSoon();return x}
 async function pgDel(id,keep){pages.delete(id);await del("pages",id);if(!keep)markDel(id);refreshSoon();if(!keep)syncSoon()}
@@ -551,7 +552,7 @@ window.addEventListener("online",()=>{renderStats();runQueue()});window.addEvent
 
 /* ---------- Dodawanie ---------- */
 let addMode="lib",addPanel="home",addRes=null,photoFor=null,photoFrom="";const shots={cover:null,title:null,back:null};
-const clearShots=()=>{shots.cover=shots.title=shots.back=null};
+const clearShots=()=>{draftIsbn="";shots.cover=shots.title=shots.back=null};
 function openAdd(mode){clearShots();photoFor=null;addMode=mode||(shelfMode==="wish"?"wish":"lib");addPanel="home";addRes=null;drawAdd();openSheet("addSheet");$("#fab").classList.add("open");hap()}
 $("#fab").onclick=()=>{if($("#addSheet").classList.contains("on"))closeSheet("addSheet");else openAdd()};
 function openPhotos(id,from){photoFor=id;photoFrom=from;addPanel="photos";clearShots();drawAdd();if(!$("#addSheet").classList.contains("on"))openSheet("addSheet");hap()}
@@ -581,8 +582,9 @@ function drawResult(){if(addPanel!=="result")return;const b=books.get(addRes);if
   <button class="btn ghost big" id="rPhotos" style="margin-top:-2px">${ico("camera")}${esc(t("addPhotosThis"))}</button>
   <p class="lead small">${esc(t("addNext"))}</p>
   <div class="next3"><button data-nx="scan"><span class="ti c1">${ico("scan")}</span>${esc(t("nx_scan"))}</button><button data-nx="photos"><span class="ti c2">${ico("camera")}</span>${esc(t("nx_photo"))}</button><button data-nx="manual"><span class="ti c3">${ico("pen")}</span>${esc(t("nx_manual"))}</button></div>
+  <button class="btn ghost big" id="rUndo" style="margin-top:12px">${esc(t("rUndo"))}</button>
   <div class="btnrow2" style="margin-top:12px"><button class="btn ghost" id="rOpen">${esc(t("open"))}</button><button class="btn" id="rDone">${ico("check")}${esc(t("done"))}</button></div></div>`;
- $("#rOpen").onclick=()=>{closeSheet("addSheet");openBook(b.id)};$("#rDone").onclick=()=>closeSheet("addSheet");$("#rPhotos").onclick=()=>openPhotos(b.id,"result");
+ $("#rOpen").onclick=()=>{closeSheet("addSheet");openBook(b.id)};$("#rDone").onclick=()=>closeSheet("addSheet");$("#rUndo").onclick=async()=>{const x=books.get(b.id);if(x)await dbDel(b.id);addRes=null;addPanel="home";drawAdd();if(x)toast(t("deleted"),t("undo"),()=>dbPut(x))};$("#rPhotos").onclick=()=>openPhotos(b.id,"result");
  $$("#addIn [data-nx]").forEach(x=>x.onclick=()=>{hap();const g=x.dataset.nx;if(g==="scan"){scan();return}clearShots();addRes=null;addPanel=g;drawAdd();if(g==="manual")setTimeout(()=>$("#mTitle")?.focus(),250)})}
 function wireAdd(){
  $$("#addIn [data-am]").forEach(b=>b.onclick=()=>{addMode=b.dataset.am;$$("#addIn [data-am]").forEach(x=>x.classList.toggle("on",x===b));moveInd($("#addSeg"));hap()});
@@ -611,8 +613,20 @@ async function addIsbn(raw){
  const s=to13(raw);if(!validIsbn(s)){toast(t("badIsbn"));hap("warn");return}
  if(await checkDup(s))return;
  const b={id:uid(),isbn:s,volume:pendingVol,title:"",status:"todo",wish:addMode==="wish",language:/^97[89]83/.test(s)?"pl":"",created:new Date().toISOString()};
- await dbPut(b);hap("ok");addRes=b.id;addPanel="result";drawAdd();
- if(navigator.onLine)describe(b.id);else setStatus(b.id,t("offlineQ"))}
+ // z siecią: najpierw szukanie, zapis dopiero po znalezieniu tytułu; bez sieci numer czeka w kolejce
+ if(!navigator.onLine){await dbPut(b);hap("ok");addRes=b.id;addPanel="result";drawAdd();setStatus(b.id,t("offlineQ"));return}
+ b.draft=true;books.set(b.id,b);hap("ok");addRes=b.id;addPanel="result";drawAdd();
+ await describe(b.id);const x=books.get(b.id);if(x&&!x.title)await notFoundAsk(x)}
+let draftIsbn="";
+async function notFoundAsk(b){const mode=b.wish?"wish":"lib",mine=addRes===b.id;
+ if(b.draft){books.delete(b.id);refreshSoon()}else await dbDel(b.id);
+ if(mine){addRes=null;addPanel="home";drawAdd()}
+ while(addPanel==="busy"||$("#dlg").classList.contains("on"))await new Promise(r=>setTimeout(r,400));
+ hap("warn");const v=await dialog({icon:"alert",title:t("nfH"),text:`ISBN ${b.isbn}. ${t("nfP")}`,buttons:[{label:t("nfPhoto"),value:"photos"},{label:t("nfMan"),value:"manual"},{label:t("nfNum"),value:"num",cls:"ghost"},{label:t("nfNo"),value:null,cls:"ghost"}]});
+ if(v==="num"){b.status="todo";await dbPut(b);toast(t("nfSaved"));return}
+ if(!v)return;
+ if(!$("#addSheet").classList.contains("on"))openAdd(mode);
+ addMode=mode;clearShots();photoFor=null;addRes=null;draftIsbn=b.isbn;addPanel=v;drawAdd();if(v==="manual"){$("#mIsbn").value=b.isbn;setTimeout(()=>$("#mTitle")?.focus(),250)}}
 let scanning=false;
 async function scan(){if(scanning)return;scanning=true;try{await scanOnce()}finally{scanning=false}}
 async function scanOnce(){
@@ -639,7 +653,7 @@ function mergeInto(x,r,over){const auto=over?list(x.autofilled):[];const got=[];
  if(!x.language&&LANGS[r.language]){x.language=r.language;got.push("language")}return got}
 async function readShots(){
  if(!localStorage.getItem("lib_key")){toast(t("noKey"));return}if(!navigator.onLine){toast(t("offlineQ"));return}
- const sh={...shots};addPanel="busy";drawAdd();
+ const sh={...shots},di=draftIsbn;addPanel="busy";drawAdd();
  if(photoFor&&books.get(photoFor)){const id=photoFor;try{const r=await readImages(["cover","title","back"].map(k=>sh[k]).filter(Boolean));const x=books.get(id);
    const hadIsbn=!!x.isbn;const got=mergeInto(x,r,true);if(sh.cover){x.coverData=await shrink(sh.cover,560);x.coverSrc="foto";got.push("cover")}
    x.autofilled=got;x.status=isDone(x)?"ok":"check";await dbPut(x);hap("ok");shots.cover=shots.title=shots.back=null;setStatus(id,`${t("found")} ${got.length}`);photoFor=null;
@@ -648,7 +662,7 @@ async function readShots(){
   catch(e){toast(errMsg(e));addPanel="photos";drawAdd()}return}
  try{const r=await readImages(["cover","title","back"].map(k=>sh[k]).filter(Boolean));
   if(r.isbn&&validIsbn(to13(r.isbn))&&await checkDup(to13(r.isbn),r.volume,r)){clearShots();if(addPanel==="busy"){addPanel="photos";drawAdd()}return}
-  const b={id:uid(),title:"",status:"todo",wish:addMode==="wish",created:new Date().toISOString()};const got=mergeInto(b,r);if(pendingVol&&!b.volume)b.volume=pendingVol;
+  const b={id:uid(),title:"",status:"todo",wish:addMode==="wish",created:new Date().toISOString()};const got=mergeInto(b,r);if(!b.isbn&&di)b.isbn=di;if(pendingVol&&!b.volume)b.volume=pendingVol;
   if(!await confirmSimilar(b,true)){clearShots();addPanel="photos";drawAdd();return}
   if(sh.cover){b.coverData=await shrink(sh.cover,560);b.coverSrc="foto"}
   b.autofilled=got;b.status=isDone(b)?"ok":"check";await dbPut(b);hap("ok");
@@ -761,7 +775,7 @@ function b64utf8(str){const by=new TextEncoder().encode(str);let s="";for(let i=
 function exportData(){return{app:"biblioteka",version:3,exported:new Date().toISOString(),
  opis:"Katalog domowej biblioteki Macieja Dachowskiego: książki (books), przepisane strony z zaznaczonymi cytatami (pages, pole quotes, page = numer strony), gotowe przypisy (przypis) i ocena przydatności dla doktoratu (phd: rel p podstawowa, w pomocnicza, t tło, n nieprzydatna; ch rozdziały; h hipotezy; reg ustroje; cases przypadki; note co wziąć). Teza, hipotezy i plan w polu doktorat.",
  doktorat:{text:phdText(),updated:localStorage.getItem("lib_phd_upd")||""},
- books:[...books.values()].map(b=>Object.assign({},b,{coverData:undefined,przypis:b.title?cite(b):undefined})),
+ books:[...books.values()].filter(b=>!b.draft).map(b=>Object.assign({},b,{coverData:undefined,przypis:b.title?cite(b):undefined})),
  pages:[...pages.values()].map(x=>Object.assign({},x,{image:undefined,przypis:books.has(x.bookId)?cite(books.get(x.bookId),x.page):undefined})),deleted:delMap()}}
 async function ghReq(path,opt={}){const {repo,tok}=gh();const headers=Object.assign({"Authorization":"Bearer "+tok,"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"},opt.headers||{});
  return await http(`https://api.github.com/repos/${repo}/contents/${path}`,{method:opt.method||"GET",headers,data:opt.data||null,type:opt.type||"json"})}
