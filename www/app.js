@@ -76,7 +76,7 @@ const TX={
  mapFilled:["Przypisano kraje książkom:","Countries assigned to books:","Страны назначены книгам:"],mapEmptyH:["Mapa jest jeszcze pusta","The map is still empty","Карта пока пуста"],mapEmptyP:["Kraje pojawią się, gdy książki będą miały je w opisie.","Countries appear once books have them.","Страны появятся из описаний."],
  addNext:["Dodaj następną:","Add the next one:","Добавить следующую:"],nx_scan:["Skan kodu","Scan code","Штрихкод"],nx_photo:["Zdjęcia","Photos","Фото"],nx_manual:["Ręcznie","Type in","Вручную"],done:["Gotowe","Done","Готово"],
  addPhotosThis:["Uzupełnij ze zdjęć strony tytułowej i metryczki","Complete from title and imprint page photos","Дополнить по фото титула"],photosFor:["Dopiszę dane wydrukowane w książce:","I'll add the printed details to:","Добавлю данные в книгу:"],readFill:["Odczytaj i uzupełnij","Read and complete","Прочитать и дополнить"],
- otherVol:["To inny tom tej książki","It's another volume","Это другой том"],otherVolAdd:["To inny tom, dodaj","Another volume, add it","Другой том, добавить"],whichVol:["Który to tom?","Which volume is it?","Какой это том?"],whichVolP:["Wpisz numer tomu książki, którą dodajesz.","Enter the volume number of the book you're adding.","Номер тома добавляемой книги."],whichVolOld:["Tom, który już stoi na półce","Volume already on the shelf","Том, который уже на полке"],
+ readAs:["Ze zdjęć odczytałem","Read from your photos","С фотографий прочитано"],readCmp:["Niżej książka, która już stoi na półce.","Below is the book already on your shelf.","Ниже книга, которая уже на полке."],otherVol:["To inny tom tej książki","It's another volume","Это другой том"],otherVolAdd:["To inny tom, dodaj","Another volume, add it","Другой том, добавить"],whichVol:["Który to tom?","Which volume is it?","Какой это том?"],whichVolP:["Wpisz numer tomu książki, którą dodajesz.","Enter the volume number of the book you're adding.","Номер тома добавляемой книги."],whichVolOld:["Tom, który już stoi na półce","Volume already on the shelf","Том, который уже на полке"],
  fk_tag:["Temat","Subject","Тема"],fk_phd_rel:["Doktorat, przydatność"],fk_phd_ch:["Doktorat, rozdział"],fk_phd_h:["Doktorat, hipoteza"],fk_phd_reg:["Doktorat, ustrój"],fk_phd_case:["Doktorat, przypadek"],
  phdH:["Doktorat","Dissertation","Диссертация"],phdEmpty:["Ta książka nie ma jeszcze oceny przydatności dla doktoratu."],phdRate:["Oceń dla doktoratu"],phdAgain:["Oceń ponownie"],phdEdit:["Popraw"],phdByC:["Ocena Claude’a"],phdGuess:["Ocena Claude’a, przypuszczenie na podstawie opisu. Sfotografuj spis treści i oceń ponownie, żeby była pewniejsza."],phdByYou:["Ocena poprawiona przez ciebie"],phdDone:["Ocena dla doktoratu zapisana"],phdRun:["Oceniam książki bez oceny"],phdNone:["Wszystkie książki mają już ocenę"],phdRel:["Przydatność"],phdCh:["Rozdziały"],phdHyp:["Hipotezy"],phdReg:["Ustroje"],phdCases:["Przypadki"],phdAll:["Oceń książki bez oceny"],phdText:["Teza, hipotezy i plan"],phdTextInfo:["Na tej podstawie Claude ocenia każdą książkę. Po zmianie w doktoracie wklej nową wersję i użyj „Oceń ponownie” albo oceń wszystkie od nowa."],phdReset:["Przywróć wersję domyślną"],phdAllRe:["Oceń wszystkie od nowa"],phdNote:["Co z niej wziąć"],fk_country:["Kraj","Country","Страна"],fk_person:["Osoba","Person","Автор"],fk_publisher:["Wydawca","Publisher","Издательство"],fk_series:["Seria","Series","Серия"],fk_lang:["Język","Language","Язык"],
  twinH:["Ta sama książka stoi na półce drugi raz:","The same book is on the shelf twice:","Та же книга есть ещё раз:"],twinP:["Jeśli to różne tomy, wpisz ich numery.","If they're different volumes, enter their numbers.","Если это разные тома, укажите номера."],twinB:["Tomy","Volumes","Тома"],
@@ -152,9 +152,13 @@ function normVol(v){v=String(v||"").trim().toLowerCase();if(!v)return"";const m=
 function volOf(b){if(b.volume)return normVol(b.volume);const s=[b.title,b.subtitle].join(" ").toLowerCase();
  const m=s.match(/(?:\bvol(?:ume)?\.?|\btome?\b|\bt\.|\bband\b|\bbd\.|\bpart\b|\bcz(?:ęść|\.)|том|\bт\.|часть|\bч\.|книга)\s*([0-9]+|[ivxl]+\b|[a-ząęóśłżźćńёа-я]+)/i);const r=m?normVol(m[1]):"";return /^\d+$/.test(r)?r:""}
 const diffVol=(a,b)=>{const x=volOf(a),y=volOf(b);return !!(x&&y&&x!==y)};
-function twins(b){if(volOf(b))return[];return [...books.values()].filter(x=>x.id!==b.id&&!x.wish===!b.wish&&!diffVol(x,b)&&((b.isbn&&x.isbn&&to13(b.isbn)===to13(x.isbn))||(b.title&&x.title&&normT(b.title)===normT(x.title))))}
+/* Numer w serii wydawniczej („Biblioteka Podróżnicza 19”) to nie tom dzieła: różne numery w tej samej serii to różne książki */
+function serOf(b){const s=normT(b.series);const m=s.match(/^(.*?)\s+(?:(?:tom|t|nr|no|vol|volume|том|т|вып|cz)\s+)?(\d+|[ivxl]+)$/);return m&&m[1]?{n:m[1].trim(),v:normVol(m[2])}:null}
+const diffSer=(a,b)=>{const x=serOf(a),y=serOf(b);return !!(x&&y&&x.n===y.n&&x.v!==y.v)};
+const otherBook=(a,b)=>{if(!a.title||!b.title)return false;const x=normT(a.title),y=normT(b.title);if(x===y||x.startsWith(y)||y.startsWith(x))return false;const p=surn(a),q=surn(b);return !!(p.length&&q.length&&!p.some(z=>q.includes(z)))};
+function twins(b){if(volOf(b))return[];return [...books.values()].filter(x=>x.id!==b.id&&!x.wish===!b.wish&&!diffVol(x,b)&&!diffSer(x,b)&&((b.isbn&&x.isbn&&to13(b.isbn)===to13(x.isbn))||(b.title&&x.title&&normT(b.title)===normT(x.title))))}
 function similar(b){const tt=normT(b.title);if(tt.length<3)return[];const su=surn(b);
- return [...books.values()].filter(x=>x.id!==b.id&&x.title&&!diffVol(x,b)&&(!b.isbn||!x.isbn||to13(x.isbn)!==to13(b.isbn))&&(()=>{const xt=normT(x.title);const tm=xt===tt||(Math.min(xt.length,tt.length)>=8&&(xt.startsWith(tt)||tt.startsWith(xt)));if(!tm)return false;const xs=surn(x);return !su.length||!xs.length||su.some(z=>xs.includes(z))})())}
+ return [...books.values()].filter(x=>x.id!==b.id&&x.title&&!diffVol(x,b)&&!diffSer(x,b)&&(!b.isbn||!x.isbn||to13(x.isbn)!==to13(b.isbn))&&(()=>{const xt=normT(x.title);const tm=xt===tt||(Math.min(xt.length,tt.length)>=8&&(xt.startsWith(tt)||tt.startsWith(xt)));if(!tm)return false;const xs=surn(x);return !su.length||!xs.length||su.some(z=>xs.includes(z))})())}
 const edTxt=x=>[x.publisher,x.place,x.year,x.edition&&("wyd. "+x.edition)].filter(Boolean).join(", ");
 const bTitle=b=>(b.title||("ISBN "+(b.isbn||"?")))+(b.volume&&!/\b(vol|tom|t\.|том)/i.test(b.title||"")?`, t. ${b.volume}`:"");
 const who=b=>list(b.authors).join(", ")||list(b.editors).join(", ");
@@ -547,9 +551,10 @@ window.addEventListener("online",()=>{renderStats();runQueue()});window.addEvent
 
 /* ---------- Dodawanie ---------- */
 let addMode="lib",addPanel="home",addRes=null,photoFor=null,photoFrom="";const shots={cover:null,title:null,back:null};
-function openAdd(mode){photoFor=null;addMode=mode||(shelfMode==="wish"?"wish":"lib");addPanel="home";addRes=null;drawAdd();openSheet("addSheet");$("#fab").classList.add("open");hap()}
+const clearShots=()=>{shots.cover=shots.title=shots.back=null};
+function openAdd(mode){clearShots();photoFor=null;addMode=mode||(shelfMode==="wish"?"wish":"lib");addPanel="home";addRes=null;drawAdd();openSheet("addSheet");$("#fab").classList.add("open");hap()}
 $("#fab").onclick=()=>{if($("#addSheet").classList.contains("on"))closeSheet("addSheet");else openAdd()};
-function openPhotos(id,from){photoFor=id;photoFrom=from;addPanel="photos";if(from==="book"){shots.cover=shots.title=shots.back=null}drawAdd();if(!$("#addSheet").classList.contains("on"))openSheet("addSheet");hap()}
+function openPhotos(id,from){photoFor=id;photoFrom=from;addPanel="photos";clearShots();drawAdd();if(!$("#addSheet").classList.contains("on"))openSheet("addSheet");hap()}
 function drawAdd(){const el=$("#addIn");
  const modeSeg=`<div class="seg" id="addSeg"><button data-am="lib" class="${addMode==="lib"?"on":""}">${ico("book")}${esc(t("modeLib"))}</button><button data-am="wish" class="${addMode==="wish"?"on":""}">${ico("cart")}${esc(t("modeWish"))}</button><i class="seg-ind"></i></div>`;
  if(addPanel==="home")el.innerHTML=`<div class="panel"><h3>${esc(t("addH"))}</h3><p class="lead">${esc(t("addLead"))}</p>${modeSeg}<div class="tiles stagger">
@@ -578,18 +583,18 @@ function drawResult(){if(addPanel!=="result")return;const b=books.get(addRes);if
   <div class="next3"><button data-nx="scan"><span class="ti c1">${ico("scan")}</span>${esc(t("nx_scan"))}</button><button data-nx="photos"><span class="ti c2">${ico("camera")}</span>${esc(t("nx_photo"))}</button><button data-nx="manual"><span class="ti c3">${ico("pen")}</span>${esc(t("nx_manual"))}</button></div>
   <div class="btnrow2" style="margin-top:12px"><button class="btn ghost" id="rOpen">${esc(t("open"))}</button><button class="btn" id="rDone">${ico("check")}${esc(t("done"))}</button></div></div>`;
  $("#rOpen").onclick=()=>{closeSheet("addSheet");openBook(b.id)};$("#rDone").onclick=()=>closeSheet("addSheet");$("#rPhotos").onclick=()=>openPhotos(b.id,"result");
- $$("#addIn [data-nx]").forEach(x=>x.onclick=()=>{hap();const g=x.dataset.nx;if(g==="scan"){scan();return}addRes=null;addPanel=g;drawAdd();if(g==="manual")setTimeout(()=>$("#mTitle")?.focus(),250)})}
+ $$("#addIn [data-nx]").forEach(x=>x.onclick=()=>{hap();const g=x.dataset.nx;if(g==="scan"){scan();return}clearShots();addRes=null;addPanel=g;drawAdd();if(g==="manual")setTimeout(()=>$("#mTitle")?.focus(),250)})}
 function wireAdd(){
  $$("#addIn [data-am]").forEach(b=>b.onclick=()=>{addMode=b.dataset.am;$$("#addIn [data-am]").forEach(x=>x.classList.toggle("on",x===b));moveInd($("#addSeg"));hap()});
  const seg=$("#addSeg");if(seg)requestAnimationFrame(()=>moveInd(seg));
- $$("#addIn [data-go]").forEach(b=>b.onclick=()=>{const g=b.dataset.go;hap();if(g==="scan"){scan();return}if(g==="pback"){const id=photoFor;photoFor=null;if(photoFrom==="book"){closeSheet("addSheet");return}addRes=id;addPanel="result";drawAdd();return}if(g==="home")photoFor=null;addPanel=g;drawAdd();if(g==="manual")setTimeout(()=>$("#mTitle")?.focus(),250)});
+ $$("#addIn [data-go]").forEach(b=>b.onclick=()=>{const g=b.dataset.go;hap();if(g==="scan"){scan();return}if(g==="pback"){const id=photoFor;photoFor=null;if(photoFrom==="book"){closeSheet("addSheet");return}addRes=id;addPanel="result";drawAdd();return}if(g==="home"){photoFor=null;clearShots()}addPanel=g;drawAdd();if(g==="manual")setTimeout(()=>$("#mTitle")?.focus(),250)});
  $$("#addIn .shot input").forEach(inp=>inp.onchange=async()=>{const f=inp.files[0];inp.value="";if(!f)return;shots[inp.closest(".shot").dataset.k]=await fileToData(f,1600);drawAdd()});
  const gi=$("#galIn");if(gi)gi.onchange=async()=>{const fs=[...gi.files].slice(0,3);gi.value="";const ks=["cover","title","back"].filter(k=>!shots[k]);for(const f of fs){const k=ks.shift();if(!k)break;shots[k]=await fileToData(f,1600)}drawAdd()};
  const rb=$("#readBtn");if(rb)rb.onclick=readShots;
  const mb=$("#mBtn");if(mb)mb.onclick=addManual;
 }
 let pendingVol="";
-async function checkDup(isbn,vol){pendingVol="";const same=[...books.values()].filter(b=>b.isbn&&to13(b.isbn)===isbn);vol=normVol(vol);
+async function checkDup(isbn,vol,r){pendingVol="";const same=[...books.values()].filter(b=>b.isbn&&to13(b.isbn)===isbn&&!(r&&(diffSer(b,r)||otherBook(b,r))));vol=normVol(vol);
  if(vol&&same.length&&same.every(b=>volOf(b)&&volOf(b)!==vol))return false;
  const d=same.find(b=>!vol||!volOf(b)||volOf(b)===vol);if(!d)return false;hap("warn");
  if(d.wish&&addMode==="lib"){d.wish=false;d.created=new Date().toISOString();await dbPut(d);toast(t("movedLib"));addRes=d.id;addPanel="result";drawAdd();return true}
@@ -597,8 +602,8 @@ async function checkDup(isbn,vol){pendingVol="";const same=[...books.values()].f
  if(v==="show"){closeSheet("addSheet");openBook(d.id)}
  if(v==="vol"){const a=await askText(t("whichVol"),t("whichVolP"),"",true,volOf(d)?"":t("whichVolOld"),"");if(a&&a[0]){pendingVol=normVol(a[0]);if(a[1]){d.volume=normVol(a[1]);await dbPut(d)}return false}}
  return true}
-async function confirmSimilar(b){const sm=similar(b);if(!sm.length)return true;hap("warn");
- const v=await dialog({icon:"alert",title:t("otherEdH"),text:t("otherEdP"),book:sm[0],buttons:[{label:t("otherVolAdd"),value:"vol"},{label:t("addAnyway"),value:"add"},{label:t("showIt"),value:"show",cls:"ghost"},{label:t("cancel"),value:null,cls:"ghost"}]});
+async function confirmSimilar(b,read){const sm=similar(b);if(!sm.length)return true;hap("warn");
+ const v=await dialog({icon:"alert",title:t("otherEdH"),text:(read?`${t("readAs")}: ${[bTitle(b),who(b),b.series].filter(Boolean).join(", ")}. ${t("readCmp")} `:"")+t("otherEdP"),book:sm[0],buttons:[{label:t("otherVolAdd"),value:"vol"},{label:t("addAnyway"),value:"add"},{label:t("showIt"),value:"show",cls:"ghost"},{label:t("cancel"),value:null,cls:"ghost"}]});
  if(v==="show"){closeSheet("addSheet");openBook(sm[0].id)}
  if(v==="vol"){const a=await askText(t("whichVol"),t("whichVolP"),b.volume||"",true,volOf(sm[0])?"":t("whichVolOld"),"");if(!a||!a[0])return false;b.volume=normVol(a[0]);if(a[1]){sm[0].volume=normVol(a[1]);await dbPut(sm[0])}return true}
  return v==="add"}
@@ -623,7 +628,7 @@ async function addManual(){const ti=$("#mTitle").value.trim(),is=cleanIsbn($("#m
  if(b.isbn&&await checkDup(b.isbn,volOf(b)))return;if(pendingVol)b.volume=pendingVol;
  if(!await confirmSimilar(b))return;
  await dbPut(b);hap("ok");addRes=b.id;addPanel="result";drawAdd();describe(b.id)}
-const PHOTO_PROMPT=`To zdjęcia jednej książki (okładka, strona tytułowa, metryczka lub tył okładki). Odczytaj opis bibliograficzny tego wydania tak, jak jest wydrukowany. Tytuł i nazwiska w oryginalnym języku i piśmie; jeśli pismo nie jest łacińskie, dodaj title_tr z transliteracją tytułu, polskim tłumaczeniem tytułu i łacińską pisownią nazwisk, oddzielonymi średnikami. Nazwiska w kolejności Imię Nazwisko. ISBN tylko cyfry. Rok wydania z metryczki. Liczba stron tylko jeśli jest podana. Tematy podaj po polsku, kraje, których książka dotyczy, jako kody ISO 3166-1 alfa-2. Pola, których nie widać, zostaw puste. Odpowiedz wyłącznie JSON: {"title":"","title_tr":"","subtitle":"","authors":[],"editors":[],"translators":[],"publisher":"","place":"","year":"","edition":"","series":"","isbn":"","pages_total":"","language":"pl|en|ru|ar|fa|de|fr|uk|ka|hy|tr|inne","tags":[],"countries":[]}`;
+const PHOTO_PROMPT=`To zdjęcia jednej książki (okładka, strona tytułowa, metryczka lub tył okładki). Odczytaj opis bibliograficzny tego wydania tak, jak jest wydrukowany. Tytuł i nazwiska w oryginalnym języku i piśmie; jeśli pismo nie jest łacińskie, dodaj title_tr z transliteracją tytułu, polskim tłumaczeniem tytułu i łacińską pisownią nazwisk, oddzielonymi średnikami. Nazwiska w kolejności Imię Nazwisko. ISBN tylko cyfry. Rok wydania z metryczki. Liczba stron tylko jeśli jest podana. Tematy podaj po polsku, kraje, których książka dotyczy, jako kody ISO 3166-1 alfa-2. Tytuł to tytuł tej konkretnej książki, nigdy nazwa serii wydawniczej. Nazwę serii razem z numerem w serii (np. „Biblioteka Podróżnicza 19”) wpisz w polu series, także gdy widać ją tylko na okładce lub grzbiecie. W polu volume podaj cyfrą arabską numer tomu tylko wtedy, gdy samo dzieło ma kilka tomów; numeru w serii tam nie wpisuj i nie dopisuj tomu do tytułu. Pola, których nie widać, zostaw puste. Odpowiedz wyłącznie JSON: {"title":"","title_tr":"","volume":"","subtitle":"","authors":[],"editors":[],"translators":[],"publisher":"","place":"","year":"","edition":"","series":"","isbn":"","pages_total":"","language":"pl|en|ru|ar|fa|de|fr|uk|ka|hy|tr|inne","tags":[],"countries":[]}`;
 async function readImages(datas){
  const content=datas.map(d=>({type:"image",source:{type:"base64",media_type:"image/jpeg",data:d.split(",")[1]}}));content.push({type:"text",text:PHOTO_PROMPT});
  const r=await claude({messages:[{role:"user",content}],max_tokens:1500});
@@ -634,18 +639,18 @@ function mergeInto(x,r,over){const auto=over?list(x.autofilled):[];const got=[];
  if(!x.language&&LANGS[r.language]){x.language=r.language;got.push("language")}return got}
 async function readShots(){
  if(!localStorage.getItem("lib_key")){toast(t("noKey"));return}if(!navigator.onLine){toast(t("offlineQ"));return}
- addPanel="busy";drawAdd();
- if(photoFor&&books.get(photoFor)){const id=photoFor;try{const r=await readImages(["cover","title","back"].map(k=>shots[k]).filter(Boolean));const x=books.get(id);
-   const hadIsbn=!!x.isbn;const got=mergeInto(x,r,true);if(shots.cover){x.coverData=await shrink(shots.cover,560);x.coverSrc="foto";got.push("cover")}
+ const sh={...shots};addPanel="busy";drawAdd();
+ if(photoFor&&books.get(photoFor)){const id=photoFor;try{const r=await readImages(["cover","title","back"].map(k=>sh[k]).filter(Boolean));const x=books.get(id);
+   const hadIsbn=!!x.isbn;const got=mergeInto(x,r,true);if(sh.cover){x.coverData=await shrink(sh.cover,560);x.coverSrc="foto";got.push("cover")}
    x.autofilled=got;x.status=isDone(x)?"ok":"check";await dbPut(x);hap("ok");shots.cover=shots.title=shots.back=null;setStatus(id,`${t("found")} ${got.length}`);photoFor=null;
    if(photoFrom==="book"){closeSheet("addSheet");toast(`${t("found")} ${got.length}`);if(cur===id){bookTab="info";drawBook()}}else{addRes=id;addPanel="result";drawAdd()}
    describe(id)}
   catch(e){toast(errMsg(e));addPanel="photos";drawAdd()}return}
- try{const r=await readImages(["cover","title","back"].map(k=>shots[k]).filter(Boolean));
-  if(r.isbn&&validIsbn(to13(r.isbn))&&await checkDup(to13(r.isbn),r.volume)){if(addPanel==="busy"){addPanel="photos";drawAdd()}return}
+ try{const r=await readImages(["cover","title","back"].map(k=>sh[k]).filter(Boolean));
+  if(r.isbn&&validIsbn(to13(r.isbn))&&await checkDup(to13(r.isbn),r.volume,r)){clearShots();if(addPanel==="busy"){addPanel="photos";drawAdd()}return}
   const b={id:uid(),title:"",status:"todo",wish:addMode==="wish",created:new Date().toISOString()};const got=mergeInto(b,r);if(pendingVol&&!b.volume)b.volume=pendingVol;
-  if(!await confirmSimilar(b)){addPanel="photos";drawAdd();return}
-  if(shots.cover){b.coverData=await shrink(shots.cover,560);b.coverSrc="foto"}
+  if(!await confirmSimilar(b,true)){clearShots();addPanel="photos";drawAdd();return}
+  if(sh.cover){b.coverData=await shrink(sh.cover,560);b.coverSrc="foto"}
   b.autofilled=got;b.status=isDone(b)?"ok":"check";await dbPut(b);hap("ok");
   shots.cover=shots.title=shots.back=null;addRes=b.id;addPanel="result";setStatus(b.id,`${t("found")} ${got.length}`);drawAdd();
   describe(b.id)}
