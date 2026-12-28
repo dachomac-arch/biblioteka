@@ -904,7 +904,7 @@ function bobDraw(){const el=$("#bob");if(!el)return;const busy=bobJobs.size>0;co
  el.hidden=localStorage.getItem("lib_bob_off")==="1"||curView==="v-boblio";
  const say=$("#bobSay");say.textContent=busy?msg:bobNews?t("bobNews"):"";say.classList.toggle("on",!!say.textContent);
  const r=el.getBoundingClientRect();say.classList.toggle("left",r.left>innerWidth/2)}
-function bobInit(){const el=document.createElement("div");el.id="bob";el.innerHTML=`<div id="bobSay"></div><svg class="bob-spin" viewBox="0 0 40 40">${[...Array(8)].map((_,i)=>`<line x1="20" y1="4" x2="20" y2="11" transform="rotate(${i*45} 20 20)" style="opacity:${(.25+i*.1).toFixed(2)}"/>`).join("")}</svg><i class="av big"></i><b class="bob-dot"></b>`;document.body.append(el);
+function bobInit(){const el=document.createElement("div");el.id="bob";el.innerHTML=`<div id="bobSay"></div><svg class="bob-spin" viewBox="0 0 40 40">${[...Array(8)].map((_,i)=>`<line x1="20" y1="4" x2="20" y2="11" transform="rotate(${i*45} 20 20)" style="opacity:${(.25+i*.1).toFixed(2)}"/>`).join("")}</svg><i class="bob-face"></i><b class="bob-dot"></b>`;document.body.append(el);fetch("img/boblio.svg").then(r=>r.text()).then(x=>{el.querySelector(".bob-face").innerHTML=x}).catch(()=>{});
  const W=62;let pos;try{pos=JSON.parse(localStorage.getItem("lib_bob")||"null")}catch(e){}
  const place=(x,y)=>{x=Math.max(6,Math.min(innerWidth-W-6,x));y=Math.max(60,Math.min(innerHeight-W-96,y));el.style.left=x+"px";el.style.top=y+"px";return{x,y}};
  pos=place(pos?pos.x*innerWidth:innerWidth-W-12,pos?pos.y*innerHeight:innerHeight-W-150);
