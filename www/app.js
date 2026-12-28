@@ -79,7 +79,7 @@ const TX={
  nfH:["Nie znalazłem tej książki","Book not found","Книга не найдена"],nfP:["Nic nie zapisałem. Co zrobić?","Nothing was saved. What next?","Ничего не сохранено. Что делать?"],nfPhoto:["Zrób zdjęcia","Take photos","Сфотографировать"],nfMan:["Wpisz ręcznie","Type it in","Ввести вручную"],nfNum:["Zapisz sam numer","Save the number only","Сохранить только номер"],nfNo:["Nie zapisuj","Don't save","Не сохранять"],nfSaved:["Zapisano sam numer ISBN","ISBN saved","ISBN сохранён"],rUndo:["To nie ta książka, usuń","Wrong book, remove","Не та книга, удалить"],
  readAs:["Ze zdjęć odczytałem","Read from your photos","С фотографий прочитано"],readCmp:["Niżej książka, która już stoi na półce.","Below is the book already on your shelf.","Ниже книга, которая уже на полке."],otherVol:["To inny tom tej książki","It's another volume","Это другой том"],otherVolAdd:["To inny tom, dodaj","Another volume, add it","Другой том, добавить"],whichVol:["Który to tom?","Which volume is it?","Какой это том?"],whichVolP:["Wpisz numer tomu książki, którą dodajesz.","Enter the volume number of the book you're adding.","Номер тома добавляемой книги."],whichVolOld:["Tom, który już stoi na półce","Volume already on the shelf","Том, который уже на полке"],
  fk_tag:["Temat","Subject","Тема"],fk_phd_rel:["Doktorat, przydatność"],fk_phd_ch:["Doktorat, rozdział"],fk_phd_h:["Doktorat, hipoteza"],fk_phd_reg:["Doktorat, ustrój"],fk_phd_case:["Doktorat, przypadek"],
- phdH:["Doktorat","Dissertation","Диссертация"],phdEmpty:["Ta książka nie ma jeszcze oceny przydatności dla doktoratu."],phdRate:["Oceń dla doktoratu"],phdAgain:["Oceń ponownie"],phdEdit:["Popraw"],phdByC:["Ocena Claude’a"],phdGuess:["Ocena Claude’a, przypuszczenie na podstawie opisu. Sfotografuj spis treści i oceń ponownie, żeby była pewniejsza."],phdByYou:["Ocena poprawiona przez ciebie"],phdDone:["Ocena dla doktoratu zapisana"],phdRun:["Oceniam książki bez oceny"],phdNone:["Wszystkie książki mają już ocenę"],notIsbnH:["To nie jest kod ISBN"],notIsbnP:["Skaner odczytał {c}. To kod sklepu albo ceny, nie numer książki. Kod ISBN zaczyna się od 978 albo 979 i zwykle stoi nad nim napis ISBN albo EAN. Zasłoń palcem naklejki i mały kod z ceną obok, a potem zeskanuj jeszcze raz."],scanAgain:["Skanuj jeszcze raz"],typeIsbn:["Wpisz numer"],phdBusy:["Oceniam przydatność dla doktoratu…"],phdFail:["Ocena się nie udała."],phdRel:["Przydatność"],phdCh:["Rozdziały"],phdHyp:["Hipotezy"],phdReg:["Ustroje"],phdCases:["Przypadki"],phdAll:["Oceń książki bez oceny"],phdText:["Teza, hipotezy i plan"],phdTextInfo:["Na tej podstawie Claude ocenia każdą książkę. Po zmianie w doktoracie wklej nową wersję i użyj „Oceń ponownie” albo oceń wszystkie od nowa."],phdReset:["Przywróć wersję domyślną"],phdAllRe:["Oceń wszystkie od nowa"],phdNote:["Co z niej wziąć"],fk_country:["Kraj","Country","Страна"],fk_person:["Osoba","Person","Автор"],fk_publisher:["Wydawca","Publisher","Издательство"],fk_series:["Seria","Series","Серия"],fk_lang:["Język","Language","Язык"],
+ phdH:["Doktorat","Dissertation","Диссертация"],phdEmpty:["Ta książka nie ma jeszcze oceny przydatności dla doktoratu."],phdRate:["Oceń dla doktoratu"],phdAgain:["Oceń ponownie"],phdEdit:["Popraw"],phdByC:["Ocena Claude’a"],phdGuess:["Ocena Claude’a, przypuszczenie na podstawie opisu. Sfotografuj spis treści i oceń ponownie, żeby była pewniejsza."],phdByYou:["Ocena poprawiona przez ciebie"],phdDone:["Ocena dla doktoratu zapisana"],phdRun:["Oceniam książki bez oceny"],phdNone:["Wszystkie książki mają już ocenę"],notIsbnH:["To nie jest kod ISBN"],notIsbnP:["Skaner odczytał {c}. To kod sklepu albo ceny, nie numer książki. Kod ISBN zaczyna się od 978 albo 979 i zwykle stoi nad nim napis ISBN albo EAN. Zasłoń palcem naklejki i mały kod z ceną obok, a potem zeskanuj jeszcze raz."],scanAgain:["Skanuj jeszcze raz"],typeIsbn:["Wpisz numer"],bobNews:["Mam odpowiedź"],bobThink:["Myślę…"],bobShelf:["Przeglądam półki…"],bobPages:["Czytam przepisane strony…"],bobCat:["Szukam w katalogach…"],bobPhd:["Oceniam dla doktoratu…"],bobPhoto:["Czytam zdjęcia…"],bobPage:["Przepisuję stronę…"],bobShow:["Boblio nad aplikacją"],bobShowS:["Ikonka, którą można przesuwać. Pokazuje, kiedy szukam albo myślę."],phdBusy:["Oceniam przydatność dla doktoratu…"],phdFail:["Ocena się nie udała."],phdRel:["Przydatność"],phdCh:["Rozdziały"],phdHyp:["Hipotezy"],phdReg:["Ustroje"],phdCases:["Przypadki"],phdAll:["Oceń książki bez oceny"],phdText:["Teza, hipotezy i plan"],phdTextInfo:["Na tej podstawie Claude ocenia każdą książkę. Po zmianie w doktoracie wklej nową wersję i użyj „Oceń ponownie” albo oceń wszystkie od nowa."],phdReset:["Przywróć wersję domyślną"],phdAllRe:["Oceń wszystkie od nowa"],phdNote:["Co z niej wziąć"],fk_country:["Kraj","Country","Страна"],fk_person:["Osoba","Person","Автор"],fk_publisher:["Wydawca","Publisher","Издательство"],fk_series:["Seria","Series","Серия"],fk_lang:["Język","Language","Язык"],
  twinH:["Ta sama książka stoi na półce drugi raz:","The same book is on the shelf twice:","Та же книга есть ещё раз:"],twinP:["Jeśli to różne tomy, wpisz ich numery.","If they're different volumes, enter their numbers.","Если это разные тома, укажите номера."],twinB:["Tomy","Volumes","Тома"],
  whichVolThis:["Tom tej książki","Volume of this book","Том этой книги"],whichVolOther:["Tom drugiej","Volume of the other","Том второй"],
  g_sync:["Synchronizacja","Sync","Синхронизация"],syncH:["Automatyczna kopia na GitHub","Automatic copy to GitHub","Автокопия на GitHub"],syncInfo:["Po każdej zmianie i przy zamknięciu aplikacja sama zapisuje katalog z cytatami w twoim prywatnym repozytorium. Stamtąd korzysta z niego Claude. Okładki i zdjęcia stron zostają w telefonie.","After every change the catalogue is saved to your private repository, where Claude reads it.","После каждого изменения каталог сохраняется в вашем приватном репозитории."],
@@ -237,6 +237,7 @@ $$(".sheet").forEach(sh=>{let y0=null,dy=0;sh.addEventListener("touchstart",e=>{
 let curView="v-shelf";
 function showView(v){if(v===curView){window.scrollTo({top:0,behavior:"smooth"});return}
  curView=v;$$(".view").forEach(s=>s.classList.toggle("on",s.id===v));$$("#tabbar [data-v]").forEach(b=>b.classList.toggle("on",b.dataset.v===v));window.scrollTo(0,0);hap();
+if(typeof bobDraw==="function"){if(v==="v-boblio")bobNews=false;bobDraw()}
  if(v==="v-boblio")setTimeout(()=>$("#log").lastElementChild?.scrollIntoView({block:"end"}),60)}
 $$("#tabbar [data-v]").forEach(b=>b.onclick=()=>showView(b.dataset.v));
 function moveInd(seg){const on=seg.querySelector("button.on"),ind=seg.querySelector(".seg-ind");if(!on||!ind)return;ind.style.width=on.offsetWidth+"px";ind.style.transform=`translateX(${on.offsetLeft-4}px)`}
@@ -488,7 +489,7 @@ async function describe(id,loud=false){
  const b=books.get(id);if(!b||busy.has(id))return;const isbn=to13(b.isbn);
  if(!isbn){if(b.title)return describeByTitle(id,loud);setStatus(id,t("notFound"));return}
  if(!navigator.onLine){setStatus(id,t("offlineQ"));return}
- busy.add(id);setStatus(id,t("searching"),true);
+ busy.add(id);bobBusy("d"+id,t("bobCat"));setStatus(id,t("searching"),true);
  try{
   const src=[];const pl=/^97[89]83/.test(isbn);
   const res=await Promise.allSettled((pl?[fromEisbn,fromOL,fromGB]:[fromOL,fromGB,fromEisbn]).map(f=>f(isbn)));
@@ -506,7 +507,7 @@ async function describe(id,loud=false){
    const sm=similar(x);if(sm.length){hap("warn");if(loud||cur===id)dialog({icon:"alert",title:t("otherEdH"),text:t("otherEdP"),book:sm[0],buttons:[{label:t("ok"),value:1}]})}}
   else setStatus(id,t("notFound"));
   if(addRes===id)drawResult();
- }catch(e){setStatus(id,errMsg(e))}finally{busy.delete(id);if(cur===id)drawBook()}
+ }catch(e){setStatus(id,errMsg(e))}finally{busy.delete(id);bobDone("d"+id);if(cur===id)drawBook()}
  autoPhd(id)}
 /* Książki bez ISBN (stare wydania, druki rosyjskie, zdjęcia bez metryczki): szukanie po tytule, autorze, wydawcy i roku */
 function eqYear(a,b){return !a||!b||String(a).slice(0,4)===String(b).slice(0,4)}
@@ -528,7 +529,7 @@ async function fromClaudeTitle(b){
 async function describeByTitle(id,loud){
  const b=books.get(id);if(!b||busy.has(id))return;
  if(!navigator.onLine){setStatus(id,t("offlineQ"));return}
- busy.add(id);setStatus(id,t("searching"),true);let newIsbn=false;
+ busy.add(id);bobBusy("t"+id,t("bobCat"));setStatus(id,t("searching"),true);let newIsbn=false;
  try{
   const [g,c]=await Promise.allSettled([fromGBTitle(b),fromClaudeTitle(b)]);const gb=g.status==="fulfilled"?g.value:null,cl=c.status==="fulfilled"?c.value:null;
   const x=books.get(id);if(!x)return;const got=[];
@@ -545,7 +546,7 @@ async function describeByTitle(id,loud){
   if(got.length){x.autofilled=[...new Set([...list(x.autofilled),...got])];x.status=isDone(x)?"ok":"check";await dbPut(x);setStatus(id,`${t("found")} ${got.length}`)}
   else setStatus(id,t("notFound"));
   if(addRes===id)drawResult();
- }catch(e){setStatus(id,errMsg(e))}finally{busy.delete(id);if(cur===id)drawBook()}
+ }catch(e){setStatus(id,errMsg(e))}finally{busy.delete(id);bobDone("t"+id);if(cur===id)drawBook()}
  if(newIsbn)describe(id,loud);else autoPhd(id)}
 async function runQueue(loud){if(!navigator.onLine)return;const L=[...books.values()].filter(b=>b.isbn&&!b.title);if(loud&&L.length)toast(t("searching"));for(const b of L)await describe(b.id)}
 window.addEventListener("online",()=>{renderStats();runQueue();setTimeout(phdBackground,5000)});window.addEventListener("offline",renderStats);
@@ -646,7 +647,8 @@ async function addManual(){const ti=$("#mTitle").value.trim(),is=cleanIsbn($("#m
  if(!await confirmSimilar(b))return;
  await dbPut(b);hap("ok");addRes=b.id;addPanel="result";drawAdd();describe(b.id)}
 const PHOTO_PROMPT=`To zdjęcia jednej książki (okładka, strona tytułowa, metryczka lub tył okładki). Odczytaj opis bibliograficzny tego wydania tak, jak jest wydrukowany. Tytuł i nazwiska w oryginalnym języku i piśmie; jeśli pismo nie jest łacińskie, dodaj title_tr z transliteracją tytułu, polskim tłumaczeniem tytułu i łacińską pisownią nazwisk, oddzielonymi średnikami. Nazwiska w kolejności Imię Nazwisko. ISBN tylko cyfry. Rok wydania z metryczki. Liczba stron tylko jeśli jest podana. Tematy podaj po polsku, kraje, których książka dotyczy, jako kody ISO 3166-1 alfa-2. Tytuł to tytuł tej konkretnej książki, nigdy nazwa serii wydawniczej. Nazwę serii razem z numerem w serii (np. „Biblioteka Podróżnicza 19”) wpisz w polu series, także gdy widać ją tylko na okładce lub grzbiecie. W polu volume podaj cyfrą arabską numer tomu tylko wtedy, gdy samo dzieło ma kilka tomów; numeru w serii tam nie wpisuj i nie dopisuj tomu do tytułu. Pola, których nie widać, zostaw puste. Odpowiedz wyłącznie JSON: {"title":"","title_tr":"","volume":"","subtitle":"","authors":[],"editors":[],"translators":[],"publisher":"","place":"","year":"","edition":"","series":"","isbn":"","pages_total":"","language":"pl|en|ru|ar|fa|de|fr|uk|ka|hy|tr|inne","tags":[],"countries":[]}`;
-async function readImages(datas){
+async function readImages(datas){bobBusy("img",t("bobPhoto"));try{return await readImages0(datas)}finally{bobDone("img")}}
+async function readImages0(datas){
  const content=datas.map(d=>({type:"image",source:{type:"base64",media_type:"image/jpeg",data:d.split(",")[1]}}));content.push({type:"text",text:PHOTO_PROMPT});
  const r=await claude({messages:[{role:"user",content}],max_tokens:1500});
  const txt=r.content.filter(c=>c.type==="text").map(c=>c.text).join("");const m=txt.match(/\{[\s\S]*\}/);if(!m)throw new Error(t("notFound"));return JSON.parse(m[0])}
@@ -672,7 +674,8 @@ async function readShots(){
   shots.cover=shots.title=shots.back=null;addRes=b.id;addPanel="result";setStatus(b.id,`${t("found")} ${got.length}`);drawAdd();
   describe(b.id)}
  catch(e){toast(errMsg(e));addPanel="photos";drawAdd()}}
-async function readPage(img,b){
+async function readPage(img,b){bobBusy("pg",t("bobPage"));try{return await readPage0(img,b)}finally{bobDone("pg")}}
+async function readPage0(img,b){
  const prompt=`To zdjęcie strony z książki „${b.title||""}”${list(b.authors).length?" ("+list(b.authors).join(", ")+")":""}. Przepisz dokładnie cały tekst główny strony w oryginalnym języku i piśmie, zachowując akapity. Pomiń żywą paginę i nagłówki. Przypisy dolne przepisz na końcu po linii „Przypisy:”. Osobno wypisz dosłownie fragmenty, które czytelnik zaznaczył na stronie (podkreślenie, zakreślacz, nawias lub kreska na marginesie, palec wskazujący fragment); jeśli niczego nie zaznaczono, zostaw quotes puste. Podaj numer strony, jeśli jest widoczny. Odpowiedz wyłącznie JSON: {"page":"","quotes":[""],"text":""}`;
  const r=await claude({messages:[{role:"user",content:[{type:"image",source:{type:"base64",media_type:"image/jpeg",data:img.split(",")[1]}},{type:"text",text:prompt}]}],max_tokens:6000});
  const txt=r.content.filter(c=>c.type==="text").map(c=>c.text).join("");const m=txt.match(/\{[\s\S]*\}/);if(!m)return{text:txt,quotes:[]};
@@ -734,18 +737,19 @@ function sys(){return `Nazywasz się Boblio. Jesteś osobistym bibliotekarzem pr
 async function ask(q){
  if(!q.trim())return;bub(q,"me");$("#askIn").value="";$("#suggest").hidden=true;hap();
  if(!localStorage.getItem("lib_key")){bub(t("noKey"),"ai");return}
- const out=bub(t("thinking"),"ai");out.classList.add("typing");turns.push({role:"user",content:q});
+ const out=bub(t("thinking"),"ai");out.classList.add("typing");turns.push({role:"user",content:q});bobBusy("ask",t("bobThink"));
  try{let msgs=turns.slice(-12);if(msgs[0].role!=="user")msgs=msgs.slice(1);
   for(let i=0;i<8;i++){
    const r=await claude({system:sys(),messages:msgs,tools:TOOLS});msgs.push({role:"assistant",content:r.content});
-   if(r.stop_reason==="tool_use"){const res=[];for(const c of r.content)if(c.type==="tool_use"){let v;try{v=await runTool(c.name,c.input||{})}catch(e){v={blad:errMsg(e)}}res.push({type:"tool_result",tool_use_id:c.id,content:JSON.stringify(v).slice(0,20000)})}msgs.push({role:"user",content:res});continue}
+   if(r.stop_reason==="tool_use"){const res=[];for(const c of r.content)if(c.type==="tool_use"){let v;bobBusy("ask",t({szukaj_ksiazek:"bobShelf",szukaj_w_stronach:"bobPages",uzupelnij_opis:"bobCat",ocen_dla_doktoratu:"bobPhd"}[c.name]||"bobThink"));try{v=await runTool(c.name,c.input||{})}catch(e){v={blad:errMsg(e)}}bobBusy("ask",t("bobThink"));res.push({type:"tool_result",tool_use_id:c.id,content:JSON.stringify(v).slice(0,20000)})}msgs.push({role:"user",content:res});continue}
    if(r.stop_reason==="pause_turn")continue;
    const txt=r.content.filter(c=>c.type==="text").map(c=>c.text).join("\n").trim();out.classList.remove("typing");out.textContent=txt||"…";
    turns.push({role:"assistant",content:txt||"…"});out.parentElement.scrollIntoView({block:"end",behavior:"smooth"});
    if(speakOn&&P.TextToSpeech&&txt){P.TextToSpeech.stop().catch(()=>{});P.TextToSpeech.speak({text:txt.slice(0,3500),lang:SPL[LG],rate:1.0}).catch(()=>{})}
    return}
   out.textContent="…"}
- catch(e){out.classList.remove("typing");out.textContent=(e.status===401?"Klucz API jest nieprawidłowy. ":"")+errMsg(e);turns.pop()}}
+ catch(e){out.classList.remove("typing");out.textContent=(e.status===401?"Klucz API jest nieprawidłowy. ":"")+errMsg(e);turns.pop()}
+ finally{if(curView!=="v-boblio")bobNews=true;bobDone("ask")}}
 $("#send").onclick=()=>ask($("#askIn").value);
 $("#askIn").addEventListener("keydown",e=>{if(e.key==="Enter")ask($("#askIn").value)});
 function drawSpk(){$("#spk").innerHTML=ico(speakOn?"speaker":"mute");$("#spk").classList.toggle("on",speakOn)}
@@ -861,7 +865,7 @@ function phdCard(b){const p=b.phd,busy=phdBusy.has(b.id);const spin=busy?`<i cla
  return `<div class="card phd"><h4>${esc(t("phdH"))}</h4><div class="tags">${chips.join("")}</div>${p.note?`<p class="phd-note">${esc(p.note)}</p>`:""}<p class="hint">${esc(t(p.by==="ty"?"phdByYou":p.sure===false?"phdGuess":"phdByC"))}</p><div class="actions"><button class="btn ghost sm" id="bPhd" ${busy?"disabled":""}>${spin}${esc(t("phdAgain"))}</button><button class="btn ghost sm" id="bPhdEd">${ico("pen")}${esc(t("phdEdit"))}</button></div></div>`}
 async function assessPhd(id,loud){const b=books.get(id);if(!b||!b.title||phdBusy.has(id))return;
  if(!localStorage.getItem("lib_key")){if(loud)toast(t("noKey"));return}if(!navigator.onLine){if(loud)toast(t("offlineQ"));return}
- phdBusy.add(id);if(cur===id&&bookTab==="info")drawBook();
+ phdBusy.add(id);bobBusy("p"+id,t("bobPhd"));if(cur===id&&bookTab==="info")drawBook();
  try{
   const ps=pagesOf(id).map(x=>(x.page?`s. ${x.page}. `:"")+String(x.text||"").slice(0,3000)).join("\n\n").slice(0,12000);
   const known=JSON.stringify({tytul:b.title,tytul_tr:b.title_tr||"",podtytul:b.subtitle||"",tom:b.volume||"",autorzy:list(b.authors),redaktorzy:list(b.editors),wydawca:b.publisher||"",miejsce:b.place||"",rok:b.year||"",jezyk:b.language||"",tematy:list(b.tags),kraje:list(b.countries),notatki:b.notes||""});
@@ -871,7 +875,7 @@ async function assessPhd(id,loud){const b=books.get(id);if(!b||!b.title||phdBusy
   const x=books.get(id);if(!x)return;const rw=String(o.rel||"").toLowerCase().trim();const rel=/^pom|^w/.test(rw)?"w":/^pod|^p/.test(rw)?"p":/^t/.test(rw)?"t":/^n/.test(rw)?"n":"";
   x.phd={rel:PHD_REL[rel]?rel:"t",ch:[...new Set(list(o.ch).map(c=>(String(c).toUpperCase().match(/\b[IVX]+\b/g)||[]).pop()||"").filter(c=>PHD_CH[c]))],h:list(o.h).map(h=>String(h).toUpperCase().replace(/\s/g,"")).filter(h=>PHD_H[h]),reg:list(o.reg).map(s=>s.toLowerCase()).filter(s=>PHD_REG.includes(s)),cases:list(o.cases),note:String(o.note||"").trim(),sure:o.sure!==false,by:"claude",at:new Date().toISOString()};
   await dbPut(x);delete phdErr[id];if(loud){hap("ok");toast(t("phdDone"))}
- }catch(e){phdErr[id]=errMsg(e);if(loud)toast(phdErr[id])}finally{phdBusy.delete(id);if(cur===id&&bookTab==="info")drawBook()}}
+ }catch(e){phdErr[id]=errMsg(e);if(loud)toast(phdErr[id])}finally{phdBusy.delete(id);bobDone("p"+id);if(cur===id&&bookTab==="info")drawBook()}}
 function autoPhd(id){const b=books.get(id);if(b&&b.title&&!b.phd&&localStorage.getItem("lib_key"))assessPhd(id)}
 let phdRunning=false;
 async function phdQueue(all){if(phdRunning)return;const L=[...books.values()].filter(b=>b.title&&(all||!b.phd)&&!(all&&b.phd&&b.phd.by==="ty"));if(!L.length){toast(t("phdNone"));return}
@@ -891,6 +895,30 @@ function wirePhd(){const ta=$("#phdTxt");if(!ta)return;ta.value=phdText();
  $("#phdAllB").onclick=()=>phdQueue(false);$("#phdReB").onclick=()=>phdQueue(true);
  const pb=$("#phdBtn");if(pb)pb.onclick=openPhdIndex}
 
+/* ---------- Boblio nad aplikacją ---------- */
+const bobJobs=new Map();let bobNews=false;
+function bobBusy(k,msg){bobJobs.set(k,msg);bobDraw()}
+function bobDone(k){bobJobs.delete(k);bobDraw()}
+function bobDraw(){const el=$("#bob");if(!el)return;const busy=bobJobs.size>0;const msg=[...bobJobs.values()].pop()||"";
+ el.classList.toggle("busy",busy);el.classList.toggle("news",!busy&&bobNews);
+ el.hidden=localStorage.getItem("lib_bob_off")==="1"||curView==="v-boblio";
+ const say=$("#bobSay");say.textContent=busy?msg:bobNews?t("bobNews"):"";say.classList.toggle("on",!!say.textContent);
+ const r=el.getBoundingClientRect();say.classList.toggle("left",r.left>innerWidth/2)}
+function bobInit(){const el=document.createElement("div");el.id="bob";el.innerHTML=`<div id="bobSay"></div><svg class="bob-spin" viewBox="0 0 40 40">${[...Array(8)].map((_,i)=>`<line x1="20" y1="4" x2="20" y2="11" transform="rotate(${i*45} 20 20)" style="opacity:${(.25+i*.1).toFixed(2)}"/>`).join("")}</svg><i class="av big"></i><b class="bob-dot"></b>`;document.body.append(el);
+ const W=62;let pos;try{pos=JSON.parse(localStorage.getItem("lib_bob")||"null")}catch(e){}
+ const place=(x,y)=>{x=Math.max(6,Math.min(innerWidth-W-6,x));y=Math.max(60,Math.min(innerHeight-W-96,y));el.style.left=x+"px";el.style.top=y+"px";return{x,y}};
+ pos=place(pos?pos.x*innerWidth:innerWidth-W-12,pos?pos.y*innerHeight:innerHeight-W-150);
+ let sx,sy,ox,oy,moved=false,id=null;
+ el.addEventListener("pointerdown",e=>{id=e.pointerId;el.setPointerCapture(id);sx=e.clientX;sy=e.clientY;const r=el.getBoundingClientRect();ox=r.left;oy=r.top;moved=false;el.classList.add("drag")});
+ el.addEventListener("pointermove",e=>{if(e.pointerId!==id)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(!moved&&Math.hypot(dx,dy)<8)return;moved=true;place(ox+dx,oy+dy);bobDraw()});
+ const end=e=>{if(e.pointerId!==id)return;id=null;el.classList.remove("drag");
+  if(moved){const r=el.getBoundingClientRect();const x=r.left+W/2<innerWidth/2?6:innerWidth-W-6;const p=place(x,r.top);localStorage.setItem("lib_bob",JSON.stringify({x:p.x/innerWidth,y:p.y/innerHeight}));hap();setTimeout(bobDraw,320)}
+  else{bobNews=false;showView("v-boblio");bobDraw()}};
+ el.addEventListener("pointerup",end);el.addEventListener("pointercancel",end);
+ addEventListener("resize",()=>{const r=el.getBoundingClientRect();place(r.left,r.top)});
+ const tg=$("#bobTog");if(tg){tg.checked=localStorage.getItem("lib_bob_off")!=="1";tg.onchange=()=>{if(tg.checked)localStorage.removeItem("lib_bob_off");else localStorage.setItem("lib_bob_off","1");bobDraw()}}
+ bobDraw()}
+
 /* ---------- Powitanie ---------- */
 let onbI=0;
 function drawOnb(){const S=[{ill:true,h:"o1h",p:"o1p"},{ic:"plus",c:"var(--accent)",h:"o2h",p:"o2p"},{ic:"quote",c:"var(--ink)",h:"o3h",p:"o3p"}];const s=S[onbI];
@@ -909,5 +937,5 @@ window.addEventListener("resize",()=>{moveInd($("#shelfSeg"));moveInd($("#btabs"
  applyLang();drawSpk();drawSuggest();bub(t("hello"),"ai");$("#shelf").classList.add("stagger");
  $("#aboutTxt").textContent=`Biblioteka · wersja 1.__BUILD__ · ${isNative?"Android":"przeglądarka"}`;
  if(!localStorage.getItem("lib_onb"))startOnb();
- wireSync();wirePhd();runQueue();setTimeout(phdBackground,9000);if(gh().tok)setTimeout(()=>syncNow(),2500);
+ wireSync();wirePhd();bobInit();runQueue();setTimeout(phdBackground,9000);if(gh().tok)setTimeout(()=>syncNow(),2500);
 })();
