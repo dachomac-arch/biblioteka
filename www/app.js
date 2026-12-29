@@ -77,12 +77,25 @@ const TX={
  addNext:["Dodaj następną:","Add the next one:","Добавить следующую:"],nx_scan:["Skan kodu","Scan code","Штрихкод"],nx_photo:["Zdjęcia","Photos","Фото"],nx_manual:["Ręcznie","Type in","Вручную"],done:["Gotowe","Done","Готово"],
  addPhotosThis:["Uzupełnij ze zdjęć strony tytułowej i metryczki","Complete from title and imprint page photos","Дополнить по фото титула"],photosFor:["Dopiszę dane wydrukowane w książce:","I'll add the printed details to:","Добавлю данные в книгу:"],readFill:["Odczytaj i uzupełnij","Read and complete","Прочитать и дополнить"],
  nfH:["Nie znalazłem tej książki","Book not found","Книга не найдена"],nfP:["Nic nie zapisałem. Co zrobić?","Nothing was saved. What next?","Ничего не сохранено. Что делать?"],nfPhoto:["Zrób zdjęcia","Take photos","Сфотографировать"],nfMan:["Wpisz ręcznie","Type it in","Ввести вручную"],nfNum:["Zapisz sam numer","Save the number only","Сохранить только номер"],nfNo:["Nie zapisuj","Don't save","Не сохранять"],nfSaved:["Zapisano sam numer ISBN","ISBN saved","ISBN сохранён"],rUndo:["To nie ta książka, usuń","Wrong book, remove","Не та книга, удалить"],
+ mvOut:["Przenieś na nowy telefon","Move to a new phone","Перенести на новый телефон"],mvOutS:["Wszystko: książki, okładki, zdjęcia stron, oceny i ustawienia","Everything: books, covers, pages and settings","Всё: книги, обложки, страницы и настройки"],
+ mvIn:["Przenieś z innego telefonu","Move from another phone","Перенести с другого телефона"],mvInS:["Zeskanuj kod ze starego telefonu","Scan the code from the old phone","Отсканируйте код со старого телефона"],
+ mvHave:["Mam już bibliotekę na innym telefonie","I have a library on another phone","У меня уже есть библиотека"],
+ mv1H:["Zainstaluj aplikację na nowym telefonie","Install the app on the new phone","Установите приложение на новый телефон"],mv1P:["Zeskanuj ten kod zwykłym aparatem nowego telefonu, pobierz plik i zainstaluj. Jeśli aplikacja już tam jest, naciśnij Dalej.","Scan this code with the new phone's camera, download and install.","Отсканируйте код камерой нового телефона, скачайте и установите."],
+ mv2H:["Zeskanuj kod w nowym telefonie","Scan the code on the new phone","Отсканируйте код на новом телефоне"],mv2P:["W nowym telefonie otwórz Bibliotekę i naciśnij „Mam już bibliotekę na innym telefonie”. Nikomu nie pokazuj tego kodu, zawiera twoje klucze.","Open the app there and tap “I have a library on another phone”. Keep this code private, it holds your keys.","Откройте приложение и нажмите «У меня уже есть библиотека». Никому не показывайте код, в нём ваши ключи."],
+ mvSave:["Zapisuję wszystko","Saving everything","Сохраняю всё"],mvSaveP:["Nie zamykaj aplikacji. Pierwszy raz może to potrwać kilka minut.","Keep the app open. The first time may take a few minutes.","Не закрывайте приложение."],
+ mvGet:["Przenoszę bibliotekę","Moving your library","Переношу библиотеку"],mvDone:["Wszystko przeniesione","Everything moved","Всё перенесено"],
+ mvCnt:["Książki: {b}. Okładki: {c}. Strony: {p}. Zdjęcia stron: {i}.","Books: {b}. Covers: {c}. Pages: {p}. Page photos: {i}.","Книги: {b}. Обложки: {c}. Страницы: {p}. Фото страниц: {i}."],
+ mvSame:["Liczby zgadzają się ze starym telefonem.","The numbers match the old phone.","Числа совпадают со старым телефоном."],
+ mvMiss:["Nie wszystko się jeszcze przeniosło","Not everything has moved yet","Перенесено не всё"],mvMissP:["Na starym telefonie było: ","The old phone had: ","На старом телефоне было: "],mvKeep:["Nie kasuj niczego na starym telefonie. Sprawdź internet i spróbuj ponownie.","Delete nothing on the old phone. Check the connection and retry.","Ничего не удаляйте на старом телефоне. Повторите попытку."],
+ mvFail:["Nie udało się zapisać wszystkiego","Could not save everything","Не удалось сохранить всё"],mvRetry:["Spróbuj ponownie","Try again","Повторить"],mvClose:["Zamknij","Close","Закрыть"],
+ mvNoCfg:["Najpierw włącz automatyczną kopię na GitHub w ustawieniach, bo przez nią przechodzą książki i zdjęcia.","First turn on the automatic copy to GitHub in settings.","Сначала включите автокопию на GitHub."],mvBad:["To nie jest kod przenoszenia Biblioteki. Na starym telefonie wejdź w Więcej, „Przenieś na nowy telefon”.","This is not a Library transfer code.","Это не код переноса Библиотеки."],
+ phCnt:["okładki i zdjęcia","covers and photos","обложки и фото"],phErr:["Okładki i zdjęcia czekają na zapis","Covers and photos are waiting","Обложки и фото ждут сохранения"],
  readAs:["Ze zdjęć odczytałem","Read from your photos","С фотографий прочитано"],readCmp:["Niżej książka, która już stoi na półce.","Below is the book already on your shelf.","Ниже книга, которая уже на полке."],otherVol:["To inny tom tej książki","It's another volume","Это другой том"],otherVolAdd:["To inny tom, dodaj","Another volume, add it","Другой том, добавить"],whichVol:["Który to tom?","Which volume is it?","Какой это том?"],whichVolP:["Wpisz numer tomu książki, którą dodajesz.","Enter the volume number of the book you're adding.","Номер тома добавляемой книги."],whichVolOld:["Tom, który już stoi na półce","Volume already on the shelf","Том, который уже на полке"],
  fk_tag:["Temat","Subject","Тема"],fk_phd_rel:["Doktorat, przydatność"],fk_phd_ch:["Doktorat, rozdział"],fk_phd_h:["Doktorat, hipoteza"],fk_phd_reg:["Doktorat, ustrój"],fk_phd_case:["Doktorat, przypadek"],
  phdH:["Doktorat","Dissertation","Диссертация"],phdEmpty:["Ta książka nie ma jeszcze oceny przydatności dla doktoratu."],phdRate:["Oceń dla doktoratu"],phdAgain:["Oceń ponownie"],phdEdit:["Popraw"],phdByC:["Ocena Claude’a"],phdGuess:["Ocena Claude’a, przypuszczenie na podstawie opisu. Sfotografuj spis treści i oceń ponownie, żeby była pewniejsza."],phdByYou:["Ocena poprawiona przez ciebie"],phdDone:["Ocena dla doktoratu zapisana"],phdRun:["Oceniam książki bez oceny"],phdNone:["Wszystkie książki mają już ocenę"],notIsbnH:["To nie jest kod ISBN"],notIsbnP:["Skaner odczytał {c}. To kod sklepu albo ceny, nie numer książki. Kod ISBN zaczyna się od 978 albo 979 i zwykle stoi nad nim napis ISBN albo EAN. Zasłoń palcem naklejki i mały kod z ceną obok, a potem zeskanuj jeszcze raz."],scanAgain:["Skanuj jeszcze raz"],typeIsbn:["Wpisz numer"],bobNews:["Mam odpowiedź"],bobThink:["Myślę…"],bobShelf:["Przeglądam półki…"],bobPages:["Czytam przepisane strony…"],bobCat:["Szukam w katalogach…"],bobPhd:["Oceniam dla doktoratu…"],bobPhoto:["Czytam zdjęcia…"],bobPage:["Przepisuję stronę…"],bobShow:["Boblio nad aplikacją"],bobImg:["Zdjęcie Boblia"],bobImgS:["Wybierz kwadratowe zdjęcie z twarzą na środku. Zostaje tylko w tym telefonie."],bobImgDel:["Przywróć rysunek"],bobShowS:["Ikonka, którą można przesuwać. Pokazuje, kiedy szukam albo myślę."],phdBusy:["Oceniam przydatność dla doktoratu…"],phdFail:["Ocena się nie udała."],phdRel:["Przydatność"],phdCh:["Rozdziały"],phdHyp:["Hipotezy"],phdReg:["Ustroje"],phdCases:["Przypadki"],phdAll:["Oceń książki bez oceny"],phdText:["Teza, hipotezy i plan"],phdTextInfo:["Na tej podstawie Claude ocenia każdą książkę. Po zmianie w doktoracie wklej nową wersję i użyj „Oceń ponownie” albo oceń wszystkie od nowa."],phdReset:["Przywróć wersję domyślną"],phdAllRe:["Oceń wszystkie od nowa"],phdNote:["Co z niej wziąć"],fk_country:["Kraj","Country","Страна"],fk_person:["Osoba","Person","Автор"],fk_publisher:["Wydawca","Publisher","Издательство"],fk_series:["Seria","Series","Серия"],fk_lang:["Język","Language","Язык"],
  twinH:["Ta sama książka stoi na półce drugi raz:","The same book is on the shelf twice:","Та же книга есть ещё раз:"],twinP:["Jeśli to różne tomy, wpisz ich numery.","If they're different volumes, enter their numbers.","Если это разные тома, укажите номера."],twinB:["Tomy","Volumes","Тома"],
  whichVolThis:["Tom tej książki","Volume of this book","Том этой книги"],whichVolOther:["Tom drugiej","Volume of the other","Том второй"],
- g_sync:["Synchronizacja","Sync","Синхронизация"],syncH:["Automatyczna kopia na GitHub","Automatic copy to GitHub","Автокопия на GitHub"],syncInfo:["Po każdej zmianie i przy zamknięciu aplikacja sama zapisuje katalog z cytatami w twoim prywatnym repozytorium. Stamtąd korzysta z niego Claude. Okładki i zdjęcia stron zostają w telefonie.","After every change the catalogue is saved to your private repository, where Claude reads it.","После каждого изменения каталог сохраняется в вашем приватном репозитории."],
+ g_sync:["Synchronizacja","Sync","Синхронизация"],syncH:["Automatyczna kopia na GitHub","Automatic copy to GitHub","Автокопия на GitHub"],syncInfo:["Po każdej zmianie i przy zamknięciu aplikacja sama zapisuje katalog z cytatami w twoim prywatnym repozytorium. Stamtąd korzysta z niego Claude. Zapisują się tam także okładki, zdjęcia stron i zdjęcie Boblia.","After every change the catalogue is saved to your private repository, where Claude reads it.","После каждого изменения каталог сохраняется в вашем приватном репозитории."],
  syncNow:["Synchronizuj teraz","Sync now","Синхронизировать"],syncOff:["Wyłączona, wpisz repozytorium i token","Off, enter repository and token","Выключена"],syncLast:["Ostatnio:","Last:","Последняя:"],syncBusy:["Synchronizuję…","Syncing…","Синхронизация…"],syncOk:["Zsynchronizowano","Synced","Синхронизировано"],
  syncNoCfg:["Najpierw wpisz repozytorium i token","Enter repository and token first","Сначала укажите репозиторий и токен"],syncAuth:["Token nie działa albo nie ma prawa zapisu do repozytorium","Token invalid or lacks write access","Токен не работает"],syncNoRepo:["Nie znalazłem repozytorium. Sprawdź nazwę i czy token ma do niego dostęp.","Repository not found","Репозиторий не найден"],
  next:["Dalej","Next","Далее"],start:["Zaczynamy","Let's start","Начнём"],skip:["Pomiń","Skip","Пропустить"]
@@ -628,12 +641,13 @@ async function notFoundAsk(b){const mode=b.wish?"wish":"lib",mine=addRes===b.id;
  if(!v)return;
  if(!$("#addSheet").classList.contains("on"))openAdd(mode);
  addMode=mode;clearShots();photoFor=null;addRes=null;draftIsbn=b.isbn;addPanel=v;drawAdd();if(v==="manual"){$("#mIsbn").value=b.isbn;setTimeout(()=>$("#mTitle")?.focus(),250)}}
+async function scanModule(S){const a=await S.isGoogleBarcodeScannerModuleAvailable();
+  if(!a.available){toast(t("module"));await new Promise(async res=>{const h=await S.addListener("googleBarcodeScannerModuleInstallProgress",ev=>{if(ev.state===4||ev.progress===100){h.remove();res()}});await S.installGoogleBarcodeScannerModule();setTimeout(res,60000)})}}
 let scanning=false;
 async function scan(){if(scanning)return;scanning=true;try{await scanOnce()}finally{scanning=false}}
 async function scanOnce(){
  const S=P.BarcodeScanner;if(!S){const v=await askText(t("f_isbn"),"","",true);if(v&&v[0])addIsbn(v[0]);return}
- try{const a=await S.isGoogleBarcodeScannerModuleAvailable();
-  if(!a.available){toast(t("module"));await new Promise(async res=>{const h=await S.addListener("googleBarcodeScannerModuleInstallProgress",ev=>{if(ev.state===4||ev.progress===100){h.remove();res()}});await S.installGoogleBarcodeScannerModule();setTimeout(res,60000)})}
+ try{await scanModule(S);
   const r=await S.scan({formats:["EAN_13","UPC_A"]});const codes=(r.barcodes||[]).map(x=>String(x.rawValue||x.displayValue||"").replace(/\D/g,"")).filter(Boolean);
   if(!codes.length)return;const code=codes.find(c=>/^97[89]\d{10}$/.test(c));
   if(code){await addIsbn(code);return}
@@ -765,7 +779,7 @@ function drawKey(){$("#keyState").textContent=localStorage.getItem("lib_key")?t(
 $("#keySave").onclick=()=>{const k=$("#apiKey").value.trim();if(k)localStorage.setItem("lib_key",k);else localStorage.removeItem("lib_key");$("#apiKey").value="";drawKey();hap("ok");toast(t("saved"))};
 $$("#langSeg [data-l]").forEach(b=>b.onclick=()=>{LG=b.dataset.l;localStorage.setItem("lib_lang",LG);hap();applyLang();moveInd($("#langSeg"));$("#log").innerHTML="";bub(t("hello"),"ai")});
 $("#expBtn").onclick=async()=>{
- const data=JSON.stringify({app:"biblioteka",version:2,exported:new Date().toISOString(),books:[...books.values()],pages:[...pages.values()].map(x=>Object.assign({},x,{image:undefined}))});
+ const data=JSON.stringify({app:"biblioteka",version:2,exported:new Date().toISOString(),books:[...books.values()].filter(b=>!b.draft),pages:[...pages.values()]});
  const name=`biblioteka_${new Date().toISOString().slice(0,10).replace(/-/g,"")}.json`;
  try{if(P.Filesystem&&P.Share){const w=await P.Filesystem.writeFile({path:name,data,directory:"CACHE",encoding:"utf8"});await P.Share.share({title:name,files:[w.uri]});toast(t("exported"))}
   else{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type:"application/json"}));a.download=name;a.click()}}catch(e){if(!/cancel/i.test(errMsg(e)))toast(errMsg(e))}};
@@ -798,19 +812,22 @@ async function mergeRemote(j){setTimeout(phdBackground,4000);let n=0;if(j.doktor
  for(const raw of (j.books||[])){if(!raw||!raw.id||local[raw.id])continue;const old=books.get(raw.id);if(old&&(old.updated||"")>=(raw.updated||""))continue;const b=Object.assign({},raw);delete b.przypis;if(old&&old.coverData)b.coverData=old.coverData;if(!b.coverData)delete b.coverData;await dbPut(b,true);n++}
  for(const raw of (j.pages||[])){if(!raw||!raw.id||local[raw.id]||!books.has(raw.bookId))continue;const old=pages.get(raw.id);if(old&&(old.updated||"")>=(raw.updated||""))continue;const x=Object.assign({},raw);delete x.przypis;if(old&&old.image)x.image=old.image;if(!x.image)delete x.image;await pgPut(x,true);n++}
  return n}
-async function syncNow(loud){
+let syncErr="";
+async function syncNow(loud,onProg){
  const {repo,tok}=gh();if(!repo||!tok){if(loud)toast(t("syncNoCfg"));return}
  if(!navigator.onLine){if(loud)toast(t("offlineQ"));return}
- if(syncing){syncAgain=true;return}syncing=true;drawSync(t("syncBusy"),true);
+ if(syncing){syncAgain=true;return}syncing=true;let done=null;syncErr="";drawSync(t("syncBusy"),true);
  try{let sha;
   try{const meta=await ghReq(SYNC_FILE+"?t="+Date.now());sha=meta.sha;
    if(sha&&sha!==localStorage.getItem("lib_gh_sha")){const raw=await ghReq(SYNC_FILE,{headers:{"Accept":"application/vnd.github.raw+json"},type:"text"});const j=typeof raw==="string"?JSON.parse(raw):raw;await mergeRemote(j)}}
   catch(e){if(e.status!==404)throw e}
   const body={message:"Synchronizacja z telefonu "+new Date().toISOString().slice(0,16).replace("T"," "),content:b64utf8(JSON.stringify(exportData(),null,1))};if(sha)body.sha=sha;
   const r=await ghReq(SYNC_FILE,{method:"PUT",data:body,headers:{"Content-Type":"application/json"}});
-  localStorage.setItem("lib_gh_sha",r.content.sha);localStorage.setItem("lib_gh_last",new Date().toISOString());drawSync();if(loud){hap("ok");toast(t("syncOk"))}}
- catch(e){const m=e.status===401||e.status===403?t("syncAuth"):e.status===404?t("syncNoRepo"):errMsg(e);drawSync(m);if(loud)toast(m)}
- finally{syncing=false;if(syncAgain){syncAgain=false;syncSoon(3000)}}}
+  localStorage.setItem("lib_gh_sha",r.content.sha);localStorage.setItem("lib_gh_last",new Date().toISOString());
+  done=await photoSync(onProg);drawSync(done.ok===done.all?"":`${t("phErr")}: ${done.all-done.ok}`);if(loud){hap("ok");toast(t("syncOk"))}}
+ catch(e){const m=e.status===401||e.status===403?t("syncAuth"):e.status===404?t("syncNoRepo"):errMsg(e);syncErr=m;drawSync(m);if(loud)toast(m)}
+ finally{syncing=false;if(syncAgain){syncAgain=false;syncSoon(3000)}}
+ return done}
 function drawSync(msg,busy){const el=$("#syncState");if(!el)return;const {repo,tok}=gh();const last=localStorage.getItem("lib_gh_last");
  el.innerHTML=busy?`<i class="spin"></i> ${esc(msg)}`:esc(msg||(!tok?t("syncOff"):last?`${t("syncLast")} ${new Date(last).toLocaleString(LG)} · ${repo}`:repo))}
 function wireSync(){const {repo}=gh();$("#ghRepo").value=repo||"dachomac-arch/biblioteka-dane";drawSync();
@@ -924,10 +941,82 @@ function bobInit(){const el=document.createElement("div");el.id="bob";el.innerHT
  const tg=$("#bobTog");if(tg){tg.checked=localStorage.getItem("lib_bob_off")!=="1";tg.onchange=()=>{if(tg.checked)localStorage.removeItem("lib_bob_off");else localStorage.setItem("lib_bob_off","1");bobDraw()}}
  bobDraw()}
 
+/* ---------- Okładki i zdjęcia w prywatnym repozytorium ---------- */
+/* Każde zdjęcie to osobny plik tekstowy (data URL). Suma SHA pliku w GitHub mówi, czego brakuje po której stronie. */
+async function ghApi(path,data,method){const {repo,tok}=gh();return await http(`https://api.github.com/repos/${repo}${path}`,{method:method||(data?"POST":"GET"),headers:{"Authorization":"Bearer "+tok,"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28","Content-Type":"application/json"},data:data||null})}
+const shaMem=new Map();
+async function blobSha(path,str){const m=shaMem.get(path);if(m&&m[0]===str)return m[1];const by=new TextEncoder().encode(str),h=new TextEncoder().encode(`blob ${by.length}\0`),all=new Uint8Array(h.length+by.length);all.set(h);all.set(by,h.length);
+ const x=[...new Uint8Array(await crypto.subtle.digest("SHA-1",all))].map(v=>v.toString(16).padStart(2,"0")).join("");shaMem.set(path,[str,x]);return x}
+const PH={cover:"zdjecia/okladki/",page:"zdjecia/strony/",bob:"zdjecia/boblio.txt"};
+const okId=id=>/^[\w-]+$/.test(id);
+function localPhotos(){const m=new Map();for(const b of books.values())if(b.coverData&&!b.draft&&okId(b.id))m.set(PH.cover+b.id+".txt",b.coverData);for(const x of pages.values())if(x.image&&okId(x.id))m.set(PH.page+x.id+".txt",x.image);const bi=localStorage.getItem("lib_bob_img");if(bi)m.set(PH.bob,bi);return m}
+async function savePhoto(path,data){const id=path.split("/").pop().replace(/\.txt$/,"");
+ if(path===PH.bob){localStorage.setItem("lib_bob_img",data);bobFace();return}
+ if(path.startsWith(PH.cover)){const b=books.get(id);if(b){b.coverData=data;await dbPut(b,true)}}else{const x=pages.get(id);if(x){x.image=data;await pgPut(x,true)}}}
+async function photoHead(){const br=(await ghApi("?t="+Date.now())).default_branch;const c=(await ghApi(`/git/ref/heads/${br}?t=${Date.now()}`)).object.sha;const tr=(await ghApi("/git/commits/"+c)).tree.sha;const L=await ghApi(`/git/trees/${tr}?recursive=1`);if(L.truncated)throw new Error("GitHub: lista plików jest niepełna");
+ return{br,c,tr,remote:new Map((L.tree||[]).filter(f=>f.type==="blob"&&f.path.startsWith("zdjecia/")).map(f=>[f.path,f.sha]))}}
+async function photoSync(onProg){
+ let known={};try{known=JSON.parse(localStorage.getItem("lib_ph")||"{}")}catch(e){}const keep=()=>localStorage.setItem("lib_ph",JSON.stringify(known));
+ const want=path=>{if(path===PH.bob)return !known[path];const id=path.split("/").pop().replace(/\.txt$/,"");return path.startsWith(PH.cover)?books.has(id):pages.has(id)};
+ let head=await photoHead();const loc=localPhotos(),up=[],down=[],rm=[],dels=delMap();
+ for(const [path,data] of loc){const l=await blobSha(path,data),r=head.remote.get(path);if(l===r)known[path]=l;else if(r&&known[path]===l)down.push(path);else up.push(path)}
+ for(const path of head.remote.keys())if(!loc.has(path)){const id=path.split("/").pop().replace(/\.txt$/,"");if(dels[id]||(path===PH.bob&&known[path]))rm.push(path);else if(want(path))down.push(path)}
+ const all=up.length+down.length;let n=0;const tick=()=>{n++;onProg&&onProg(n,all);if(n%5===0||n===all)drawSync(`${t("syncBusy")} ${t("phCnt")} ${n}/${all}`,true)};
+ // pobieranie, po 4 naraz
+ const q=[...down];await Promise.all([0,1,2,3].map(async()=>{while(q.length){const path=q.shift();const d=await ghReq(path,{headers:{"Accept":"application/vnd.github.raw+json"},type:"text"});if(!/^data:image\//.test(String(d)))throw new Error(path);await savePhoto(path,String(d).trim());known[path]=head.remote.get(path);tick()}}));
+ keep();
+ // wysyłanie paczkami, każda paczka to jeden zapis
+ let i=0;while(i<up.length||rm.length){const part=[];let size=0;while(i<up.length&&part.length<25&&size<1500000){const d=loc.get(up[i]);part.push([up[i],d]);size+=d.length;i++}
+  const tree=part.map(([path,content])=>({path,mode:"100644",type:"blob",content})).concat(rm.splice(0).map(path=>({path,mode:"100644",type:"blob",sha:null})));
+  for(let tryN=0;;tryN++){try{const tr=await ghApi("/git/trees",{base_tree:head.tr,tree});const c=await ghApi("/git/commits",{message:"Okładki i zdjęcia z telefonu",tree:tr.sha,parents:[head.c]});await ghApi("/git/refs/heads/"+head.br,{sha:c.sha},"PATCH");head={...head,c:c.sha,tr:tr.sha};break}
+   catch(e){if(tryN>=2||![409,422].includes(e.status))throw e;const rs=tree.filter(x=>x.sha===null);head=await photoHead();for(const x of rs)if(!head.remote.has(x.path))tree.splice(tree.indexOf(x),1);if(!tree.length)break}}
+  for(const [path,d] of part){known[path]=await blobSha(path,d);tick()}keep()}
+ for(const k of Object.keys(known))if(!loc.has(k)&&!head.remote.has(k))delete known[k];keep();
+ // kontrola: porównanie z tym, co naprawdę jest w repozytorium
+ const fin=(up.length||down.length)?await photoHead():head;const now=localPhotos();let ok=0;for(const [path,d] of now)if(fin.remote.get(path)===await blobSha(path,d))ok++;
+ return{ok,all:now.size}}
+
+/* ---------- Przenoszenie na inny telefon ---------- */
+const APK="https://github.com/dachomac-arch/biblioteka/releases/latest/download/Biblioteka.apk";
+const MV="BIBLIOTEKA1:";
+const counts=()=>({b:[...books.values()].filter(b=>!b.draft).length,c:[...books.values()].filter(b=>b.coverData&&!b.draft).length,p:[...pages.values()].filter(x=>books.has(x.bookId)).length,i:[...pages.values()].filter(x=>x.image&&books.has(x.bookId)).length});
+const cntTxt=n=>t("mvCnt").replace("{b}",n.b).replace("{c}",n.c).replace("{p}",n.p).replace("{i}",n.i);
+function qrSvg(txt){const q=qrcode(0,"L");q.addData(txt,"Byte");q.make();return q.createSvgTag({cellSize:4,margin:16,scalable:true})}
+let mvOn=false;
+function mvShow(h,p,mid,btns){const el=$("#move");el.innerHTML=`<div class="slide">${mid||""}<h2>${esc(h)}</h2><p>${esc(p)}</p></div><div class="mvbtns">${btns.map((b,i)=>`<button class="btn big ${b.cls||""}" data-i="${i}">${esc(b.label)}</button>`).join("")}</div>`;
+ el.querySelectorAll("[data-i]").forEach(x=>x.onclick=()=>{hap();btns[+x.dataset.i].fn()});if(!mvOn){mvOn=true;el.classList.add("on");pushLayer("move",mvHide)}}
+function mvHide(){mvOn=false;$("#move").classList.remove("on");$("#move").innerHTML="";popLayer("move")}
+const mvSpin=`<i class="spin mvspin"></i><div class="mvbar"><i></i></div>`;
+const mvProg=(n,all)=>{const b=$("#move .mvbar i");if(b)b.style.width=Math.round(100*n/Math.max(1,all))+"%"};
+async function fullSync(){for(let k=0;k<2;k++){while(syncing)await new Promise(r=>setTimeout(r,300));clearTimeout(syncT);const r=await syncNow(false,mvProg);if(r)return r}return null}
+function moveOut(){const {repo,tok}=gh();if(!repo||!tok){dialog({icon:"cloud",title:t("mvOut"),text:t("mvNoCfg"),buttons:[{label:t("ok"),value:1}]});return}
+ mvShow(t("mv1H"),t("mv1P"),`<div class="qr">${qrSvg(APK)}</div>`,[{label:t("next"),fn:moveCode},{label:t("cancel"),cls:"ghost",fn:mvHide}])}
+async function moveCode(){mvShow(t("mvSave"),t("mvSaveP"),mvSpin,[{label:t("cancel"),cls:"ghost",fn:mvHide}]);
+ if(!navigator.onLine)syncErr=t("offlineQ");const r=navigator.onLine?await fullSync():null;if(!mvOn)return;
+ if(!r||r.ok<r.all){hap("warn");mvShow(t("mvFail"),`${r?`${r.ok}/${r.all}. `:""}${syncErr}`,`<div class="bigic" style="background:var(--accent)">${ico("alert")}</div>`,[{label:t("mvRetry"),fn:moveCode},{label:t("mvClose"),cls:"ghost",fn:mvHide}]);return}
+ const {repo,tok}=gh(),n=counts();const g=k=>localStorage.getItem(k)||"";
+ const code=MV+JSON.stringify({r:repo,t:tok,k:g("lib_key"),l:LG,o:sortBy,w:viewMode,s:g("lib_spk"),x:g("lib_bob_off"),n:[n.b,n.c,n.p,n.i]});
+ hap("ok");mvShow(t("mv2H"),t("mv2P"),`<div class="qr">${qrSvg(code)}</div><small class="mvn">${esc(cntTxt(n))}</small>`,[{label:t("done"),fn:mvHide}])}
+async function moveIn(){let txt="";const S=P.BarcodeScanner;
+ if(S){try{await scanModule(S);const r=await S.scan({formats:["QR_CODE"]});txt=String(r.barcodes?.[0]?.rawValue||r.barcodes?.[0]?.displayValue||"")}catch(e){if(!/cancel/i.test(errMsg(e)))toast(errMsg(e));return}if(!txt)return}
+ else{const v=await askText(t("mvIn"),t("mvInS"),"",true);txt=v&&v[0]||"";if(!txt)return}
+ await moveApply(txt)}
+async function moveApply(txt){let d=null;try{if(txt.startsWith(MV))d=JSON.parse(txt.slice(MV.length))}catch(e){}
+ if(!d||!d.r||!d.t){hap("warn");await dialog({icon:"alert",title:t("mvIn"),text:t("mvBad"),buttons:[{label:t("ok"),value:1}]});return}
+ const st=(k,v)=>{if(v)localStorage.setItem(k,v)};st("lib_gh_repo",d.r);st("lib_gh_tok",d.t);st("lib_key",d.k);st("lib_lang",d.l);st("lib_sort",d.o);st("lib_view",d.w);st("lib_spk",d.s);st("lib_bob_off",d.x);localStorage.removeItem("lib_gh_sha");
+ if(d.l)LG=d.l;if(d.o)sortBy=d.o;if(d.w)viewMode=d.w;speakOn=d.s==="1";drawSpk();
+ localStorage.setItem("lib_onb","1");$("#onb").classList.remove("on");popLayer("onb");applyLang();$("#ghRepo").value=d.r;const tg=$("#bobTog");if(tg)tg.checked=d.x!=="1";bobDraw();
+ await moveRun({b:d.n[0],c:d.n[1],p:d.n[2],i:d.n[3]})}
+async function moveRun(old){mvShow(t("mvGet"),t("mvSaveP"),mvSpin,[]);const r=await fullSync();refreshAll();const n=counts();
+ const good=r&&r.ok===r.all&&["b","c","p","i"].every(k=>n[k]>=old[k]);
+ if(good){hap("ok");mvShow(t("mvDone"),`${cntTxt(n)} ${t("mvSame")}`,`<div class="bigic" style="background:var(--ink)">${ico("check")}</div>`,[{label:t("start"),fn:()=>{mvHide();showView("v-shelf")}}])}
+ else{hap("warn");mvShow(t("mvMiss"),`${cntTxt(n)} ${t("mvMissP")}${cntTxt(old)} ${syncErr} ${t("mvKeep")}`,`<div class="bigic" style="background:var(--accent)">${ico("alert")}</div>`,[{label:t("mvRetry"),fn:()=>moveRun(old)},{label:t("mvClose"),cls:"ghost",fn:mvHide}])}}
+$("#mvOutBtn").onclick=moveOut;$("#mvInBtn").onclick=moveIn;
+
 /* ---------- Powitanie ---------- */
 let onbI=0;
 function drawOnb(){const S=[{ill:true,h:"o1h",p:"o1p"},{ic:"plus",c:"var(--accent)",h:"o2h",p:"o2p"},{ic:"quote",c:"var(--ink)",h:"o3h",p:"o3p"}];const s=S[onbI];
- $("#onb").innerHTML=`<div style="text-align:right"><button class="ico" id="onbSkip" style="color:var(--mut);font-size:15px">${esc(t("skip"))}</button></div><div class="slide" key="${onbI}">${s.ill?`<div class="ill"><img src="img/art.jpg" alt=""></div>`:`<div class="bigic" style="background:${s.c}">${ico(s.ic)}</div>`}<h2>${esc(t(s.h))}</h2><p>${esc(t(s.p))}</p></div><div class="dots">${S.map((_,i)=>`<i class="${i===onbI?"on":""}"></i>`).join("")}</div><button class="btn primary big" id="onbNext">${esc(t(onbI<S.length-1?"next":"start"))}</button>`;
+ $("#onb").innerHTML=`<div style="text-align:right"><button class="ico" id="onbSkip" style="color:var(--mut);font-size:15px">${esc(t("skip"))}</button></div><div class="slide" key="${onbI}">${s.ill?`<div class="ill"><img src="img/art.jpg" alt=""></div>`:`<div class="bigic" style="background:${s.c}">${ico(s.ic)}</div>`}<h2>${esc(t(s.h))}</h2><p>${esc(t(s.p))}</p></div><div class="dots">${S.map((_,i)=>`<i class="${i===onbI?"on":""}"></i>`).join("")}</div><button class="btn primary big" id="onbNext">${esc(t(onbI<S.length-1?"next":"start"))}</button>${onbI===0?`<button class="btn ghost big" id="onbMove" style="margin-top:10px">${esc(t("mvHave"))}</button>`:""}`;const om=$("#onbMove");if(om)om.onclick=()=>{hap();moveIn()};
  $("#onbSkip").onclick=endOnb;$("#onbNext").onclick=()=>{hap();if(onbI<S.length-1){onbI++;drawOnb()}else endOnb()}}
 function startOnb(){onbI=0;drawOnb();$("#onb").classList.add("on");pushLayer("onb",endOnb)}
 function endOnb(){$("#onb").classList.remove("on");popLayer("onb");localStorage.setItem("lib_onb","1")}

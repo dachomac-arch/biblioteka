@@ -128,6 +128,10 @@
    <button class="row-item btnrow" id="phdReB"><svg><use href="#i-sparkle"/></svg><div><b data-t="phdAllRe"></b></div></button>
   </div>
   <div class="group">
+   <button class="row-item btnrow" id="mvOutBtn"><svg><use href="#i-upload"/></svg><div><b data-t="mvOut"></b><small data-t="mvOutS"></small></div></button>
+   <button class="row-item btnrow" id="mvInBtn"><svg><use href="#i-download"/></svg><div><b data-t="mvIn"></b><small data-t="mvInS"></small></div></button>
+  </div>
+  <div class="group">
    <h4 data-t="g_copy"></h4>
    <button class="row-item btnrow" id="expBtn"><svg><use href="#i-upload"/></svg><div><b data-t="export"></b><small data-t="exportSub"></small></div></button>
    <label class="row-item btnrow"><svg><use href="#i-download"/></svg><div><b data-t="import"></b><small data-t="importSub"></small></div><input id="impIn" type="file" accept="application/json,.json" hidden></label>
@@ -172,7 +176,9 @@
 <div class="dialog" id="dlg" aria-hidden="true"><div class="dlg-in" id="dlgIn"></div></div>
 <div class="toast" id="toast"><span id="toastTxt"></span><button id="toastBtn"></button></div>
 <div class="onb" id="onb" aria-hidden="true"></div>
+<div class="onb" id="move"></div>
 
+<script src="lib/qrcode.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

@@ -422,3 +422,17 @@ button.tag.rel-p{background:#2f6a52}button.tag.rel-w{background:#2a6fb0}button.t
 @keyframes bobrays{to{transform:rotate(360deg)}}
 @keyframes bobbreath{50%{transform:scale(1.03)}}
 #bob.photo.busy .bob-face::before{animation-duration:3s}
+
+/* Przenoszenie na inny telefon */
+#move{z-index:85}
+#move .qr{width:min(78vw,320px,44vh);margin:0 auto 20px;background:#fff;padding:6px;border-radius:14px;box-shadow:var(--sh2)}
+#move .qr svg{display:block;width:100%;height:auto}
+#move h2{font-size:25px}
+#move .mvn{display:block;order:9;text-align:center;color:var(--mut);margin-top:12px;font-size:13px}
+#move .mvspin{width:44px;height:44px;border-width:4px;display:block;margin:0 auto 22px}
+#move .mvbar{height:6px;width:200px;margin:0 auto 24px;border-radius:3px;background:#2b231d1f;overflow:hidden}
+#move .mvbar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+#move .mvbtns{display:flex;flex-direction:column;gap:10px}
+.toast{z-index:95}
+#dlg{z-index:90}
+#move .qr svg,#move .qr svg *{stroke:none}
