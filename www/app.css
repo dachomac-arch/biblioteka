@@ -437,3 +437,4 @@ button.tag.rel-p{background:#2f6a52}button.tag.rel-w{background:#2a6fb0}button.t
 #dlg{z-index:90}
 #move .qr svg,#move .qr svg *{stroke:none}
 #addIn .btn:disabled{opacity:.45}
+.lrow .yr .oy{display:block;font-size:11px;opacity:.8;white-space:nowrap}
