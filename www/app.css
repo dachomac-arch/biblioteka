@@ -440,3 +440,33 @@ button.tag.rel-p{background:#2f6a52}button.tag.rel-w{background:#2a6fb0}button.t
 .lrow .yr .oy{display:block;font-size:11px;opacity:.8;white-space:nowrap}
 .own{display:inline-block;margin-top:5px;font-style:normal;font-size:11.5px;font-weight:600;color:var(--ink);background:var(--ink-soft);border-radius:20px;padding:3px 9px}
 #wishOwn:empty{display:none}
+
+/* Książki z lekkim trójwymiarem: grzbiet, rowek i blok kartek */
+.cvb{display:flex;align-items:flex-end;justify-content:center;aspect-ratio:2/3;padding:0 5px 5px 0}
+.cvb .cov{width:100%;max-height:100%}
+.cov{border-radius:2px 4px 4px 2px}
+.cov.has{box-shadow:1px 1px 0 #f3ead8,2px 2px 0 #d9ccb4,3px 3px 0 #f3ead8,4px 4px 0 #c9bba0,7px 11px 16px #2b231d45}
+.cov.has:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#0000002e 0,#ffffff38 1.6%,#ffffff10 4%,#00000038 5.4%,#ffffff1f 7%,#fff0 11%,#fff0 70%,#ffffff12 88%,#0000001c 100%)}
+.lrow .cov.has,.dlg-book .cov.has{box-shadow:1px 1px 0 #f3ead8,2px 2px 0 #cfc1a7,3px 5px 8px #2b231d38}
+.bh-cover{perspective:760px;width:124px;margin-right:12px}
+.b3d{display:block;position:relative;transform-style:preserve-3d;transform:rotateY(-27deg) rotateX(2deg);transition:transform .5s var(--ease)}
+.b3d.in{animation:b3d .85s var(--ease)}
+@keyframes b3d{from{transform:rotateY(-70deg) rotateX(6deg);opacity:.2}}
+.bh-cover:active .b3d{transform:rotateY(-12deg)}
+.bh-cover .b3d .cov{box-shadow:none;border-radius:1px}
+.b3d .pg{position:absolute;left:100%;top:1.2%;bottom:1.2%;width:24px;transform-origin:left;transform:translateX(-1.5px) rotateY(90deg);background:repeating-linear-gradient(90deg,#f6eedd 0 1.4px,#d6c8ad 1.4px 2.3px)}
+.b3d:before{content:"";position:absolute;left:4%;right:-10%;bottom:-9px;height:20px;background:#000a;filter:blur(11px);transform:translateZ(-24px)}
+.bh-cover .camhint{border:0;padding:0;z-index:2}
+.bh-cover .camhint.crop{right:auto;left:-8px;background:#fffaf2;color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.b3d.in{animation:none}}
+/* Korekta rogów okładki */
+#crop{position:fixed;inset:0;z-index:84;background:#1d211d;color:#fff;display:none;flex-direction:column;gap:12px;padding:calc(env(safe-area-inset-top,0px) + 34px) 16px calc(env(safe-area-inset-bottom,0px) + 22px)}
+#crop.on{display:flex}#crop h3{margin:0;text-align:center;color:#fff}
+.cr-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+.cr-box{position:relative;touch-action:none}.cr-box img{width:100%;height:100%;display:block}
+.cr-box svg{position:absolute;inset:0;width:100%;height:100%;stroke:none}#crDim{fill:#000a;fill-rule:evenodd;stroke:none}#crPoly{fill:none;stroke:#e0824f;stroke-width:2.5px;vector-effect:non-scaling-stroke}
+.cr-h{position:absolute;width:48px;height:48px;margin:-24px 0 0 -24px;touch-action:none}.cr-h:after{content:"";position:absolute;inset:13px;border-radius:50%;background:#e0824f;border:3px solid #fff;box-shadow:0 2px 8px #0009}
+.cr-loupe{position:absolute;top:8px;width:104px;height:104px;border-radius:50%;border:3px solid #fff;box-shadow:0 6px 18px #000b;background-repeat:no-repeat;background-color:#000;display:none;pointer-events:none}.cr-loupe.on{display:block}
+.cr-loupe b:before,.cr-loupe b:after{content:"";position:absolute;background:#e0824f}.cr-loupe b:before{left:50%;top:32%;bottom:32%;width:1.5px}.cr-loupe b:after{top:50%;left:32%;right:32%;height:1.5px}
+.cr-tools{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.cr-light{display:flex;gap:10px;align-items:center;justify-content:center;font-size:15px}.cr-light input{width:20px;height:20px;accent-color:#e0824f}

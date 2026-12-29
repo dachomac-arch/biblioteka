@@ -92,6 +92,7 @@ const TX={
  phCnt:["okładki i zdjęcia","covers and photos","обложки и фото"],phErr:["Okładki i zdjęcia czekają na zapis","Covers and photos are waiting","Обложки и фото ждут сохранения"],
  drWait:["Szukam książki…","Looking for the book…","Ищу книгу…"],drQ:["Czy to ta książka?","Is this the book?","Это та книга?"],drLead:["Jeszcze nic nie zapisałem.","Nothing is saved yet.","Пока ничего не сохранено."],drAdd:["Dodaj do biblioteki","Add to library","Добавить в библиотеку"],drAddW:["Dodaj do listy zakupów","Add to the shopping list","Добавить в список покупок"],drNext:["Dodaj i przejdź do następnej","Add and go to the next","Добавить и перейти к следующей"],drWrong:["To nie ta, zrób zdjęcia","Wrong one, take photos","Не та, сфотографировать"],drDone:["Dodano","Added","Добавлено"],notAdded:["Nie dodano","Not added","Не добавлено"],mvLibQ:["Przenieść ją z listy zakupów do biblioteki?","Move it from the shopping list to the library?","Перенести её в библиотеку?"],mvLibY:["Przenieś do biblioteki","Move to library","Перенести"],
  owH:["Ta książka jest na liście zakupów","This book is on your shopping list","Эта книга есть в списке покупок"],owP:["Masz ją już na półce, więc nie trzeba jej kupować. Zdjąć ją z listy?","You already own it. Remove it from the list?","Она уже есть у вас. Убрать из списка?"],owDel:["Zdejmij z listy","Remove from list","Убрать из списка"],owKeep:["Zostaw na liście","Keep on the list","Оставить"],owDone:["Zdjęto z listy zakupów","Removed from the shopping list","Убрано из списка"],owBar:["Masz już na półce","Already on your shelf","Уже на полке"],owBarP:["Tych książek nie trzeba kupować.","No need to buy these.","Эти книги покупать не нужно."],owAllH:["Zdjąć te książki z listy zakupów?","Remove these from the shopping list?","Убрать эти книги из списка?"],owTag:["Masz już na półce","Already owned","Уже есть"],owHave:["Masz już tę książkę na półce","You already own this book","Эта книга уже на полке"],owWarn:["Nie trzeba jej kupować, chyba że chcesz mieć inne wydanie albo wersję w innym języku.","No need to buy it, unless you want another edition or language.","Покупать не нужно, если не хотите другое издание."],owNo:["Nie dodawaj","Don't add","Не добавлять"],
+ cvEdit:["Przytnij i popraw okładkę","Crop and fix the cover","Обрезать и исправить обложку"],cvH:["Zaznacz rogi okładki","Mark the cover corners","Отметьте углы обложки"],cvAuto:["Znajdź sam","Auto","Авто"],cvAll:["Całe zdjęcie","Whole photo","Всё фото"],cvRot:["Obróć","Rotate","Повернуть"],cvLight:["Popraw światło","Fix the light","Исправить свет"],cvCut:["Okładka wycięta z tła","Cover cut out","Обложка вырезана"],cvFix:["Popraw","Adjust","Исправить"],
  readAs:["Ze zdjęć odczytałem","Read from your photos","С фотографий прочитано"],readCmp:["Niżej książka, która już stoi na półce.","Below is the book already on your shelf.","Ниже книга, которая уже на полке."],otherVol:["To inny tom tej książki","It's another volume","Это другой том"],otherVolAdd:["To inny tom, dodaj","Another volume, add it","Другой том, добавить"],whichVol:["Który to tom?","Which volume is it?","Какой это том?"],whichVolP:["Wpisz numer tomu książki, którą dodajesz.","Enter the volume number of the book you're adding.","Номер тома добавляемой книги."],whichVolOld:["Tom, który już stoi na półce","Volume already on the shelf","Том, который уже на полке"],
  fk_tag:["Temat","Subject","Тема"],fk_phd_rel:["Doktorat, przydatność"],fk_phd_ch:["Doktorat, rozdział"],fk_phd_h:["Doktorat, hipoteza"],fk_phd_reg:["Doktorat, ustrój"],fk_phd_case:["Doktorat, przypadek"],
  phdH:["Doktorat","Dissertation","Диссертация"],phdEmpty:["Ta książka nie ma jeszcze oceny przydatności dla doktoratu."],phdRate:["Oceń dla doktoratu"],phdAgain:["Oceń ponownie"],phdEdit:["Popraw"],phdByC:["Ocena Claude’a"],phdGuess:["Ocena Claude’a, przypuszczenie na podstawie opisu. Sfotografuj spis treści i oceń ponownie, żeby była pewniejsza."],phdByYou:["Ocena poprawiona przez ciebie"],phdDone:["Ocena dla doktoratu zapisana"],phdRun:["Oceniam książki bez oceny"],phdNone:["Wszystkie książki mają już ocenę"],notIsbnH:["To nie jest kod ISBN"],notIsbnP:["Skaner odczytał {c}. To kod sklepu albo ceny, nie numer książki. Kod ISBN zaczyna się od 978 albo 979 i zwykle stoi nad nim napis ISBN albo EAN. Zasłoń palcem naklejki i mały kod z ceną obok, a potem zeskanuj jeszcze raz."],scanAgain:["Skanuj jeszcze raz"],typeIsbn:["Wpisz numer"],bobNews:["Mam odpowiedź"],bobThink:["Myślę…"],bobShelf:["Przeglądam półki…"],bobPages:["Czytam przepisane strony…"],bobCat:["Szukam w katalogach…"],bobPhd:["Oceniam dla doktoratu…"],bobPhoto:["Czytam zdjęcia…"],bobPage:["Przepisuję stronę…"],bobShow:["Boblio nad aplikacją"],bobImg:["Zdjęcie Boblia"],bobImgS:["Wybierz kwadratowe zdjęcie z twarzą na środku. Zostaje tylko w tym telefonie."],bobImgDel:["Przywróć rysunek"],bobShowS:["Ikonka, którą można przesuwać. Pokazuje, kiedy szukam albo myślę."],phdBusy:["Oceniam przydatność dla doktoratu…"],phdFail:["Ocena się nie udała."],phdRel:["Przydatność"],phdCh:["Rozdziały"],phdHyp:["Hipotezy"],phdReg:["Ustroje"],phdCases:["Przypadki"],phdAll:["Oceń książki bez oceny"],phdText:["Teza, hipotezy i plan"],phdTextInfo:["Na tej podstawie Claude ocenia każdą książkę. Po zmianie w doktoracie wklej nową wersję i użyj „Oceń ponownie” albo oceń wszystkie od nowa."],phdReset:["Przywróć wersję domyślną"],phdAllRe:["Oceń wszystkie od nowa"],phdNote:["Co z niej wziąć"],fk_country:["Kraj","Country","Страна"],fk_person:["Osoba","Person","Автор"],fk_publisher:["Wydawca","Publisher","Издательство"],fk_series:["Seria","Series","Серия"],fk_lang:["Język","Language","Язык"],
@@ -238,7 +239,38 @@ const fbtn=(type,value,label,cls="tag link")=>`<button class="${cls}" data-fil="
 /* ---------- Okładki ---------- */
 const PAL=[["#2f6a52","#1d3f2e"],["#e0824f","#a9502a"],["#2a6fb0","#1b4a78"],["#1f8a78","#145a4f"],["#6b4a36","#3b2a22"],["#c9a25b","#8a6a33"]];
 function hashC(s){let h=0;for(const c of String(s||""))h=(h*31+c.charCodeAt(0))|0;return PAL[Math.abs(h)%PAL.length]}
-function coverHtml(b){const c=hashC(b.title||b.isbn);return `<div class="cov ${b.coverData?"has":""}" style="--c1:${c[0]};--c2:${c[1]}">${b.coverData?`<img src="${esc(b.coverData)}" alt="" loading="lazy">`:""}<span>${b.coverData?"":esc(bTitle(b))}</span><i class="st ${esc(b.status||"todo")}"></i></div>`}
+function coverHtml(b){const c=hashC(b.title||b.isbn);const ar=b.coverData&&b.coverAR?`;aspect-ratio:${Math.max(.5,Math.min(1.5,b.coverAR))}`:"";return `<div class="cov ${b.coverData?"has":""}" style="--c1:${c[0]};--c2:${c[1]}${ar}">${b.coverData?`<img src="${esc(b.coverData)}" alt="" loading="lazy">`:""}<span>${b.coverData?"":esc(bTitle(b))}</span><i class="st ${esc(b.status||"todo")}"></i></div>`}
+
+/* ---------- Okładka: wycięcie z tła, prostowanie, światło ---------- */
+let b3dId="";
+const loadImg=src=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>rej(new Error("obraz"));i.src=src});
+function pix(img,w,h){const c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d",{willReadFrequently:true});x.imageSmoothingQuality="high";x.drawImage(img,0,0,w,h);return x.getImageData(0,0,w,h)}
+function findQuad(img){const k=280/Math.max(img.naturalWidth,img.naturalHeight),w=Math.round(img.naturalWidth*k),h=Math.round(img.naturalHeight*k);return Okladka.detectQuad(pix(img,w,h).data,w,h).quad}
+async function cutCover(src,o={}){const img=await loadImg(src),W=img.naturalWidth,H=img.naturalHeight,quad=o.quad||findQuad(img);const [w,h]=Okladka.outSize(quad,W,H,640);
+ const c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d"),out=x.createImageData(w,h);Okladka.warp(pix(img,W,H).data,W,H,quad,w,h,out.data);if(o.light!==false)Okladka.enhance(out.data);x.putImageData(out,0,0);return{data:c.toDataURL("image/jpeg",.86),quad,ar:w/h}}
+async function takeCover(b,raw,o={}){b.coverRaw=raw;b.coverSrc="foto";try{const r=await cutCover(raw,o);b.coverData=r.data;b.coverQ=r.quad;b.coverAR=+r.ar.toFixed(4);b.coverLight=o.light!==false}catch(e){b.coverData=await shrink(raw,560);delete b.coverQ;delete b.coverAR}}
+// okładki z sieci nie mają zapisanych proporcji
+document.addEventListener("load",e=>{const i=e.target;if(i.tagName==="IMG"&&i.parentElement&&i.parentElement.classList.contains("cov")&&!i.parentElement.style.aspectRatio&&i.naturalWidth>20)i.parentElement.style.aspectRatio=Math.max(.5,Math.min(1.5,i.naturalWidth/i.naturalHeight))},true);
+async function cropEditor(id){const b=books.get(id);if(!b||!b.coverData)return;let raw=b.coverRaw||b.coverData,img=await loadImg(raw),q=(b.coverRaw&&b.coverQ?b.coverQ:findQuad(img)).map(p=>[...p]),light=b.coverRaw?b.coverLight!==false:false;
+ const el=$("#crop");const close=()=>{el.classList.remove("on");el.innerHTML="";popLayer("crop")};
+ el.innerHTML=`<h3>${esc(t("cvH"))}</h3><div class="cr-stage"><div class="cr-box" id="crBox"><img id="crImg" alt=""><svg id="crSvg" viewBox="0 0 100 100" preserveAspectRatio="none"><path id="crDim"/><polygon id="crPoly"/></svg>${[0,1,2,3].map(i=>`<i class="cr-h" data-i="${i}"></i>`).join("")}<div class="cr-loupe" id="crLoupe"><b></b></div></div></div>
+  <div class="cr-tools"><button class="btn sm ghost" id="crAuto">${ico("sparkle")}${esc(t("cvAuto"))}</button><button class="btn sm ghost" id="crAll">${ico("image")}${esc(t("cvAll"))}</button><button class="btn sm ghost" id="crRot">${ico("rotate")}${esc(t("cvRot"))}</button></div>
+  <label class="cr-light"><input type="checkbox" id="crLight" ${light?"checked":""}><span>${esc(t("cvLight"))}</span></label>
+  <div class="btnrow2"><button class="btn ghost" id="crNo">${esc(t("cancel"))}</button><button class="btn primary" id="crOk">${esc(t("save"))}</button></div>`;
+ const box=$("#crBox"),im=$("#crImg"),lp=$("#crLoupe");
+ const fit=()=>{const st=el.querySelector(".cr-stage").getBoundingClientRect(),k=Math.min((st.width-36)/img.naturalWidth,(st.height-36)/img.naturalHeight);box.style.width=img.naturalWidth*k+"px";box.style.height=img.naturalHeight*k+"px"};
+ const draw=()=>{const P=q.map(p=>p.map(v=>(v*100).toFixed(2)).join(","));$("#crPoly").setAttribute("points",P.join(" "));$("#crDim").setAttribute("d",`M0,0H100V100H0Z M${P.join("L")}Z`);box.querySelectorAll(".cr-h").forEach(h=>{const p=q[+h.dataset.i];h.style.left=p[0]*100+"%";h.style.top=p[1]*100+"%"})};
+ const show=()=>{im.src=raw;fit();draw()};
+ el.classList.add("on");pushLayer("crop",close);show();
+ box.querySelectorAll(".cr-h").forEach(h=>{let o=null;const i=+h.dataset.i;
+  h.addEventListener("pointerdown",e=>{e.preventDefault();h.setPointerCapture(e.pointerId);const r=box.getBoundingClientRect();o=[q[i][0]-(e.clientX-r.left)/r.width,q[i][1]-(e.clientY-r.top)/r.height];mv(e)});
+  const mv=e=>{if(!o)return;const r=box.getBoundingClientRect(),z=3;const lim=(v,a,c)=>Math.max(a,Math.min(c,v));const L=i===0||i===3,T=i<2;q[i]=[lim((e.clientX-r.left)/r.width+o[0],L?0:.35,L?.65:1),lim((e.clientY-r.top)/r.height+o[1],T?0:.35,T?.65:1)];draw();
+   lp.classList.add("on");lp.style.left=L?"auto":"8px";lp.style.right=L?"8px":"auto";lp.style.backgroundImage=`url("${raw}")`;lp.style.backgroundSize=`${r.width*z}px ${r.height*z}px`;lp.style.backgroundPosition=`${52-q[i][0]*r.width*z}px ${52-q[i][1]*r.height*z}px`};
+  h.addEventListener("pointermove",mv);const up=()=>{o=null;lp.classList.remove("on")};h.addEventListener("pointerup",up);h.addEventListener("pointercancel",up)});
+ $("#crAuto").onclick=()=>{q=findQuad(img);hap();draw()};$("#crAll").onclick=()=>{q=[[0,0],[1,0],[1,1],[0,1]];hap();draw()};
+ $("#crRot").onclick=async()=>{const c=document.createElement("canvas");c.width=img.naturalHeight;c.height=img.naturalWidth;const x=c.getContext("2d");x.translate(c.width,0);x.rotate(Math.PI/2);x.drawImage(img,0,0);raw=c.toDataURL("image/jpeg",.9);img=await loadImg(raw);q=findQuad(img);hap();show()};
+ $("#crNo").onclick=close;
+ $("#crOk").onclick=async()=>{const x=books.get(id);const lt=$("#crLight").checked;close();if(!x)return;const src=x.coverSrc;await takeCover(x,raw,{quad:q,light:lt});if(src)x.coverSrc=src;await dbPut(x);hap("ok");toast(t("saved"))}}
 
 /* ---------- Toast i okna ---------- */
 let toastT;
@@ -305,7 +337,7 @@ function renderShelf(){
  if(viewMode==="list"){let last="";el.className="lst";
   el.innerHTML=arr.map(b=>{let h="";if(sortBy==="author"||sortBy==="title"){const L=(key(b)[0]||"#").toUpperCase();if(L!==last){last=L;h=`<div class="letter">${esc(L)}</div>`}}
    return h+`<button class="lrow bk" data-id="${esc(b.id)}">${coverHtml(b)}<span class="lt"><b>${esc(bTitle(b))}</b><i>${esc(who(b))}</i>${own(b)}</span><span class="yr">${b.volume?`<span class="vol">t. ${esc(b.volume)}</span>`:""}${esc(b.year||"")}${origYear(b)?`<small class="oy">${esc(t("origS"))} ${origYear(b)}</small>`:""}</span></button>`}).join("")}
- else{el.className="grid";el.innerHTML=arr.map(b=>`<button class="bk" data-id="${esc(b.id)}">${coverHtml(b)}<b>${esc(bTitle(b))}</b><i>${esc(list(b.authors)[0]||list(b.editors)[0]||"")}</i>${own(b)}</button>`).join("")}
+ else{el.className="grid";el.innerHTML=arr.map(b=>`<button class="bk" data-id="${esc(b.id)}"><span class="cvb">${coverHtml(b)}</span><b>${esc(bTitle(b))}</b><i>${esc(list(b.authors)[0]||list(b.editors)[0]||"")}</i>${own(b)}</button>`).join("")}
  el.querySelectorAll(".bk").forEach(x=>x.onclick=()=>openBook(x.dataset.id));
 }
 $("#q").addEventListener("input",renderShelf);
@@ -388,8 +420,9 @@ function setStatus(id,msg,busy=false){bstat[id]={msg,busy};if(cur===id){const s=
 function drawBook(){
  const b=books.get(cur);if(!b){closeBook();return}
  const bg=$("#bhBg");bg.style.backgroundImage=b.coverData?`url("${b.coverData}")`:"";bg.style.backgroundColor=hashC(b.title||b.isbn)[1];
- $("#bCover").innerHTML=coverHtml(b)+`<span class="camhint">${ico("camera")}</span><input id="cvIn" type="file" accept="image/*" capture="environment" hidden>`;
- $("#cvIn").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;const x=books.get(cur);x.coverData=await fileToData(f,560);x.coverSrc="foto";await dbPut(x);hap("ok");toast(t("saved"))};
+ $("#bCover").innerHTML=`<span class="b3d ${b3dId===b.id?"":"in"}"><i class="pg"></i>${coverHtml(b)}</span>`+(b.coverData?`<button class="camhint crop" id="bCrop" aria-label="${esc(t("cvEdit"))}">${ico("crop")}</button>`:"")+`<span class="camhint">${ico("camera")}</span><input id="cvIn" type="file" accept="image/*" capture="environment" hidden>`;
+ b3dId=b.id;const bc=$("#bCrop");if(bc)bc.onclick=e=>{e.preventDefault();e.stopPropagation();cropEditor(b.id)};
+ $("#cvIn").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;const x=books.get(cur);await takeCover(x,await fileToData(f,900));await dbPut(x);hap("ok");toast(t("cvCut"),t("cvFix"),()=>cropEditor(x.id))};
  $("#bTitle").textContent=bTitle(b);$("#bAuth").innerHTML=(list(b.authors).length?list(b.authors):list(b.editors)).map(a=>fbtn("person",a,a,"hlink")).join(", ");$("#bMeta").textContent=[edTxt(b),b.pages_total&&(b.pages_total+" s.")].filter(Boolean).join(" · ");
  $("#bBadges").innerHTML=(b.wish?`<span class="badge wish">${ico("cart")}${esc(t("wishBadge"))}</span>`:"")+((b.status||"todo")!=="ok"?`<span class="badge">${esc(t("st_"+(b.status||"todo")))}</span>`:"");
  const nq=quotesOf(cur);$("#bQn").textContent=nq||"";
@@ -477,6 +510,7 @@ $("#bMenu").onclick=()=>{const b=books.get(cur);if(!b)return;
   ${(b.isbn||b.title)?`<button data-m="fill">${ico("globe")}${esc(t("m_fill"))}</button>`:""}
   <button data-m="photos">${ico("image")}${esc(t("m_readPage"))}</button>
   <label><button style="pointer-events:none">${ico("camera")}${esc(t("m_cover"))}</button><input id="mCover" type="file" accept="image/*" capture="environment" hidden></label>
+  ${b.coverData?`<button data-m="crop">${ico("crop")}${esc(t("cvEdit"))}</button>`:""}
   <button data-m="type">${ico("pen")}${esc(t("m_typeQ"))}</button>
   ${!b.wish?`<button data-m="wish">${ico("cart")}${esc(t("m_toWish"))}</button>`:""}
   <button data-m="del" class="danger">${ico("trash")}${esc(t("m_del"))}</button></div>`;
@@ -484,11 +518,11 @@ $("#bMenu").onclick=()=>{const b=books.get(cur);if(!b)return;
  const done=()=>closeSheet("menuSheet");
  $$("#menuIn [data-m]").forEach(x=>x.onclick=async()=>{const m=x.dataset.m;done();
   if(m==="fill")describe(b.id,true);
-  if(m==="photos")openPhotos(b.id,"book");
+  if(m==="photos")openPhotos(b.id,"book");if(m==="crop")cropEditor(b.id);
   if(m==="type"){const v=await askText(t("typeQH"),t("typeQP"),"",false,t("pageNo"),"");if(v&&v[0]){await pgPut({id:uid(),bookId:b.id,page:v[1],note:"",text:"",quotes:[v[0]],created:new Date().toISOString()});bookTab="quotes";drawBook();hap("ok")}}
   if(m==="wish"){b.wish=true;await dbPut(b);toast(t("saved"))}
   if(m==="del"){const ps=pagesOf(b.id);closeBook();for(const p of ps)await pgDel(p.id);await dbDel(b.id);hap("heavy");toast(t("deleted"),t("undo"),async()=>{await dbPut(b);for(const p of ps)await pgPut(p)})}});
- $("#mCover").onchange=async e=>{const f=e.target.files[0];e.target.value="";done();if(!f)return;b.coverData=await fileToData(f,560);b.coverSrc="foto";await dbPut(b);hap("ok")};
+ $("#mCover").onchange=async e=>{const f=e.target.files[0];e.target.value="";done();if(!f)return;await takeCover(b,await fileToData(f,900));await dbPut(b);hap("ok");toast(t("cvCut"),t("cvFix"),()=>cropEditor(b.id))};
 };
 
 /* ---------- Wyszukiwanie opisu w katalogach ---------- */
@@ -717,7 +751,7 @@ async function readShots(){
  if(!localStorage.getItem("lib_key")){toast(t("noKey"));return}if(!navigator.onLine){toast(t("offlineQ"));return}
  const sh={...shots},di=draftIsbn;addPanel="busy";drawAdd();
  if(photoFor&&books.get(photoFor)){const id=photoFor;try{const r=await readImages(["cover","title","back"].map(k=>sh[k]).filter(Boolean));const x=books.get(id);
-   const hadIsbn=!!x.isbn;const got=mergeInto(x,r,true);if(sh.cover){x.coverData=await shrink(sh.cover,560);x.coverSrc="foto";got.push("cover")}
+   const hadIsbn=!!x.isbn;const got=mergeInto(x,r,true);if(sh.cover){await takeCover(x,await shrink(sh.cover,900));got.push("cover")}
    x.autofilled=got;x.status=isDone(x)?"ok":"check";await dbPut(x);hap("ok");shots.cover=shots.title=shots.back=null;setStatus(id,`${t("found")} ${got.length}`);photoFor=null;
    if(photoFrom==="book"){closeSheet("addSheet");toast(`${t("found")} ${got.length}`);if(cur===id){bookTab="info";drawBook()}}else{addRes=id;addPanel="result";drawAdd()}
    describe(id)}
@@ -726,7 +760,7 @@ async function readShots(){
   if(r.isbn&&validIsbn(to13(r.isbn))&&await checkDup(to13(r.isbn),r.volume,r)){clearShots();if(addPanel==="busy"){addPanel="photos";drawAdd()}return}
   const b={id:uid(),title:"",status:"todo",wish:addMode==="wish",created:new Date().toISOString()};const got=mergeInto(b,r);if(!b.isbn&&di)b.isbn=di;if(pendingVol&&!b.volume)b.volume=pendingVol;
   if(!await confirmSimilar(b,true)){clearShots();addPanel="photos";drawAdd();return}
-  if(sh.cover){b.coverData=await shrink(sh.cover,560);b.coverSrc="foto"}
+  if(sh.cover)await takeCover(b,await shrink(sh.cover,900));
   b.autofilled=got;b.status=isDone(b)?"ok":"check";b.simOk=true;clearShots();setStatus(b.id,`${t("found")} ${got.length}`);
   if(!showDraft(b,"photos"))return;hap("ok");describe(b.id)}
  catch(e){toast(errMsg(e));addPanel="photos";drawAdd()}}
@@ -829,7 +863,7 @@ $("#impIn").onchange=async()=>{const f=$("#impIn").files[0];$("#impIn").value=""
  try{const j=JSON.parse(await f.text());const arr=Array.isArray(j)?j:(j.books||[]);let n=0;
   for(const raw of arr){if(!raw||!(raw.title||raw.isbn))continue;const b=Object.assign({},raw);b.id=b.id||uid();
    const same=books.get(b.id)||[...books.values()].find(x=>b.isbn&&x.isbn&&to13(x.isbn)===to13(b.isbn)&&volOf(x)===volOf(b));
-   if(same){if((same.updated||"")>(b.updated||""))continue;b.id=same.id;if(!b.coverData&&same.coverData)b.coverData=same.coverData}
+   if(same){if((same.updated||"")>(b.updated||""))continue;b.id=same.id;if(!b.coverData&&same.coverData){b.coverData=same.coverData;b.coverAR=same.coverAR}if(!b.coverRaw&&same.coverRaw)b.coverRaw=same.coverRaw}
    b.created=b.created||new Date().toISOString();await dbPut(b);n++}
   for(const x of (j.pages||[])){if(!x||!x.bookId||!books.has(x.bookId))continue;const old=pages.get(x.id);if(old&&(old.updated||"")>(x.updated||""))continue;if(old&&!x.image&&old.image)x.image=old.image;await pgPut(x)}
   hap("ok");toast(`${t("imported")} ${n}`)}catch(e){toast(errMsg(e))}};
@@ -844,14 +878,14 @@ function b64utf8(str){const by=new TextEncoder().encode(str);let s="";for(let i=
 function exportData(){return{app:"biblioteka",version:3,exported:new Date().toISOString(),
  opis:"Katalog domowej biblioteki Macieja Dachowskiego: książki (books), przepisane strony z zaznaczonymi cytatami (pages, pole quotes, page = numer strony), gotowe przypisy (przypis) i ocena przydatności dla doktoratu (phd: rel p podstawowa, w pomocnicza, t tło, n nieprzydatna; ch rozdziały; h hipotezy; reg ustroje; cases przypadki; note co wziąć). Teza, hipotezy i plan w polu doktorat.",
  doktorat:{text:phdText(),updated:localStorage.getItem("lib_phd_upd")||""},
- books:[...books.values()].filter(b=>!b.draft).map(b=>Object.assign({},b,{coverData:undefined,przypis:b.title?cite(b):undefined})),
+ books:[...books.values()].filter(b=>!b.draft).map(b=>Object.assign({},b,{coverData:undefined,coverRaw:undefined,przypis:b.title?cite(b):undefined})),
  pages:[...pages.values()].map(x=>Object.assign({},x,{image:undefined,przypis:books.has(x.bookId)?cite(books.get(x.bookId),x.page):undefined})),deleted:delMap()}}
 async function ghReq(path,opt={}){const {repo,tok}=gh();const headers=Object.assign({"Authorization":"Bearer "+tok,"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"},opt.headers||{});
  return await http(`https://api.github.com/repos/${repo}/contents/${path}`,{method:opt.method||"GET",headers,data:opt.data||null,type:opt.type||"json"})}
 async function mergeRemote(j){setTimeout(phdBackground,4000);let n=0;if(j.doktorat&&j.doktorat.text&&(j.doktorat.updated||"")>(localStorage.getItem("lib_phd_upd")||"")){if(j.doktorat.text===PHD_DEFAULT)localStorage.removeItem("lib_phd");else localStorage.setItem("lib_phd",j.doktorat.text);localStorage.setItem("lib_phd_upd",j.doktorat.updated);const ta=$("#phdTxt");if(ta)ta.value=phdText()}const dels=j.deleted||{};const local=delMap();
  for(const [id,when] of Object.entries(dels)){if(local[id])continue;const b=books.get(id)||pages.get(id);if(b&&(b.updated||"")<=when){if(books.has(id))await dbDel(id,true);else await pgDel(id,true);local[id]=when;n++}}
  localStorage.setItem("lib_del",JSON.stringify(local));
- for(const raw of (j.books||[])){if(!raw||!raw.id||local[raw.id])continue;const old=books.get(raw.id);if(old&&(old.updated||"")>=(raw.updated||""))continue;const b=Object.assign({},raw);delete b.przypis;if(old&&old.coverData)b.coverData=old.coverData;if(!b.coverData)delete b.coverData;await dbPut(b,true);n++}
+ for(const raw of (j.books||[])){if(!raw||!raw.id||local[raw.id])continue;const old=books.get(raw.id);if(old&&(old.updated||"")>=(raw.updated||""))continue;const b=Object.assign({},raw);delete b.przypis;if(old&&old.coverData)b.coverData=old.coverData;if(!b.coverData)delete b.coverData;if(old&&old.coverRaw)b.coverRaw=old.coverRaw;if(!b.coverRaw)delete b.coverRaw;await dbPut(b,true);n++}
  for(const raw of (j.pages||[])){if(!raw||!raw.id||local[raw.id]||!books.has(raw.bookId))continue;const old=pages.get(raw.id);if(old&&(old.updated||"")>=(raw.updated||""))continue;const x=Object.assign({},raw);delete x.przypis;if(old&&old.image)x.image=old.image;if(!x.image)delete x.image;await pgPut(x,true);n++}
  return n}
 let syncErr="";
@@ -989,17 +1023,17 @@ async function ghApi(path,data,method){const {repo,tok}=gh();return await http(`
 const shaMem=new Map();
 async function blobSha(path,str){const m=shaMem.get(path);if(m&&m[0]===str)return m[1];const by=new TextEncoder().encode(str),h=new TextEncoder().encode(`blob ${by.length}\0`),all=new Uint8Array(h.length+by.length);all.set(h);all.set(by,h.length);
  const x=[...new Uint8Array(await crypto.subtle.digest("SHA-1",all))].map(v=>v.toString(16).padStart(2,"0")).join("");shaMem.set(path,[str,x]);return x}
-const PH={cover:"zdjecia/okladki/",page:"zdjecia/strony/",bob:"zdjecia/boblio.txt"};
+const PH={cover:"zdjecia/okladki/",raw:"zdjecia/oryginaly/",page:"zdjecia/strony/",bob:"zdjecia/boblio.txt"};
 const okId=id=>/^[\w-]+$/.test(id);
-function localPhotos(){const m=new Map();for(const b of books.values())if(b.coverData&&!b.draft&&okId(b.id))m.set(PH.cover+b.id+".txt",b.coverData);for(const x of pages.values())if(x.image&&okId(x.id))m.set(PH.page+x.id+".txt",x.image);const bi=localStorage.getItem("lib_bob_img");if(bi)m.set(PH.bob,bi);return m}
+function localPhotos(){const m=new Map();for(const b of books.values())if(b.coverData&&!b.draft&&okId(b.id))m.set(PH.cover+b.id+".txt",b.coverData);for(const b of books.values())if(b.coverRaw&&!b.draft&&okId(b.id))m.set(PH.raw+b.id+".txt",b.coverRaw);for(const x of pages.values())if(x.image&&okId(x.id))m.set(PH.page+x.id+".txt",x.image);const bi=localStorage.getItem("lib_bob_img");if(bi)m.set(PH.bob,bi);return m}
 async function savePhoto(path,data){const id=path.split("/").pop().replace(/\.txt$/,"");
  if(path===PH.bob){localStorage.setItem("lib_bob_img",data);bobFace();return}
- if(path.startsWith(PH.cover)){const b=books.get(id);if(b){b.coverData=data;await dbPut(b,true)}}else{const x=pages.get(id);if(x){x.image=data;await pgPut(x,true)}}}
+ if(path.startsWith(PH.cover)){const b=books.get(id);if(b){b.coverData=data;await dbPut(b,true)}}else if(path.startsWith(PH.raw)){const b=books.get(id);if(b){b.coverRaw=data;await dbPut(b,true)}}else{const x=pages.get(id);if(x){x.image=data;await pgPut(x,true)}}}
 async function photoHead(){const br=(await ghApi("?t="+Date.now())).default_branch;const c=(await ghApi(`/git/ref/heads/${br}?t=${Date.now()}`)).object.sha;const tr=(await ghApi("/git/commits/"+c)).tree.sha;const L=await ghApi(`/git/trees/${tr}?recursive=1`);if(L.truncated)throw new Error("GitHub: lista plików jest niepełna");
  return{br,c,tr,remote:new Map((L.tree||[]).filter(f=>f.type==="blob"&&f.path.startsWith("zdjecia/")).map(f=>[f.path,f.sha]))}}
 async function photoSync(onProg){
  let known={};try{known=JSON.parse(localStorage.getItem("lib_ph")||"{}")}catch(e){}const keep=()=>localStorage.setItem("lib_ph",JSON.stringify(known));
- const want=path=>{if(path===PH.bob)return !known[path];const id=path.split("/").pop().replace(/\.txt$/,"");return path.startsWith(PH.cover)?books.has(id):pages.has(id)};
+ const want=path=>{if(path===PH.bob)return !known[path];const id=path.split("/").pop().replace(/\.txt$/,"");return path.startsWith(PH.cover)||path.startsWith(PH.raw)?books.has(id):pages.has(id)};
  let head=await photoHead();const loc=localPhotos(),up=[],down=[],rm=[],dels=delMap();
  for(const [path,data] of loc){const l=await blobSha(path,data),r=head.remote.get(path);if(l===r)known[path]=l;else if(r&&known[path]===l)down.push(path);else up.push(path)}
  for(const path of head.remote.keys())if(!loc.has(path)){const id=path.split("/").pop().replace(/\.txt$/,"");if(dels[id]||(path===PH.bob&&known[path]))rm.push(path);else if(want(path))down.push(path)}
