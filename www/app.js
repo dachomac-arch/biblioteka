@@ -91,6 +91,7 @@ const TX={
  mvNoCfg:["Najpierw włącz automatyczną kopię na GitHub w ustawieniach, bo przez nią przechodzą książki i zdjęcia.","First turn on the automatic copy to GitHub in settings.","Сначала включите автокопию на GitHub."],mvBad:["To nie jest kod przenoszenia Biblioteki. Na starym telefonie wejdź w Więcej, „Przenieś na nowy telefon”.","This is not a Library transfer code.","Это не код переноса Библиотеки."],
  phCnt:["okładki i zdjęcia","covers and photos","обложки и фото"],phErr:["Okładki i zdjęcia czekają na zapis","Covers and photos are waiting","Обложки и фото ждут сохранения"],
  drWait:["Szukam książki…","Looking for the book…","Ищу книгу…"],drQ:["Czy to ta książka?","Is this the book?","Это та книга?"],drLead:["Jeszcze nic nie zapisałem.","Nothing is saved yet.","Пока ничего не сохранено."],drAdd:["Dodaj do biblioteki","Add to library","Добавить в библиотеку"],drAddW:["Dodaj do listy zakupów","Add to the shopping list","Добавить в список покупок"],drNext:["Dodaj i przejdź do następnej","Add and go to the next","Добавить и перейти к следующей"],drWrong:["To nie ta, zrób zdjęcia","Wrong one, take photos","Не та, сфотографировать"],drDone:["Dodano","Added","Добавлено"],notAdded:["Nie dodano","Not added","Не добавлено"],mvLibQ:["Przenieść ją z listy zakupów do biblioteki?","Move it from the shopping list to the library?","Перенести её в библиотеку?"],mvLibY:["Przenieś do biblioteki","Move to library","Перенести"],
+ owH:["Ta książka jest na liście zakupów","This book is on your shopping list","Эта книга есть в списке покупок"],owP:["Masz ją już na półce, więc nie trzeba jej kupować. Zdjąć ją z listy?","You already own it. Remove it from the list?","Она уже есть у вас. Убрать из списка?"],owDel:["Zdejmij z listy","Remove from list","Убрать из списка"],owKeep:["Zostaw na liście","Keep on the list","Оставить"],owDone:["Zdjęto z listy zakupów","Removed from the shopping list","Убрано из списка"],owBar:["Masz już na półce","Already on your shelf","Уже на полке"],owBarP:["Tych książek nie trzeba kupować.","No need to buy these.","Эти книги покупать не нужно."],owAllH:["Zdjąć te książki z listy zakupów?","Remove these from the shopping list?","Убрать эти книги из списка?"],owTag:["Masz już na półce","Already owned","Уже есть"],owHave:["Masz już tę książkę na półce","You already own this book","Эта книга уже на полке"],owWarn:["Nie trzeba jej kupować, chyba że chcesz mieć inne wydanie.","No need to buy it, unless you want another edition.","Покупать не нужно, если не хотите другое издание."],owNo:["Nie dodawaj","Don't add","Не добавлять"],
  readAs:["Ze zdjęć odczytałem","Read from your photos","С фотографий прочитано"],readCmp:["Niżej książka, która już stoi na półce.","Below is the book already on your shelf.","Ниже книга, которая уже на полке."],otherVol:["To inny tom tej książki","It's another volume","Это другой том"],otherVolAdd:["To inny tom, dodaj","Another volume, add it","Другой том, добавить"],whichVol:["Który to tom?","Which volume is it?","Какой это том?"],whichVolP:["Wpisz numer tomu książki, którą dodajesz.","Enter the volume number of the book you're adding.","Номер тома добавляемой книги."],whichVolOld:["Tom, który już stoi na półce","Volume already on the shelf","Том, который уже на полке"],
  fk_tag:["Temat","Subject","Тема"],fk_phd_rel:["Doktorat, przydatność"],fk_phd_ch:["Doktorat, rozdział"],fk_phd_h:["Doktorat, hipoteza"],fk_phd_reg:["Doktorat, ustrój"],fk_phd_case:["Doktorat, przypadek"],
  phdH:["Doktorat","Dissertation","Диссертация"],phdEmpty:["Ta książka nie ma jeszcze oceny przydatności dla doktoratu."],phdRate:["Oceń dla doktoratu"],phdAgain:["Oceń ponownie"],phdEdit:["Popraw"],phdByC:["Ocena Claude’a"],phdGuess:["Ocena Claude’a, przypuszczenie na podstawie opisu. Sfotografuj spis treści i oceń ponownie, żeby była pewniejsza."],phdByYou:["Ocena poprawiona przez ciebie"],phdDone:["Ocena dla doktoratu zapisana"],phdRun:["Oceniam książki bez oceny"],phdNone:["Wszystkie książki mają już ocenę"],notIsbnH:["To nie jest kod ISBN"],notIsbnP:["Skaner odczytał {c}. To kod sklepu albo ceny, nie numer książki. Kod ISBN zaczyna się od 978 albo 979 i zwykle stoi nad nim napis ISBN albo EAN. Zasłoń palcem naklejki i mały kod z ceną obok, a potem zeskanuj jeszcze raz."],scanAgain:["Skanuj jeszcze raz"],typeIsbn:["Wpisz numer"],bobNews:["Mam odpowiedź"],bobThink:["Myślę…"],bobShelf:["Przeglądam półki…"],bobPages:["Czytam przepisane strony…"],bobCat:["Szukam w katalogach…"],bobPhd:["Oceniam dla doktoratu…"],bobPhoto:["Czytam zdjęcia…"],bobPage:["Przepisuję stronę…"],bobShow:["Boblio nad aplikacją"],bobImg:["Zdjęcie Boblia"],bobImgS:["Wybierz kwadratowe zdjęcie z twarzą na środku. Zostaje tylko w tym telefonie."],bobImgDel:["Przywróć rysunek"],bobShowS:["Ikonka, którą można przesuwać. Pokazuje, kiedy szukam albo myślę."],phdBusy:["Oceniam przydatność dla doktoratu…"],phdFail:["Ocena się nie udała."],phdRel:["Przydatność"],phdCh:["Rozdziały"],phdHyp:["Hipotezy"],phdReg:["Ustroje"],phdCases:["Przypadki"],phdAll:["Oceń książki bez oceny"],phdText:["Teza, hipotezy i plan"],phdTextInfo:["Na tej podstawie Claude ocenia każdą książkę. Po zmianie w doktoracie wklej nową wersję i użyj „Oceń ponownie” albo oceń wszystkie od nowa."],phdReset:["Przywróć wersję domyślną"],phdAllRe:["Oceń wszystkie od nowa"],phdNote:["Co z niej wziąć"],fk_country:["Kraj","Country","Страна"],fk_person:["Osoba","Person","Автор"],fk_publisher:["Wydawca","Publisher","Издательство"],fk_series:["Seria","Series","Серия"],fk_lang:["Język","Language","Язык"],
@@ -174,8 +175,19 @@ function serOf(b){const s=normT(b.series);const m=s.match(/^(.*?)\s+(?:(?:tom|t|
 const diffSer=(a,b)=>{const x=serOf(a),y=serOf(b);return !!(x&&y&&x.n===y.n&&x.v!==y.v)};
 const otherBook=(a,b)=>{if(!a.title||!b.title)return false;const x=normT(a.title),y=normT(b.title);if(x===y||x.startsWith(y)||y.startsWith(x))return false;const p=surn(a),q=surn(b);return !!(p.length&&q.length&&!p.some(z=>q.includes(z)))};
 function twins(b){if(volOf(b))return[];return [...books.values()].filter(x=>x.id!==b.id&&!x.wish===!b.wish&&!diffVol(x,b)&&!diffSer(x,b)&&((b.isbn&&x.isbn&&to13(b.isbn)===to13(x.isbn))||(b.title&&x.title&&normT(b.title)===normT(x.title))))}
-function similar(b){const tt=normT(b.title);if(tt.length<3)return[];const su=surn(b);
- return [...books.values()].filter(x=>x.id!==b.id&&x.title&&!diffVol(x,b)&&!diffSer(x,b)&&(!b.isbn||!x.isbn||to13(x.isbn)!==to13(b.isbn))&&(()=>{const xt=normT(x.title);const tm=xt===tt||(Math.min(xt.length,tt.length)>=8&&(xt.startsWith(tt)||tt.startsWith(xt)));if(!tm)return false;const xs=surn(x);return !su.length||!xs.length||su.some(z=>xs.includes(z))})())}
+/* Ta sama książka na półce i na liście zakupów: ten sam ISBN albo tytuł (także w transliteracji, bez The/A/An) i autor */
+const normK=s=>normT(s).replace(/^(the|a|an) (?=.)/,"");
+function sameWork(a,b){if(a.id===b.id||diffVol(a,b)||diffSer(a,b))return false;if(a.isbn&&b.isbn&&to13(a.isbn)===to13(b.isbn))return true;
+ const T=x=>[x.title,x.title_tr].map(normK).filter(v=>v.length>=3),A=x=>surn(x).map(fold);const ok=T(a).some(p=>T(b).some(q=>p===q||(Math.min(p.length,q.length)>=8&&(p.startsWith(q+" ")||q.startsWith(p+" ")))));
+ if(!ok)return false;const p=A(a),q=A(b);return !p.length||!q.length||p.some(z=>q.includes(z))}
+const ownedFor=w=>w.wish?[...books.values()].filter(x=>!x.wish&&sameWork(w,x)):[];
+const wishesFor=b=>b.wish?[]:[...books.values()].filter(x=>x.wish&&sameWork(x,b));
+async function offWish(b){for(const w of wishesFor(b)){hap("warn");const v=await dialog({icon:"cart",title:t("owH"),text:t("owP"),book:w,buttons:[{label:t("owDel"),value:1},{label:t("owKeep"),value:null,cls:"ghost"}]});if(v){await dbDel(w.id);toast(t("owDone"))}}}
+function drawOwned(){let bar=$("#wishOwn");if(!bar){bar=document.createElement("div");bar.id="wishOwn";$("#shelf").before(bar)}
+ const L=shelfMode==="wish"?[...books.values()].filter(w=>ownedFor(w).length):[];bar.innerHTML=L.length?`<div class="nudge">${ico("book")}<div><b>${esc(t("owBar"))}: ${L.length}</b>${esc(t("owBarP"))}</div><button class="btn sm" id="owAll">${esc(t("owDel"))}</button></div>`:"";
+ const x=$("#owAll");if(x)x.onclick=async()=>{const v=await dialog({icon:"cart",title:t("owAllH"),text:L.map(bTitle).join("; "),buttons:[{label:t("owDel"),value:1},{label:t("cancel"),value:null,cls:"ghost"}]});if(!v)return;for(const w of L)await dbDel(w.id);hap("ok");toast(t("owDone"));renderShelf()}}
+function similar(b){const tt=normK(b.title);if(tt.length<3)return[];const su=surn(b);
+ return [...books.values()].filter(x=>x.id!==b.id&&x.title&&!diffVol(x,b)&&!diffSer(x,b)&&(!b.isbn||!x.isbn||to13(x.isbn)!==to13(b.isbn))&&(()=>{const xt=normK(x.title);const tm=xt===tt||(Math.min(xt.length,tt.length)>=8&&(xt.startsWith(tt)||tt.startsWith(xt)));if(!tm)return false;const xs=surn(x);return !su.length||!xs.length||su.some(z=>xs.includes(z))})())}
 /* Przedruk starszej książki: publisher/place/year opisują egzemplarz w ręku, reprint_of wydanie pierwotne („London, W. Bulmer and Co., 1800”) */
 const isRe=e=>/reprint|przedruk|facsimile|faksymile|репринт/i.test(e||"");
 const origYear=b=>{const m=String(b.reprint_of||"").match(/1[4-9]\d\d|20\d\d/g);return m?m[m.length-1]:""};
@@ -276,7 +288,7 @@ function renderShelf(){
  const q=$("#q").value.trim().toLowerCase();
  let arr=[...books.values()].filter(b=>shelfMode==="wish"?b.wish:!b.wish);
  if(fil)arr=arr.filter(b=>filMatch(fil,b));
- const total=arr.length;drawFilBar();
+ const total=arr.length;drawFilBar();drawOwned();const own=b=>shelfMode==="wish"&&ownedFor(b).length?`<em class="own">${esc(t("owTag"))}</em>`:"";
  if(q)arr=arr.filter(b=>matchScore(q,bookHay(b))===1);
  const C=col();const key=b=>sortBy==="author"?authKey(b):(b.title_tr||b.title||"~");
  if(sortBy==="added")arr.sort((a,b)=>(b.created||"").localeCompare(a.created||""));
@@ -292,8 +304,8 @@ function renderShelf(){
  if(viewMode==="map"){renderMap(arr,total);return}
  if(viewMode==="list"){let last="";el.className="lst";
   el.innerHTML=arr.map(b=>{let h="";if(sortBy==="author"||sortBy==="title"){const L=(key(b)[0]||"#").toUpperCase();if(L!==last){last=L;h=`<div class="letter">${esc(L)}</div>`}}
-   return h+`<button class="lrow bk" data-id="${esc(b.id)}">${coverHtml(b)}<span class="lt"><b>${esc(bTitle(b))}</b><i>${esc(who(b))}</i></span><span class="yr">${b.volume?`<span class="vol">t. ${esc(b.volume)}</span>`:""}${esc(b.year||"")}${origYear(b)?`<small class="oy">${esc(t("origS"))} ${origYear(b)}</small>`:""}</span></button>`}).join("")}
- else{el.className="grid";el.innerHTML=arr.map(b=>`<button class="bk" data-id="${esc(b.id)}">${coverHtml(b)}<b>${esc(bTitle(b))}</b><i>${esc(list(b.authors)[0]||list(b.editors)[0]||"")}</i></button>`).join("")}
+   return h+`<button class="lrow bk" data-id="${esc(b.id)}">${coverHtml(b)}<span class="lt"><b>${esc(bTitle(b))}</b><i>${esc(who(b))}</i>${own(b)}</span><span class="yr">${b.volume?`<span class="vol">t. ${esc(b.volume)}</span>`:""}${esc(b.year||"")}${origYear(b)?`<small class="oy">${esc(t("origS"))} ${origYear(b)}</small>`:""}</span></button>`}).join("")}
+ else{el.className="grid";el.innerHTML=arr.map(b=>`<button class="bk" data-id="${esc(b.id)}">${coverHtml(b)}<b>${esc(bTitle(b))}</b><i>${esc(list(b.authors)[0]||list(b.editors)[0]||"")}</i>${own(b)}</button>`).join("")}
  el.querySelectorAll(".bk").forEach(x=>x.onclick=()=>openBook(x.dataset.id));
 }
 $("#q").addEventListener("input",renderShelf);
@@ -390,11 +402,12 @@ function drawBook(){
  setStatus(cur,bstat[cur]?.msg||"",bstat[cur]?.busy);
 }
 function infoTab(b){
- const sm=similar(b);const tags=list(b.tags),cs=list(b.countries);const dn=typeof Intl.DisplayNames==="function"?new Intl.DisplayNames([LG],{type:"region"}):null;
+ const sm=similar(b).filter(x=>!x.wish===!b.wish);const ow=ownedFor(b);const tags=list(b.tags),cs=list(b.countries);const dn=typeof Intl.DisplayNames==="function"?new Intl.DisplayNames([LG],{type:"region"}):null;
  const loc=[b.room,b.rack&&(t("f_rack")+" "+b.rack),b.shelf&&(t("f_shelf")+" "+b.shelf)].filter(Boolean).join(" · ");
  return `<div class="status-line" id="bStatus"></div>
  ${sm.filter(x=>!twins(b).includes(x)).length?`<div class="warn">${ico("alert")}<div>${esc(t("otherEd"))}: ${sm.map(x=>`<a href="#" data-sim="${esc(x.id)}">${esc(bTitle(x))}</a> (${esc(edTxt(x)||"?")})`).join("; ")}</div></div>`:""}
  ${(()=>{const tw=twins(b);return tw.length?`<div class="nudge">${ico("book")}<div><b>${esc(t("twinH"))}</b>${tw.map(x=>`<a href="#" data-sim="${esc(x.id)}">${esc(bTitle(x))}</a>`).join("; ")}. ${esc(t("twinP"))}</div><button class="btn sm" id="bTwin">${esc(t("twinB"))}</button></div>`:""})()}
+ ${ow.length?`<div class="nudge">${ico("book")}<div><b>${esc(t("owHave"))}</b>${ow.map(x=>`<a href="#" data-sim="${esc(x.id)}">${esc(bTitle(x))}</a> (${esc(edTxt(x)||"?")})`).join("; ")}</div><button class="btn sm" id="bOwDel">${esc(t("owDel"))}</button></div>`:""}
  ${b.wish?`<button class="btn big" id="bBought">${ico("check")}${esc(t("bought"))}</button><div style="height:12px"></div>`:""}
  ${!isDone(b)&&(b.isbn||b.title)?`<div class="nudge">${ico("sparkle")}<div><b>${esc(t("nudgeFillH"))}</b>${esc(t("nudgeFillP"))}</div><button class="btn sm" id="bFill">${esc(t("nudgeFillB"))}</button></div>`:""}
  ${(b.status||"todo")!=="ok"||!b.publisher||!b.place?`<button class="btn ghost big" id="bPhotos" style="margin-bottom:12px">${ico("camera")}${esc(t("addPhotosThis"))}</button>`:""}
@@ -431,6 +444,7 @@ function wireBook(b){
  on("#bTwin",async()=>{const o=twins(b)[0];if(!o)return;const a=await askText(t("whichVolThis"),"",b.volume||"",true,t("whichVolOther")+": "+bTitle(o),o.volume||"");if(!a)return;
   if(a[0]){b.volume=normVol(a[0]);await dbPut(b)}if(a[1]){o.volume=normVol(a[1]);await dbPut(o)}hap("ok");drawBook()});
  on("#bPhotos",()=>openPhotos(b.id,"book"));
+ on("#bOwDel",async()=>{const id=b.id;back();await dbDel(id);hap("ok");toast(t("owDone"))});
  on("#bBought",async()=>{b.wish=false;b.created=new Date().toISOString();await dbPut(b);hap("ok");toast(t("movedLib"))});
  on("#bSave",async()=>{FIELDS.forEach(k=>{const el=$("#e_"+k);if(!el)return;const v=el.value.trim();b[k]=ARR.includes(k)?list(v).map(s=>k==="countries"?s.toUpperCase():s):k==="isbn"?cleanIsbn(v):v});
   {const rel=$("#e_phd_rel").value;const np={rel,ch:list($("#e_phd_ch").value).map(x=>x.toUpperCase()),h:list($("#e_phd_h").value).map(x=>x.toUpperCase()),reg:list($("#e_phd_reg").value),cases:list($("#e_phd_cases").value),note:$("#e_phd_note").value.trim()};
@@ -614,7 +628,7 @@ function drawDraft(b){const wait=!b.title&&navigator.onLine&&bstat[b.id]?.msg!==
 let saving=false;
 async function saveDraft(b,next){if(saving||!drafts.has(b.id))return;saving=true;
  try{if(!b.simOk&&b.title&&!await confirmSimilar(b))return;if(!drafts.has(b.id))return;
-  drafts.delete(b.id);delete b.draft;delete b.simOk;b.created=new Date().toISOString();await dbPut(b);hap("ok");autoPhd(b.id);
+  drafts.delete(b.id);delete b.draft;delete b.simOk;b.created=new Date().toISOString();await dbPut(b);hap("ok");autoPhd(b.id);if(!b.wish)await offWish(b);
   addRes=null;if(next){clearShots();addPanel=draftVia==="scan"?"home":draftVia;drawAdd();toast(`${t("drDone")}: ${bTitle(b)}`);if(draftVia==="scan")setTimeout(scan,250)}
   else{closeSheet("addSheet");toast(`${t("drDone")}: ${bTitle(b)}`,t("open"),()=>openBook(b.id))}}
  finally{saving=false}}
@@ -648,7 +662,8 @@ async function checkDup(isbn,vol,r){pendingVol="";const same=[...books.values()]
  if(v==="show"){closeSheet("addSheet");openBook(d.id)}
  if(v==="vol"){const a=await askText(t("whichVol"),t("whichVolP"),"",true,volOf(d)?"":t("whichVolOld"),"");if(a&&a[0]){pendingVol=normVol(a[0]);if(a[1]){d.volume=normVol(a[1]);await dbPut(d)}return false}}
  return true}
-async function confirmSimilar(b,read){const sm=similar(b);if(!sm.length)return true;hap("warn");
+async function confirmSimilar(b,read){const sm=similar(b).filter(x=>b.wish||!x.wish).sort((x,y)=>!!x.wish-!!y.wish);if(!sm.length)return true;hap("warn");
+ if(b.wish){const v=await dialog({icon:"alert",title:t(sm[0].wish?"onWishH":"owHave"),text:t(sm[0].wish?"otherEdP":"owWarn"),book:sm[0],buttons:[{label:t("owNo"),value:null},{label:t("addAnyway"),value:"add",cls:"ghost"},{label:t("showIt"),value:"show",cls:"ghost"}]});if(v==="show"){closeSheet("addSheet");openBook(sm[0].id)}return v==="add"}
  const v=await dialog({icon:"alert",title:t("otherEdH"),text:(read?`${t("readAs")}: ${[bTitle(b),who(b),b.series].filter(Boolean).join(", ")}. ${t("readCmp")} `:"")+t("otherEdP"),book:sm[0],buttons:[{label:t("otherVolAdd"),value:"vol"},{label:t("addAnyway"),value:"add"},{label:t("showIt"),value:"show",cls:"ghost"},{label:t("cancel"),value:null,cls:"ghost"}]});
  if(v==="show"){closeSheet("addSheet");openBook(sm[0].id)}
  if(v==="vol"){const a=await askText(t("whichVol"),t("whichVolP"),b.volume||"",true,volOf(sm[0])?"":t("whichVolOld"),"");if(!a||!a[0])return false;b.volume=normVol(a[0]);if(a[1]){sm[0].volume=normVol(a[1]);await dbPut(sm[0])}return true}
