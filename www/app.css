@@ -436,3 +436,4 @@ button.tag.rel-p{background:#2f6a52}button.tag.rel-w{background:#2a6fb0}button.t
 .toast{z-index:95}
 #dlg{z-index:90}
 #move .qr svg,#move .qr svg *{stroke:none}
+#addIn .btn:disabled{opacity:.45}
