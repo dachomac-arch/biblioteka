@@ -39,7 +39,7 @@ console.log("AndroidManifest uzupełniony");
 const g = "android/app/build.gradle";
 let b = fs.readFileSync(g, "utf8");
 const run = parseInt(process.env.GITHUB_RUN_NUMBER || "1", 10);
-b = b.replace(/versionCode \d+/, `versionCode ${run}`).replace(/versionName "[^"]*"/, `versionName "1.${run}"`);
+b = b.replace(/versionCode \d+/, `versionCode ${run}`).replace(/versionName "[^"]*"/, `versionName "${process.env.VER || "2.0"}"`);
 fs.writeFileSync(g, b);
 console.log("Wersja", run);
 

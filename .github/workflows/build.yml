@@ -27,7 +27,11 @@ jobs:
         run: npm install
 
       - name: Numer wersji
-        run: sed -i "s/__BUILD__/${{ github.run_number }}/" www/index.html www/app.js
+        run: |
+          # 2.0 to budowa nr 37; każda następna podnosi numer o jeden
+          VER="2.$(( ${{ github.run_number }} - 37 ))"
+          echo "VER=$VER" >> "$GITHUB_ENV"
+          sed -i "s/1\.__BUILD__/$VER/g; s/__BUILD__/$VER/g" www/index.html www/app.js
 
       - name: Projekt Androida
         run: |
@@ -61,7 +65,7 @@ jobs:
       - name: Wydanie do pobrania na telefon
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.${{ github.run_number }}
-          name: Biblioteka 1.${{ github.run_number }}
+          tag_name: v${{ env.VER }}
+          name: Biblioteka ${{ env.VER }}
           files: Biblioteka.apk
           make_latest: true
